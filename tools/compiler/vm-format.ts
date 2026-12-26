@@ -143,7 +143,7 @@ export enum PatOp {
   EmitCur = 16, // slotA, kindFlags(bits0..6=kind, bit7=trimRight) — emits marks[slotA]..cur
   EmitSpan = 17, // slotA, slotB, kindFlags(bits0..6=kind, bit7=trimRight) — emits marks[slotA]..marks[slotB]
   EmitTable = 18, // slotA, slotB, lookupA, lookupB, tableIdx, fallbackKind, flags(1=trimRight, 2=requireHit)
-  Embed = 19, // slotA, slotB, modeFlags(bits0..1=mode, bit2=tracked, bits3..7=closeKind), arg1, arg2
+  Embed = 19, // slotA, slotB, modeFlags(bits0..1=mode, bit2=tracked, bits3..7=closeKind), arg1(mode2=capA|(capB<<4)), arg2(fallbackKind)
   Balanced = 20, // openB, closeB, flags(1=requireClose,2=stopMask,4=hasSkip), stopMask?, (skipGuardMask, skipOff:u16le)?, innerEndSlot, outerEndSlot
   Until = 21, // closeStrIdx, flags(1=fold,2=afterMask,4=consumeClose), afterMask?, endSlot
   ScanDelimClose = 22, // capA, capB, preStrIdx(0xff=singleLine), postByte, flags(1=singleLine), bodyEndSlot, closeEndSlot

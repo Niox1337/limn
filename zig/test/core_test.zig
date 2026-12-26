@@ -715,4 +715,20 @@ test "custom scanner checkpoints and new languages (fish, sass, wxss)" {
     try std.testing.expectEqual(@as(u32, 12), host_cps.items[0].off);
     reg2.scanFrom("const b = 2\n", 12, host_cps.items[0].cp, "hostembed", &hctx, noopTok, null);
     try std.testing.expect(State.preserved);
+
+    // Partial registry: allowlisted non-interpolated heredoc falls back to .string (not .plain).
+    var rb_only = try limn.Registry.init(alloc, &.{limn.lang.rb().*});
+    defer rb_only.deinit();
+    const hd_src = "q = <<~'SQL'\n  SELECT 1\nSQL\n";
+    const hd_toks = try rb_only.tokenize(alloc, hd_src, "rb");
+    defer alloc.free(hd_toks);
+    const body_off: u32 = @intCast(std.mem.indexOf(u8, hd_src, "SELECT").?);
+    var body_kind: limn.TokenKind = .plain;
+    for (hd_toks) |t| {
+        if (t.start <= body_off and body_off < t.end) {
+            body_kind = t.kind;
+            break;
+        }
+    }
+    try std.testing.expectEqual(limn.TokenKind.string, body_kind);
 }

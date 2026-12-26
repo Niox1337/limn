@@ -580,6 +580,14 @@ describe("core runtime", () => {
       .filter((t) => t.end > worldOff)
       .map((t) => (t.start < worldOff ? { start: worldOff, end: t.end, kind: t.kind } : t));
     expect(shResumed).toEqual(expectedShTail);
+
+    // Partial registry: allowlisted non-interpolated heredoc falls back to String (not Plain).
+    const rbOnly = new Registry([reg.lookup("rb")!]);
+    const hdSrc = "q = <<~'SQL'\n  SELECT 1\nSQL\n";
+    const hdToks = rbOnly.tokenize(hdSrc, "rb");
+    const bodyOff = hdSrc.indexOf("SELECT");
+    const bodyTok = hdToks.find((t) => t.start <= bodyOff && bodyOff < t.end);
+    expect(bodyTok?.kind).toBe(TokenKind.String);
     expect(htmlFull.length).toBeGreaterThan(0);
   });
 

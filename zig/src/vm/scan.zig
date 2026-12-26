@@ -84,7 +84,12 @@ pub fn dispatchEmbed(
             e.embedGrammarOpt(src, a, b, gr, fallback, resumed, frame);
         },
         2 => {
-            e.embedGrammarOpt(src, a, b, e.lookup(lang), fallback, resumed, frame);
+            const gr = e.lookup(lang);
+            if (gr == null) {
+                if (fallback != .plain) e.emitVM(a, b, fallback);
+                return;
+            }
+            e.embedGrammarOpt(src, a, b, gr, .plain, resumed, frame);
         },
         3 => {
             const Ctx = struct { vm: *const CompiledVM, start_mode: u8 };

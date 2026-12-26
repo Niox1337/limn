@@ -547,6 +547,22 @@ func TestCodeEdgeCases(t *testing.T) {
 	// Dockerfile FROM line only treats whitespace-preceded # as a comment.
 	assertSpan("docker", "FROM alpine:3.20#notcomment\n", "#notcomment", limn.Plain)
 	assertSpan("docker", "FROM alpine:3.20 # comment\n", "# comment", limn.Comment)
+
+	// Allowlisted non-interpolated heredoc falls back to String when target grammar is absent.
+	rbOnly := limn.NewRegistry(lang.RB())
+	hdSrc := "q = <<~'SQL'\n  SELECT 1\nSQL\n"
+	hdToks := rbOnly.Tokenize(hdSrc, "rb")
+	bodyOff := strings.Index(hdSrc, "SELECT")
+	var bodyKind limn.TokenKind
+	for _, tok := range hdToks {
+		if int(tok.Start) <= bodyOff && bodyOff < int(tok.End) {
+			bodyKind = tok.Kind
+			break
+		}
+	}
+	if bodyKind != limn.String {
+		t.Errorf("rb partial-registry heredoc body = %v, want String", bodyKind)
+	}
 }
 
 func FuzzAllLanguages(f *testing.F) {

@@ -68,7 +68,9 @@ export default regexCodeLang({
     const rbPercentBody = pairedDelimBody();
 
     const rbDoc = heredoc().noSpace().restOfLine(restOfLine);
-    const rbQuotedDoc = rbDoc.delim((cap) => p.seq("'", cap(delimWord), "'"));
+    const rbQuotedDoc = rbDoc
+      .delim((cap) => p.seq("'", cap(delimWord), "'"))
+      .bodyEmbedByDelim();
     const rbInterpDoc = rbDoc
       .delim((cap) => p.choice(p.seq('"', cap(delimWord), '"'), cap(delimWord)))
       .bodyMode(heredocStr);

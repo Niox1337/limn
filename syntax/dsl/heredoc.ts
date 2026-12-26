@@ -1,6 +1,27 @@
 import type { TokenKey } from "../schema.ts";
 import { type HeredocStrip, p, type PatInput, type Pattern, type PatternLike } from "./pattern.ts";
 import { type ModeTarget, rule, type SyntaxRule, type SyntaxRuleCommon } from "./rules.ts";
+import { words } from "./words.ts";
+
+/**
+ * Curated case-insensitive delimiter allowlist for non-interpolated heredoc embedding.
+ * Excludes ambiguous words/aliases that collide with ordinary heredoc delimiters
+ * (such as `TEXT`/`TXT`/`PLAIN`, `LOG`, `CMD`, `CONF`, `ENV`, `MAKE`, `JUST`, `DIFF`, `C`, `R`, `D`).
+ */
+export const HEREDOC_EMBED_DELIMS: readonly string[] = [
+  "sql", "graphql", "gql", "kql", "surrealql", "sparql", "cypher",
+  "json", "json5", "jsonc", "yaml", "yml", "toml", "xml", "svg", "csv", "tsv", "ini", "kdl", "jsonnet", "dotenv",
+  "hcl", "terraform", "prisma", "proto", "protobuf", "jq", "hurl",
+  "html", "htm", "css", "scss", "sass", "less",
+  "erb", "haml", "jinja", "jinja2", "liquid", "twig", "blade", "handlebars", "hbs", "mustache",
+  "js", "javascript", "jsx", "ts", "typescript", "tsx", "vue", "svelte",
+  "sh", "bash", "zsh", "fish", "powershell", "ps1", "pwsh", "awk", "nix",
+  "docker", "dockerfile", "cmake", "makefile", "nginx", "caddy", "http", "regex",
+  "md", "markdown", "mdx", "rst", "tex", "latex", "bibtex", "mermaid", "typst", "asciidoc", "gherkin", "lineform",
+  "rb", "ruby", "py", "python", "php", "perl", "lua",
+  "cpp", "csharp", "objc", "java", "kotlin", "scala", "golang", "rust", "zig", "swift", "fsharp", "solidity",
+  "elixir", "haskell", "ocaml", "clojure", "erlang", "glsl", "hlsl", "wgsl", "wat", "wasm",
+];
 
 export type HeredocDelimBuilder = (capture: (pat: PatInput) => Pattern) => PatInput;
 
@@ -15,6 +36,7 @@ interface HeredocData {
   readonly allowTrail?: boolean;
   readonly bodyKind: TokenKey;
   readonly bodyEmbed?: string;
+  readonly bodyEmbedByDelim?: readonly string[];
   readonly bodyMode?: ModeTarget;
   readonly closeKind?: TokenKey;
 }
@@ -85,7 +107,24 @@ export class HeredocBuilder implements PatternLike {
 
   /** Tokenizes the heredoc body using an embedded grammar (default fallback `"plain"`). */
   bodyEmbed(lang: string, fallback: TokenKey = "plain"): HeredocBuilder {
-    return this.with({ bodyEmbed: lang, bodyKind: fallback });
+    return this.with({ bodyEmbed: lang, bodyEmbedByDelim: undefined, bodyKind: fallback });
+  }
+
+  /**
+   * Tokenizes the heredoc body using the grammar named by the captured delimiter
+   * (resolved case-insensitively through the active Registry when it matches `delims`,
+   * falling back to `fallback` when unmatched or absent from the Registry).
+   */
+  bodyEmbedByDelim(
+    delims: readonly string[] = HEREDOC_EMBED_DELIMS,
+    fallback: TokenKey = "str",
+  ): HeredocBuilder {
+    return this.with({
+      bodyEmbedByDelim: delims,
+      bodyEmbed: undefined,
+      bodyMode: undefined,
+      bodyKind: fallback,
+    });
   }
 
   /** Overrides the token kind emitted for the closing delimiter line. */
@@ -108,6 +147,9 @@ export class HeredocBuilder implements PatternLike {
       allowTrail: this._d.allowTrail,
       bodyKind: this._d.bodyKind,
       bodyEmbed: this._d.bodyEmbed,
+      bodyEmbedByDelim: this._d.bodyEmbedByDelim
+        ? words({ foldCase: true, [this._d.delimKind]: this._d.bodyEmbedByDelim.join(" ") })
+        : undefined,
       bodyMode: this._d.bodyMode,
       closeKind: this._d.closeKind,
     });

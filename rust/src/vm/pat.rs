@@ -66,24 +66,21 @@ pub(super) fn dispatch_embed(
             );
         }
         1 | 2 => {
-            let Some(lang_str) = lang_opt else {
-                e.emit(a, b, TokenKind::Plain);
+            let fb = TokenKind::from_u8(arg2);
+            let Some(gr) = lang_opt.and_then(|s| e.lookup(s)) else {
+                if fb != TokenKind::Plain {
+                    e.emit(a, b, fb);
+                }
                 return;
-            };
-            let g = e.lookup(lang_str);
-            let fb = if mode == 1 {
-                TokenKind::from_u8(arg2)
-            } else {
-                TokenKind::Plain
             };
             e.embed_opt(
                 src_str,
                 a,
                 b,
-                fb,
+                TokenKind::Plain,
                 resumed,
-                g.and(frame),
-                g.map(|gr| move |sub: &str, child: &mut Emitter<'_>| gr.scan_into(sub, child)),
+                frame,
+                Some(move |sub: &str, child: &mut Emitter<'_>| gr.scan_into(sub, child)),
             );
         }
         3 => e.embed_opt(
@@ -138,7 +135,8 @@ fn flush_pat_actions(
         let lang_opt = match mode {
             1 => Some(cm.strings[act.arg1 as usize]),
             2 => std::str::from_utf8(
-                &src[marks[act.arg1 as usize] as usize..marks[act.arg2 as usize] as usize],
+                &src[marks[(act.arg1 & 0x0f) as usize] as usize
+                    ..marks[(act.arg1 >> 4) as usize] as usize],
             )
             .ok()
             .filter(|s| !s.is_empty()),
@@ -161,7 +159,7 @@ fn flush_pat_actions(
                 }),
                 1 | 2 => lang_opt.map(|s| EmbedTarget::Lookup {
                     lang: s.into(),
-                    fallback: TokenKind::Plain,
+                    fallback: TokenKind::from_u8(act.arg2),
                 }),
                 3 => Some(EmbedTarget::SelfMode {
                     start_mode: act.arg1,

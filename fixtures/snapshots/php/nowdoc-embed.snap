@@ -1,0 +1,74 @@
+| <?php
+  ^^^^^ kwd
+| $q = <<<'SQL'
+  ^^ var
+     ^ oper
+       ^^^ oper
+          ^^^^^ kwd
+| SELECT id, name
+  ^^^^^^ kwd
+         ^^ var
+           ^ punct
+             ^^^^ var
+| FROM users
+  ^^^^ kwd
+       ^^^^^ var
+| WHERE active = true;
+  ^^^^^ kwd
+        ^^^^^^ var
+               ^ oper
+                 ^^^^ const
+                     ^ punct
+| SQL;
+  ^^^ kwd
+     ^ punct
+|
+| function payload(): string {
+  ^^^^^^^^ kwd
+           ^^^^^^^ func
+                  ^^^ punct
+                      ^^^^^^ type
+                             ^ punct
+|     return <<<'JSON'
+      ^^^^^^ kwd
+             ^^^ oper
+                ^^^^^^ kwd
+|     {"ok": true, "count": 3}
+      ^ punct
+       ^^^^ prop
+           ^ punct
+             ^^^^ const
+                 ^ punct
+                   ^^^^^^^ prop
+                          ^ punct
+                            ^ num
+                             ^ punct
+|     JSON;
+  ^^^^^^^^ kwd
+          ^ punct
+| }
+  ^ punct
+|
+| $text = <<<'TEXT'
+  ^^^^^ var
+        ^ oper
+          ^^^ oper
+             ^^^^^^ kwd
+| SELECT 1
+  ^^^^^^^^~ str
+| TEXT;
+  ^^^^ kwd
+      ^ punct
+|
+| $interp = <<<SQL
+  ^^^^^^^ var
+          ^ oper
+            ^^^ oper
+               ^^^ kwd
+| SELECT id FROM users WHERE id = $id;
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ str
+                                  ^^^ var
+                                     ^~ str
+| SQL;
+  ^^^ kwd
+     ^ punct

@@ -190,13 +190,15 @@ function buildBashSpec(opts: {
       if (heredocStr) {
         const bashDelimWord = p.span(cs.not(cs.allWs, "'\"\\;|&<>()"), { min: 1, max: 32 });
         const bashDoc = heredoc().restOfLine(p.span(cs.not("\n")).embedMode(arg));
-        const bashQuotedDoc = bashDoc.delim((cap) =>
-          p.choice(
-            p.seq("'", p.look(p.char(cs.identStart)), cap(bashDelimWord), "'"),
-            p.seq('"', p.look(p.char(cs.identStart)), cap(bashDelimWord), '"'),
-            p.seq("\\", p.look(p.char(cs.identStart)), cap(bashDelimWord)),
-          ),
-        );
+        const bashQuotedDoc = bashDoc
+          .delim((cap) =>
+            p.choice(
+              p.seq("'", p.look(p.char(cs.identStart)), cap(bashDelimWord), "'"),
+              p.seq('"', p.look(p.char(cs.identStart)), cap(bashDelimWord), '"'),
+              p.seq("\\", p.look(p.char(cs.identStart)), cap(bashDelimWord)),
+            ),
+          )
+          .bodyEmbedByDelim();
         const bashInterpDoc = bashDoc
           .delim((cap) => p.seq(p.look(p.char(cs.identStart)), cap(bashDelimWord)))
           .bodyMode(heredocStr, "str");

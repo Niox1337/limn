@@ -238,15 +238,27 @@ function emitEmbedOp(
       TOKEN_KIND_ID[node.fallback ?? "plain"],
     );
   } else if (node.lookup) {
-    buf.push(PatOp.Embed, slotA, slotB, 1 | trackBits, ctx.strIdx(node.lookup), 0);
+    buf.push(
+      PatOp.Embed,
+      slotA,
+      slotB,
+      1 | trackBits,
+      ctx.strIdx(node.lookup),
+      TOKEN_KIND_ID[node.fallback ?? "plain"],
+    );
   } else if (node.captureSlots) {
+    const capA = getSlot(alloc, node.captureSlots[0]);
+    const capB = getSlot(alloc, node.captureSlots[1]);
+    if (capA > 15 || capB > 15) {
+      throw new Error(`embed capture slot out of 4-bit range (${capA}, ${capB})`);
+    }
     buf.push(
       PatOp.Embed,
       slotA,
       slotB,
       2 | trackBits,
-      getSlot(alloc, node.captureSlots[0]),
-      getSlot(alloc, node.captureSlots[1]),
+      capA | (capB << 4),
+      TOKEN_KIND_ID[node.fallback ?? "plain"],
     );
   } else if (node.selfMode) {
     buf.push(

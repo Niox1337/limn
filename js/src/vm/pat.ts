@@ -68,12 +68,12 @@ export function dispatchEmbed(
     const loader = cm.embeds[target.embedIdx];
     e.embedOpt(src, a, b, loader !== undefined ? loader()?.scan : undefined, target.fallback, resumed, frame);
   } else if (target.tag === 2) {
-    if (target.lang.length === 0) {
-      e.emitVM(a, b, target.fallback);
+    const g = target.lang.length > 0 ? e.lookup(target.lang) : undefined;
+    if (g === undefined) {
+      if (target.fallback !== TokenKind.Plain) e.emitVM(a, b, target.fallback);
       return;
     }
-    const g = e.lookup(target.lang);
-    e.embedOpt(src, a, b, g?.scan, target.fallback, resumed, g !== undefined ? frame : undefined);
+    e.embedOpt(src, a, b, g.scan, TokenKind.Plain, resumed, frame);
   } else {
     const targetMode = target.startMode;
     e.embedOpt(src, a, b, (sub, child) => scanVMMode(sub, cm, targetMode, child), target.fallback, resumed, frame);
@@ -188,9 +188,13 @@ function flushPatActs(
         mode === 0
           ? { tag: 1, embedIdx: arg1, fallback: arg2 as TokenKind }
           : mode === 1
-            ? { tag: 2, lang: cm.strings[arg1]!, fallback: TokenKind.Plain }
+            ? { tag: 2, lang: cm.strings[arg1]!, fallback: arg2 as TokenKind }
             : mode === 2
-              ? { tag: 2, lang: src.slice(marks[arg1]!, marks[arg2]!), fallback: TokenKind.Plain }
+              ? {
+                  tag: 2,
+                  lang: src.slice(marks[arg1 & 0x0f]!, marks[arg1 >>> 4]!),
+                  fallback: arg2 as TokenKind,
+                }
               : { tag: 3, startMode: arg1, fallback: arg2 as TokenKind };
       let frame: EmbedFrame | undefined;
       if (

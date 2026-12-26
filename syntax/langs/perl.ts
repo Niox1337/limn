@@ -61,7 +61,8 @@ export default regexCodeLang({
     const perlQuotedDoc = heredoc()
       .space(p.span(cs.ws))
       .restOfLine(restOfLine)
-      .delim((cap) => p.choice(p.seq("'", cap(delimWord), "'"), p.seq("\\", cap(delimWord))));
+      .delim((cap) => p.choice(p.seq("'", cap(delimWord), "'"), p.seq("\\", cap(delimWord))))
+      .bodyEmbedByDelim();
     const perlInterpQuotedDoc = heredoc()
       .space(p.span(cs.ws))
       .restOfLine(restOfLine)

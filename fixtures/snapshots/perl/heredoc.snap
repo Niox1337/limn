@@ -52,7 +52,15 @@
               ^^^^ kwd
                   ^ punct
 | SELECT * FROM users WHERE id = $id;
-  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^~ str
+  ^^^^^^ kwd
+         ^ oper
+           ^^^^ kwd
+                ^^^^^ var
+                      ^^^^^ kwd
+                            ^^ var
+                               ^ oper
+                                  ^^ var
+                                    ^ punct
 | SQL
   ^^^ kwd
 | my $mask = 1<<BIT;

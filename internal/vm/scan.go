@@ -63,11 +63,14 @@ func dispatchEmbed(src string, a, b int, target embedTarget, cm *compiledVM, e *
 		}
 		e.EmbedTracked(src, a, b, g, nil, target.fallback, resumed, frame)
 	case targetKindLookup:
-		if target.lang == "" {
-			e.EmitVM(a, b, target.fallback)
+		g := e.Lookup(target.lang)
+		if g == nil {
+			if target.fallback != limn.Plain {
+				e.EmitVM(a, b, target.fallback)
+			}
 			return
 		}
-		e.EmbedTracked(src, a, b, e.Lookup(target.lang), nil, target.fallback, resumed, frame)
+		e.EmbedTracked(src, a, b, g, nil, limn.Plain, resumed, frame)
 	case targetKindSelfMode:
 		sm := target.idx
 		e.EmbedTracked(src, a, b, nil, func(sub string, child *limn.Emitter) {

@@ -1,0 +1,95 @@
+| cat <<'SQL'
+  ^^^ func
+      ^^ oper
+        ^^^^^ kwd
+| SELECT id
+  ^^^^^^ kwd
+         ^^ var
+| FROM users
+  ^^^^ kwd
+       ^^^^^ var
+| WHERE active = true;
+  ^^^^^ kwd
+        ^^^^^^ var
+               ^ oper
+                 ^^^^ const
+                     ^ punct
+| SQL
+  ^^^ kwd
+|
+| cat <<"JSON"
+  ^^^ func
+      ^^ oper
+        ^^^^^^ kwd
+| {"host": "localhost", "port": 5432}
+  ^ punct
+   ^^^^^^ prop
+         ^ punct
+           ^^^^^^^^^^^ str
+                      ^ punct
+                        ^^^^^^ prop
+                              ^ punct
+                                ^^^^ num
+                                    ^ punct
+| JSON
+  ^^^^ kwd
+|
+| cat <<\YAML
+  ^^^ func
+      ^^ oper
+        ^^^^^ kwd
+| host: localhost
+  ^^^^ prop
+      ^ punct
+        ^^^^^^^^^ str
+| port: 5432
+  ^^^^ prop
+      ^ punct
+        ^^^^ num
+| YAML
+  ^^^^ kwd
+|
+| cat <<-'HTML'
+  ^^^ func
+      ^^^ oper
+         ^^^^^^ kwd
+| 	<div class="box">
+  	^ punct
+  	 ^^^ kwd
+  	     ^^^^^ prop
+  	          ^ oper
+  	           ^^^^^ str
+  	                ^ punct
+| 	  <span>ok</span>
+  	  ^ punct
+  	   ^^^^ kwd
+  	       ^ punct
+  	          ^^ punct
+  	            ^^^^ kwd
+  	                ^ punct
+| 	</div>
+  	^^ punct
+  	  ^^^ kwd
+  	     ^ punct
+| 	HTML
+  ^^^^^ kwd
+|
+| cat <<'CMD'
+  ^^^ func
+      ^^ oper
+        ^^^^^ kwd
+| echo stay string
+  ^^^^^^^^^^^^^^^^~ str
+| CMD
+  ^^^ kwd
+|
+| cat <<SQL
+  ^^^ func
+      ^^ oper
+        ^^^ kwd
+| SELECT id FROM users WHERE id = $ID;
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ str
+                                  ^^^ var
+                                     ^~ str
+| SQL
+  ^^^ kwd

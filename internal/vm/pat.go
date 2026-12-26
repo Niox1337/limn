@@ -111,11 +111,13 @@ func flushPatActs(src string, acts []patAction, marks *[16]uint32, lastClose clo
 		case 0:
 			target = embedTarget{tag: targetKindDirect, idx: act.arg1, fallback: limn.TokenKind(act.arg2)}
 		case 1, 2:
-			lang := cm.strings[act.arg1]
-			if act.mode&3 == 2 {
-				lang = src[marks[act.arg1]:marks[act.arg2]]
+			lang := ""
+			if act.mode&3 == 1 {
+				lang = cm.strings[act.arg1]
+			} else {
+				lang = src[marks[act.arg1&0x0f]:marks[act.arg1>>4]]
 			}
-			target = embedTarget{tag: targetKindLookup, fallback: limn.Plain, lang: lang}
+			target = embedTarget{tag: targetKindLookup, fallback: limn.TokenKind(act.arg2), lang: lang}
 			if trackOK && (lang == "" || len(lang) > 255 || e.Lookup(lang) == nil) {
 				trackOK = false
 			}

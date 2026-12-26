@@ -960,6 +960,18 @@ fn custom_checkpoint_isolation_and_http_embed_resume() {
         },
     );
     assert_eq!(cps_a, cps_b);
+
+    // 5. Partial registry: allowlisted non-interpolated heredoc falls back to
+    //    String (not Plain).
+    let rb_only = limn::Registry::new([limn::lang::rb().clone()]);
+    let hd_src = "q = <<~'SQL'\n  SELECT 1\nSQL\n";
+    let hd_toks = rb_only.tokenize(hd_src, "rb");
+    let body_off = hd_src.find("SELECT").unwrap() as u32;
+    let body_tok = hd_toks
+        .iter()
+        .find(|t| t.start <= body_off && body_off < t.end)
+        .expect("missing heredoc body token");
+    assert_eq!(body_tok.kind, TokenKind::String);
 }
 
 #[test]

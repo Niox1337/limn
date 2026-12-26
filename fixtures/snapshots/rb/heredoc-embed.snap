@@ -1,0 +1,102 @@
+| q = <<~'SQL'.strip
+  ^ var
+    ^ oper
+      ^^^ oper
+         ^^^^^ kwd
+              ^ punct
+               ^^^^^ prop
+|   /* active users */
+    ^^^^^^^^^^^^^^^^^^ cmnt
+|   SELECT id, name
+    ^^^^^^ kwd
+           ^^ var
+             ^ punct
+               ^^^^ var
+|   FROM users
+    ^^^^ kwd
+         ^^^^^ var
+|   WHERE active = true
+    ^^^^^ kwd
+          ^^^^^^ var
+                 ^ oper
+                   ^^^^ const
+| SQL
+  ^^^ kwd
+|
+| markup = <<-'HTML'
+  ^^^^^^ var
+         ^ oper
+           ^^^ oper
+              ^^^^^^ kwd
+|   <div class="card">
+    ^ punct
+     ^^^ kwd
+         ^^^^^ prop
+              ^ oper
+               ^^^^^^ str
+                     ^ punct
+|     <span>hello</span>
+      ^ punct
+       ^^^^ kwd
+           ^ punct
+                 ^^ punct
+                   ^^^^ kwd
+                       ^ punct
+|   </div>
+    ^^ punct
+      ^^^ kwd
+         ^ punct
+| HTML
+  ^^^^ kwd
+|
+| cfg = <<'JSON'
+  ^^^ var
+      ^ oper
+        ^^ oper
+          ^^^^^^ kwd
+| {"ok": true, "n": 42}
+  ^ punct
+   ^^^^ prop
+       ^ punct
+         ^^^^ const
+             ^ punct
+               ^^^ prop
+                  ^ punct
+                    ^^ num
+                      ^ punct
+| JSON
+  ^^^^ kwd
+|
+| plain_text = <<~'TEXT'
+  ^^^^^^^^^^ var
+             ^ oper
+               ^^^ oper
+                  ^^^^^^ kwd
+|   SELECT 1
+  ^^^^^^^^^^~ str
+| TEXT
+  ^^^^ kwd
+|
+| log_msg = <<~'LOG'
+  ^^^^^^^ var
+          ^ oper
+            ^^^ oper
+               ^^^^^ kwd
+|   ERROR 500
+  ^^^^^^^^^^^~ str
+| LOG
+  ^^^ kwd
+|
+| interp = <<~SQL
+  ^^^^^^ var
+         ^ oper
+           ^^^ oper
+              ^^^ kwd
+|   SELECT id FROM t WHERE x = #{y}
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ str
+                               ^^ kwd
+                                 ^ var
+                                  ^ kwd
+                                   ~ str
+| SQL
+  ^^^ kwd

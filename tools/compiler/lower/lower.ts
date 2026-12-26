@@ -491,16 +491,12 @@ function lowerPatternNode(
         throw new Error(`${ctx.langName}: p.heredoc delim callback never called capture(...)`);
       }
 
-      const items: PatNode[] = [
-        { p: "token", body: { p: "lit", s: ast.open }, kind: ast.openKind },
-        lowerPatternNode(ctx, st, ast.space),
-        { p: "token", body: loweredDelim, kind: ast.delimKind },
-      ];
-      if (ast.restOfLine) items.push(lowerPatternNode(ctx, st, ast.restOfLine));
       const closeFlags =
         (ast.strip === "space" ? 1 : ast.strip === "tab" ? 2 : ast.strip === "ws" ? 3 : 0) |
         (ast.allowTrail ? 4 : 0);
-      items.push(
+      const loweredRest = ast.restOfLine ? lowerPatternNode(ctx, st, ast.restOfLine) : undefined;
+      const scanTail = (bodyAction: PatNode): PatNode[] => [
+        ...(loweredRest ? [loweredRest] : []),
         { p: "opt", item: { p: "lit", s: "\r" } },
         { p: "lit", s: "\n" },
         { p: "mark", slot: bodyStart },
@@ -513,20 +509,87 @@ function lowerPatternNode(
           bodyEndSlot: bodyEnd,
           closeEndSlot: closeEnd,
         },
-        ast.bodyMode !== undefined
-          ? {
-              p: "embed",
-              a: bodyStart,
-              b: bodyEnd,
-              selfMode: resolveMode(ctx, ast.bodyMode),
-              fallback: ast.bodyKind,
-            }
-          : ast.bodyEmbed
-            ? { p: "embed", a: bodyStart, b: bodyEnd, direct: ast.bodyEmbed, fallback: ast.bodyKind }
-            : { p: "emit", a: bodyStart, b: bodyEnd, kind: ast.bodyKind },
+        bodyAction,
         { p: "emit", a: bodyEnd, b: closeEnd, kind: ast.closeKind },
-      );
-      return { p: "seq", items };
+      ];
+
+      if (ast.bodyEmbedByDelim) {
+        const delimOuterA = allocSlot(st, "hdDelimA");
+        const delimOuterB = allocSlot(st, "hdDelimB");
+        const allowTableIdx = internTable(ctx, ast.bodyEmbedByDelim);
+        return {
+          p: "seq",
+          items: [
+            { p: "token", body: { p: "lit", s: ast.open }, kind: ast.openKind },
+            lowerPatternNode(ctx, st, ast.space),
+            { p: "mark", slot: delimOuterA },
+            loweredDelim,
+            { p: "mark", slot: delimOuterB },
+            {
+              p: "choice",
+              alts: [
+                {
+                  p: "seq",
+                  items: [
+                    {
+                      p: "emitTable",
+                      a: delimOuterA,
+                      b: delimOuterB,
+                      lookupA: delimStart,
+                      lookupB: delimEnd,
+                      table: allowTableIdx,
+                      fallback: ast.delimKind,
+                      requireHit: true,
+                    },
+                    ...scanTail({
+                      p: "embed",
+                      a: bodyStart,
+                      b: bodyEnd,
+                      captureSlots: [delimStart, delimEnd],
+                      fallback: ast.bodyKind,
+                    }),
+                  ],
+                },
+                {
+                  p: "seq",
+                  items: [
+                    { p: "emit", a: delimOuterA, b: delimOuterB, kind: ast.delimKind },
+                    ...scanTail({ p: "emit", a: bodyStart, b: bodyEnd, kind: ast.bodyKind }),
+                  ],
+                },
+              ],
+            },
+          ],
+        };
+      }
+
+      return {
+        p: "seq",
+        items: [
+          { p: "token", body: { p: "lit", s: ast.open }, kind: ast.openKind },
+          lowerPatternNode(ctx, st, ast.space),
+          { p: "token", body: loweredDelim, kind: ast.delimKind },
+          ...scanTail(
+            ast.bodyMode !== undefined
+              ? {
+                  p: "embed",
+                  a: bodyStart,
+                  b: bodyEnd,
+                  selfMode: resolveMode(ctx, ast.bodyMode),
+                  fallback: ast.bodyKind,
+                }
+              : ast.bodyEmbed
+                ? {
+                    p: "embed",
+                    a: bodyStart,
+                    b: bodyEnd,
+                    direct: ast.bodyEmbed,
+                    fallback: ast.bodyKind,
+                  }
+                : { p: "emit", a: bodyStart, b: bodyEnd, kind: ast.bodyKind },
+          ),
+        ],
+      };
     }
     case "indentBlock": {
       const blockStart = allocSlot(st, "blkHdr");

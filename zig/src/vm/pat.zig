@@ -150,21 +150,22 @@ noinline fn flushPatActs(
                     scan.dispatchEmbed(src, a, b, 1, act.arg1, "", fb, frame, false, cm, em);
                 },
                 1, 2 => {
-                    const lang = if (mode == 1) cm.str(act.arg1) else src[marks[act.arg1]..marks[act.arg2]];
+                    const fb: TokenKind = @fromBackingInt(@intCast(act.arg2));
+                    const lang = if (mode == 1) cm.str(act.arg1) else src[marks[act.arg1 & 0x0f]..marks[act.arg1 >> 4]];
                     if (lang.len == 0) {
-                        em.emitVM(a, b, .plain);
+                        if (fb != .plain) em.emitVM(a, b, fb);
                         continue;
                     }
                     var frame: ?engine.EmbedFrame = null;
                     if (base_frame) |bf| {
                         if (lang.len <= engine.max_embed_lang) {
                             var fr = bf;
-                            fr.target = .{ .tag = 2, .fallback = .plain, .lang_len = @intCast(lang.len) };
+                            fr.target = .{ .tag = 2, .fallback = fb, .lang_len = @intCast(lang.len) };
                             @memcpy(fr.target.lang[0..lang.len], lang);
                             frame = fr;
                         }
                     }
-                    scan.dispatchEmbed(src, a, b, 2, 0, lang, .plain, frame, false, cm, em);
+                    scan.dispatchEmbed(src, a, b, 2, 0, lang, fb, frame, false, cm, em);
                 },
                 3 => {
                     const fb: TokenKind = @fromBackingInt(@intCast(act.arg2));

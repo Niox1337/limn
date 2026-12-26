@@ -85,6 +85,7 @@ export interface HeredocOpts {
   readonly allowTrail?: boolean;
   readonly bodyKind: TokenKey;
   readonly bodyEmbed?: string;
+  readonly bodyEmbedByDelim?: WordTable;
   readonly bodyMode?: ModeTarget;
   readonly closeKind?: TokenKey;
 }
@@ -198,6 +199,7 @@ export type PatternAST =
       readonly allowTrail?: boolean;
       readonly bodyKind: TokenKey;
       readonly bodyEmbed?: string;
+      readonly bodyEmbedByDelim?: WordTable;
       readonly bodyMode?: ModeTarget;
       readonly closeKind: TokenKey;
     }
@@ -441,6 +443,7 @@ export const p = {
       allowTrail: opts.allowTrail,
       bodyKind: opts.bodyKind,
       bodyEmbed: opts.bodyEmbed,
+      bodyEmbedByDelim: opts.bodyEmbedByDelim,
       bodyMode: opts.bodyMode,
       closeKind: opts.closeKind ?? opts.delimKind,
     });

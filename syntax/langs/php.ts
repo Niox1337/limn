@@ -107,7 +107,10 @@ export default codeLang({
       ),
       lit(["<?php", "<?=", "?>"], "kwd"),
       lit(["?->", "->"], "oper", { trans: g.push(afterArrow) }),
-      phpDoc.delim((cap) => p.seq("'", cap(phpHeredocDelim), "'")).toRule(),
+      phpDoc
+        .delim((cap) => p.seq("'", cap(phpHeredocDelim), "'"))
+        .bodyEmbedByDelim()
+        .toRule(),
       phpDoc
         .delim((cap) => p.choice(p.seq('"', cap(phpHeredocDelim), '"'), cap(phpHeredocDelim)))
         .bodyMode(heredocStr)
