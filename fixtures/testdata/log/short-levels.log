@@ -1,0 +1,9 @@
+[10:15:02 INF] started
+[10:15:03 WRN] slow
+[10:15:04 DBG] cache
+[10:15:05 ERR] failed to open
+[10:15:06 FTL] stop
+[10:15:07 TRC] enter
+[10:15:08 VRB] detail
+[10:15:09 PNC] crash
+loss=inf val=+Inf mode=wrn tag=dbg file=page.ftl INF=1 INF_COUNT=2

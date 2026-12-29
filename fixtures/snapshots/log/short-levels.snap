@@ -1,0 +1,58 @@
+| [10:15:02 INF] started
+  ^ punct
+   ^^^^^^^^ cmnt
+            ^^^ ins
+               ^ punct
+| [10:15:03 WRN] slow
+  ^ punct
+   ^^^^^^^^ cmnt
+            ^^^ const
+               ^ punct
+| [10:15:04 DBG] cache
+  ^ punct
+   ^^^^^^^^ cmnt
+            ^^^ cmnt
+               ^ punct
+| [10:15:05 ERR] failed to open
+  ^ punct
+   ^^^^^^^^ cmnt
+            ^^^ err
+               ^ punct
+                 ^^^^^^ err
+| [10:15:06 FTL] stop
+  ^ punct
+   ^^^^^^^^ cmnt
+            ^^^ err
+               ^ punct
+| [10:15:07 TRC] enter
+  ^ punct
+   ^^^^^^^^ cmnt
+            ^^^ cmnt
+               ^ punct
+| [10:15:08 VRB] detail
+  ^ punct
+   ^^^^^^^^ cmnt
+            ^^^ cmnt
+               ^ punct
+| [10:15:09 PNC] crash
+  ^ punct
+   ^^^^^^^^ cmnt
+            ^^^ err
+               ^ punct
+| loss=inf val=+Inf mode=wrn tag=dbg file=page.ftl INF=1 INF_COUNT=2
+  ^^^^ prop
+      ^ oper
+           ^^^ prop
+              ^ oper
+                    ^^^^ prop
+                        ^ oper
+                             ^^^ prop
+                                ^ oper
+                                     ^^^^ prop
+                                         ^ oper
+                                                   ^^^ prop
+                                                      ^ oper
+                                                       ^ num
+                                                         ^^^^^^^^^ prop
+                                                                  ^ oper
+                                                                   ^ num

@@ -22,6 +22,15 @@ const logTable = words({
   cmnt: "debug trace verbose",
 });
 
+// Uppercase-only three-letter levels (e.g. Serilog {Level:u3}, zerolog ConsoleWriter),
+// kept case-sensitive so lowercase values like `loss=inf` or file extensions stay plain.
+const logShortLevelTable = words({
+  err: "FTL PNC",
+  const: "WRN",
+  ins: "INF",
+  cmnt: "DBG TRC VRB",
+});
+
 const LOG_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const twoDigits = p.seq(p.char(cs.digit), p.char(cs.digit));
@@ -124,6 +133,15 @@ export default defineLang(
       rule(logUuidPat, { prevNot: cs.identCont.union("-") }),
       rule(logNumberPat, { prevNot: cs.identCont.union("-") }),
       rule(p.seq(p.char(cs.identStart), p.span(logWordCont), p.look("=")).emit("prop")),
+      rule(
+        p.seq(
+          p
+            .seq(p.char(cs.of("DFIPTVW")), p.span(cs.upper, { min: 2, max: 2 }))
+            .classify(logShortLevelTable, "plain", { requireHit: true }),
+          p.notLook(p.char(cs.identCont)),
+        ),
+        { prevNot: cs.identCont },
+      ),
       ident({ table: logTable }),
       lit(["[", "]", "(", ")", "{", "}", ",", ";", ":"], "punct"),
       lit(["=", "-", ">"], "oper"),
