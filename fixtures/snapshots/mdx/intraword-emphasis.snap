@@ -1,0 +1,27 @@
+| 汉*斜体*
+    ^^^^^^ type
+| en*斜体*
+    ^^^^^^ type
+| 123*斜体*
+     ^^^^^^ type
+| _*斜体*
+   ^^^^^^ type
+| a*b*c and 2*3*4
+   ^^^ type
+             ^^^ type
+| foo*bar baz*
+     ^^^^^^^^^ type
+| 这是：*(注)* 中文*(注)* 这是*"重点"* a*_b_*
+        ^^^^^^ type
+                   ^^^^^^ type
+                              ^^^^^^^^ type
+                                        ^^^^^ type
+| 汉_斜体_ en_斜体_ _斜体_123
+| a*b
+| a*b *c*
+      ^^^ type
+| foo*.txt
+| foo*.txt *bar*
+           ^^^^^ type
+| Check *unclosed italic
+        ^^^^^^^^^^^^^^^^ type
