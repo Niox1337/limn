@@ -1,0 +1,97 @@
+| if (branch ==~ /^release$/) {
+  ^^ kwd
+     ^ punct
+      ^^^^^^ var
+             ^^^ oper
+                 ^^^^^^^^^^^ str
+                            ^ punct
+                              ^ punct
+|     path = path.replaceAll(/\/*/, 'it')
+      ^^^^ var
+           ^ oper
+             ^^^^ var
+                 ^ punct
+                  ^^^^^^^^^^ func
+                            ^ punct
+                             ^ str
+                              ^^ esc
+                                ^^ str
+                                  ^ punct
+                                    ^^^^ str
+                                        ^ punct
+| }
+  ^ punct
+| def quote = /it's "${user.name}" $path/
+  ^^^ kwd
+      ^^^^^ var
+            ^ oper
+              ^^^^^^^ str
+                     ^^ kwd
+                       ^^^^ var
+                           ^ punct
+                            ^^^^ prop
+                                ^ kwd
+                                 ^^ str
+                                   ^^^^^ var
+                                        ^ str
+| def (dir, all) = [/C:\dir/, /a
+  ^^^ kwd
+      ^ punct
+       ^^^ var
+          ^ punct
+            ^^^ var
+               ^ punct
+                 ^ oper
+                   ^ punct
+                    ^^^^^^^^ str
+                            ^ punct
+                              ^^~ str
+|   b/, // it's
+  ^^^^ str
+      ^ punct
+        ^^^^^^^ cmnt
+|   /it's/]
+    ^^^^^^ str
+          ^ punct
+| switch (name) { case /v\d+$/: return /'/ }
+  ^^^^^^ kwd
+         ^ punct
+          ^^^^ var
+              ^ punct
+                ^ punct
+                  ^^^^ kwd
+                       ^^^^^^^ str
+                              ^ punct
+                                ^^^^^^ kwd
+                                       ^^^ str
+                                           ^ punct
+| def half = total / 2 // the user's half
+  ^^^ kwd
+      ^^^^ var
+           ^ oper
+             ^^^^^ var
+                   ^ oper
+                     ^ num
+                       ^^^^^^^^^^^^^^^^^^ cmnt
+| def mb = file.length() / 1024 / 1024 + sizes[0] / i++ / 2
+  ^^^ kwd
+      ^^ var
+         ^ oper
+           ^^^^ var
+               ^ punct
+                ^^^^^^ func
+                      ^^ punct
+                         ^ oper
+                           ^^^^ num
+                                ^ oper
+                                  ^^^^ num
+                                       ^ oper
+                                         ^^^^^ var
+                                              ^ punct
+                                               ^ num
+                                                ^ punct
+                                                  ^ oper
+                                                    ^ var
+                                                     ^^ oper
+                                                        ^ oper
+                                                          ^ num
