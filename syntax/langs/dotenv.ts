@@ -16,6 +16,7 @@ export default defineLang(
     name: "dotenv",
     aliases: ["env"],
     group: "data",
+    filenames: [".env", ".env.*"],
     extensions: ["env"],
   },
   (g) => {

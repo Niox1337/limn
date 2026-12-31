@@ -53,13 +53,15 @@ func (p *Pool) compiledMasks() []bitMask {
 
 // Spec holds precompiled V2 bytecode and pools for a VM-driven language grammar.
 type Spec struct {
-	Name      string
-	Aliases   []string
-	StartMode uint8
-	Pool      *Pool
-	Tables    []WordTableSpec
-	Embeds    []func() *limn.Grammar
-	Code      string
+	Name       string
+	Aliases    []string
+	Filenames  []string
+	Extensions []string
+	StartMode  uint8
+	Pool       *Pool
+	Tables     []WordTableSpec
+	Embeds     []func() *limn.Grammar
+	Code       string
 }
 
 // V2 rule, pattern, flag, transition, and dispatch action constants.

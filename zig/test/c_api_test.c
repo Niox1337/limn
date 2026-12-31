@@ -33,6 +33,20 @@ int main(void) {
   assert(limn_has_lang("GOLANG", 6));
   assert(!limn_has_lang("no-such-lang", 12));
 
+  size_t path_lang_len = 0;
+  const char *p_lang = limn_lang_for_path("/srv/Dockerfile.prod", 20, &path_lang_len);
+  assert(p_lang != NULL && path_lang_len == 6 && strcmp(p_lang, "docker") == 0);
+  p_lang = limn_lang_for_path("views/home.blade.php", 20, &path_lang_len);
+  assert(p_lang != NULL && path_lang_len == 5 && strcmp(p_lang, "blade") == 0);
+  p_lang = limn_lang_for_path("C:\\repo\\.env.local", 18, &path_lang_len);
+  assert(p_lang != NULL && path_lang_len == 6 && strcmp(p_lang, "dotenv") == 0);
+  p_lang = limn_lang_for_path("Makefile.toml", 13, &path_lang_len);
+  assert(p_lang != NULL && path_lang_len == 4 && strcmp(p_lang, "toml") == 0);
+  p_lang = limn_lang_for_path("Dockerfile.", 11, &path_lang_len);
+  assert(p_lang == NULL && path_lang_len == 0);
+  p_lang = limn_lang_for_path("foo.unknown", 11, &path_lang_len);
+  assert(p_lang == NULL && path_lang_len == 0);
+
   size_t theme_count = limn_theme_count();
   assert(theme_count > 0);
   assert(limn_theme_name(0) != NULL);

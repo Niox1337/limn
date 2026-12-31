@@ -47,18 +47,41 @@ function checkSpecs(
       seenNames.set(key, lang.name);
     }
     for (const f of lang.filenames ?? []) {
-      if (f !== f.toLowerCase()) {
-        throw new Error(`${lang.name}: filename ${JSON.stringify(f)} must be lowercase`);
+      if (f.length === 0 || f !== f.toLowerCase() || /[\s/\\]/.test(f)) {
+        throw new Error(
+          `${lang.name}: filename ${JSON.stringify(f)} must be non-empty lowercase without whitespace or path separators`,
+        );
       }
-      const prev = seenFilenames.get(f);
+      let key = f;
+      if (f.includes("*")) {
+        if (!f.endsWith(".*") || f.length <= 2 || f.slice(0, -2).includes("*") || f.endsWith("..*")) {
+          throw new Error(
+            `${lang.name}: filename pattern ${JSON.stringify(f)} must be an exact name or "prefix.*"`,
+          );
+        }
+        key = f.slice(0, -1); // "prefix."
+      } else if (f.endsWith(".")) {
+        throw new Error(`${lang.name}: filename ${JSON.stringify(f)} cannot end with "."`);
+      }
+      const prev = seenFilenames.get(key);
       if (prev) {
         throw new Error(`duplicate filename ${JSON.stringify(f)} in ${prev} and ${lang.name}`);
       }
-      seenFilenames.set(f, lang.name);
+      seenFilenames.set(key, lang.name);
     }
     for (const ext of lang.extensions ?? []) {
-      if (ext.startsWith(".") || ext !== ext.toLowerCase()) {
-        throw new Error(`${lang.name}: extension ${JSON.stringify(ext)} must be lowercase without leading dot`);
+      if (
+        ext.length === 0 ||
+        ext.startsWith(".") ||
+        ext.endsWith(".") ||
+        ext.includes("..") ||
+        ext.includes("*") ||
+        /[\s/\\]/.test(ext) ||
+        ext !== ext.toLowerCase()
+      ) {
+        throw new Error(
+          `${lang.name}: extension ${JSON.stringify(ext)} must be lowercase without leading/trailing dots, whitespace, wildcards, or path separators`,
+        );
       }
       const prev = seenExts.get(ext);
       if (prev) {

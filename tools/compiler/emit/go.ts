@@ -293,6 +293,18 @@ function renderGoGrammars(bundle: EncodedBundle): string {
         `[]string{${spec.aliases.map((a) => JSON.stringify(a)).join(", ")}},`,
       ]);
     }
+    if (spec.filenames?.length) {
+      pre.push([
+        "Filenames",
+        `[]string{${spec.filenames.map((f) => JSON.stringify(f)).join(", ")}},`,
+      ]);
+    }
+    if (spec.extensions?.length) {
+      pre.push([
+        "Extensions",
+        `[]string{${spec.extensions.map((e) => JSON.stringify(e)).join(", ")}},`,
+      ]);
+    }
     pre.push(["Pool", `&pool${pascalCase(poolId)},`]);
     const post: Array<readonly [string, string]> = [
       ["Code", `${goByteStr(code)},`],
@@ -316,6 +328,12 @@ function renderGoGrammars(bundle: EncodedBundle): string {
     const aliasesExpr = spec.aliases?.length
       ? `[]string{${spec.aliases.map((a) => JSON.stringify(a)).join(", ")}}`
       : "nil";
+    const filenamesExpr = spec.filenames?.length
+      ? `[]string{${spec.filenames.map((f) => JSON.stringify(f)).join(", ")}}`
+      : "nil";
+    const extensionsExpr = spec.extensions?.length
+      ? `[]string{${spec.extensions.map((e) => JSON.stringify(e)).join(", ")}}`
+      : "nil";
     const body =
       baseLang || embeds.length
         ? [
@@ -324,6 +342,8 @@ function renderGoGrammars(bundle: EncodedBundle): string {
               ? [
                   `		s.Name = ${JSON.stringify(spec.name)}`,
                   `		s.Aliases = ${aliasesExpr}`,
+                  `		s.Filenames = ${filenamesExpr}`,
+                  `		s.Extensions = ${extensionsExpr}`,
                   ...(startMode ? [`		s.StartMode = ${startMode}`] : []),
                   ...(hasOwnTables ? [`		s.Tables = tables${p}`] : []),
                 ]
@@ -407,44 +427,6 @@ function renderGoRegistry(publicLangs: readonly LangMeta[]): string {
   return lines.join("\n") + "\n";
 }
 
-function renderGoCLIExtensions(publicLangs: readonly LangMeta[]): string {
-  const lines: string[] = [
-    HEADER,
-    "",
-    "package main",
-    "",
-    "import (",
-    '	"path/filepath"',
-    '	"strings"',
-    ")",
-    "",
-    "func langFromFilename(name string) string {",
-    "	base := strings.ToLower(filepath.Base(name))",
-    "	switch base {",
-  ];
-  for (const lang of publicLangs) {
-    if (!lang.filenames?.length) continue;
-    lines.push(
-      `	case ${lang.filenames.map((f) => JSON.stringify(f)).join(", ")}:`,
-    );
-    lines.push(`		return ${JSON.stringify(lang.name)}`);
-  }
-  lines.push(
-    "	}",
-    '	ext := strings.TrimPrefix(strings.ToLower(filepath.Ext(base)), ".")',
-    "	switch ext {",
-  );
-  for (const lang of publicLangs) {
-    if (!lang.extensions?.length) continue;
-    lines.push(
-      `	case ${lang.extensions.map((e) => JSON.stringify(e)).join(", ")}:`,
-    );
-    lines.push(`		return ${JSON.stringify(lang.name)}`);
-  }
-  lines.push("	}", '	return ""', "}");
-  return lines.join("\n") + "\n";
-}
-
 function renderGoDetect(detect: DetectData): string {
   const lines: string[] = [
     HEADER,
@@ -510,7 +492,6 @@ export function generateGo(input: CompileInput): GeneratedFile[] {
     ["theme/themes_gen.go", renderGoThemes(input.themes)],
     ["lang/grammars_gen.go", renderGoGrammars(input.bundle)],
     ["lang/lang_gen.go", renderGoRegistry(input.publicLangs)],
-    ["cmd/limn/ext_gen.go", renderGoCLIExtensions(input.publicLangs)],
     ["detect_gen.go", renderGoDetect(input.detect)],
   ];
 }

@@ -29,6 +29,7 @@ export default defineLang(
   {
     name: "toml",
     group: "data",
+    filenames: ["cargo.lock", "poetry.lock", "uv.lock", "pipfile"],
     extensions: ["toml"],
   },
   (g) => {

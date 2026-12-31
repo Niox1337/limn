@@ -798,8 +798,9 @@ var poolRegex = vm.Pool{
 }
 
 var specAbap = vm.Spec{
-	Name: "abap",
-	Pool: &poolApp,
+	Name:       "abap",
+	Extensions: []string{"abap"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "ABSTRACT ADD ALIASES ALL AND APPEND AS ASCENDING ASSIGN ASSIGNING AT AUTHORITY-CHECK BEGIN BETWEEN BY CALL CASE CATCH CHANGING CHECK CLASS CLASS-DATA CLASS-METHODS CLEAR CLOSE COLLECT COMMIT CONCATENATE CONDENSE CONSTANTS CONTINUE CONTROLS CONVERT CORRESPONDING COUNT CREATE DATA DEFAULT DEFERRED DEFINITION DELETE DESCENDING DESCRIBE DISTINCT DO ELSE ELSEIF END ENDAT ENDCASE ENDCATCH ENDCLASS ENDDO ENDFORM ENDFUNCTION ENDIF ENDINTERFACE ENDLOOP ENDMETHOD ENDMODULE ENDPROVIDE ENDSELECT ENDTRY ENDWHILE ENHANCEMENT EVENTS EXCEPTIONS EXCLUDING EXIT EXPORT EXPORTING EXTENDS FIELD-GROUPS FIELD-SYMBOLS FINAL FIND FOR FORM FORMAT FREE FROM FUNCTION FUNCTION-POOL GENERATE GET GROUP GROUPS HAVING HEADER HIDE IF IMPLEMENTATION IMPORT IMPORTING IN INCLUDE INDEX INITIAL INITIALIZATION INNER INSERT INTERFACE INTERFACES INTO IS JOIN KEY LAST LEAVING LEFT LENGTH LIKE LINE LINE-COUNT LINES LOAD LOCAL LOOP MAP MATCH MAXIMUM MESSAGE METHOD METHODS MINIMUM MODIFY MODULE MOVE MOVE-CORRESPONDING MULTIPLY NEW NEXT NO NOT NUMBER OCCURS OF OFFSET ON OPEN OR ORDER OTHERS OUT OUTPUT OVERLAY PACK PARAMETERS PERFORM POSITION PRIVATE PROTECTED PUBLIC PUT RAISE RAISING RANGES READ RECEIVE RECEIVING REDEFINITION REDUCE REF REFRESH REJECT REPLACE REPORT RESERVE RESET RETURN RETURNING RIGHT ROLLBACK ROWS SCAN SEARCH SECTION SELECT SELECTION-SCREEN SEND SEPARATED SET SHIFT SINGLE SKIP SORT SPLIT STANDARD START-OF-SELECTION STATICS STEP-LOOP STOP STRUCTURE SUBMIT SUBTRACT SUM SUMMARY SUPPRESS SWITCH SY-SUBRC SY-TABIX SY-INDEX TABLES TABLE TESTING THEN TIME TIMES TITLE TO TOP-OF-PAGE TRANSFER TRANSLATE TRANSPORTING TRY TYPE TYPES ULINE UNASSIGN UNPACK UNTIL UP UPDATE USING VALUE VALUES VARYING WHEN WHERE WHILE WINDOW WITH WORK WRITE"}, {Kind: 2, Words: "I F P C N D T X STRING XSTRING DECFLOAT16 DECFLOAT34 INT8 ABAP_BOOL"}, {Kind: 3, Words: "ABAP_TRUE ABAP_FALSE SPACE SY-DATUM SY-UZEIT"}}},
 	},
@@ -809,9 +810,10 @@ var specAbap = vm.Spec{
 }
 
 var specAda = vm.Spec{
-	Name:    "ada",
-	Aliases: []string{"adb", "ads"},
-	Pool:    &poolSystems,
+	Name:       "ada",
+	Aliases:    []string{"adb", "ads"},
+	Extensions: []string{"adb", "ads", "ada"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abort abs abstract accept access aliased and array at begin body case constant declare delay delta digits do else elsif end entry exception exit for function generic goto if in interface is limited loop mod new not of or others out overriding package pragma private procedure protected raise range record rem renames requeue return reverse select separate some subtype synchronized tagged task terminate then type until use when while with xor"}, {Kind: 2, Words: "boolean character wide_character integer natural positive float long_float duration string"}, {Kind: 3, Words: "true false null"}}},
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "all"}}},
@@ -822,9 +824,10 @@ var specAda = vm.Spec{
 }
 
 var specAhk = vm.Spec{
-	Name:    "ahk",
-	Aliases: []string{"autohotkey", "ahk1", "ahk2"},
-	Pool:    &poolScripting,
+	Name:       "ahk",
+	Aliases:    []string{"autohotkey", "ahk1", "ahk2"},
+	Extensions: []string{"ahk", "ah2"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and as break byref case catch class contains continue default else extends finally for global goto if in is local loop new not or return static super switch this throw try until while"}, {Kind: 3, Words: "true false unset"}}},
 	},
@@ -834,9 +837,10 @@ var specAhk = vm.Spec{
 }
 
 var specAngular = vm.Spec{
-	Name:    "angular",
-	Aliases: []string{"angular-html", "ng-html", "ng"},
-	Pool:    &poolWeb,
+	Name:       "angular",
+	Aliases:    []string{"angular-html", "ng-html", "ng"},
+	Extensions: []string{"component.html"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as of track let in instanceof typeof new void delete await"}, {Kind: 3, Words: "true false null undefined NaN Infinity"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "on when prefetch hydrate never after minimum in instanceof typeof new void delete await"}, {Kind: 3, Words: "true false null undefined NaN Infinity"}}},
@@ -855,9 +859,10 @@ var specAngular = vm.Spec{
 }
 
 var specAntlr = vm.Spec{
-	Name:    "antlr",
-	Aliases: []string{"g4"},
-	Pool:    &poolData,
+	Name:       "antlr",
+	Aliases:    []string{"g4"},
+	Extensions: []string{"g4"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "catch channels finally fragment grammar import lexer locals mode options parser private protected public returns throws tokens"}, {Kind: 3, Words: "EOF skip more popMode pushMode type channel"}}},
 	},
@@ -866,9 +871,11 @@ var specAntlr = vm.Spec{
 }
 
 var specApache = vm.Spec{
-	Name:    "apache",
-	Aliases: []string{"htaccess", "apacheconf", "httpd"},
-	Pool:    &poolData,
+	Name:       "apache",
+	Aliases:    []string{"htaccess", "apacheconf", "httpd"},
+	Filenames:  []string{".htaccess", "httpd.conf", "apache2.conf"},
+	Extensions: []string{"htaccess"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "AccessFileName Action AddAlt AddCharset AddDefaultCharset AddDescription AddEncoding AddHandler AddIcon AddLanguage AddOutputFilter AddOutputFilterByType AddType Alias AliasMatch Allow AllowEncodedSlashes AllowOverride AllowOverrideList AuthBasicProvider AuthGroupFile AuthName AuthType AuthUserFile BalancerMember BrowserMatch BrowserMatchNoCase CacheDefaultExpire CacheDisable CacheEnable CacheQuickHandler CacheRoot CGIDScriptTimeout ContentDigest CustomLog DefaultType Define DeflateCompressionLevel Deny DirectoryIndex DirectorySlash DocumentRoot EnableMMAP EnableSendfile ErrorDocument ErrorLog ErrorLogFormat ExpiresActive ExpiresByType ExpiresDefault ExtendedStatus FallbackResource FileETag FilterChain FilterDeclare FilterProvider ForceType Group H2Direct H2Push Header HeaderName HostnameLookups Include IncludeOptional IndexIgnore IndexOptions KeepAlive KeepAliveTimeout LimitRequestBody LimitRequestFieldSize LimitRequestFields LimitRequestLine Listen ListenBacklog LoadFile LoadModule LogFormat LogLevel MaxConnectionsPerChild MaxKeepAliveRequests MaxRequestWorkers MaxSpareServers MaxSpareThreads MinSpareServers MinSpareThreads Mutex Options Order PassEnv PidFile Protocols ProxyErrorOverride ProxyPass ProxyPassMatch ProxyPassReverse ProxyPreserveHost ProxyRequests ProxySet ProxyTimeout ReadmeName Redirect RedirectMatch RedirectPermanent RedirectTemp RemoteIPHeader RemoteIPTrustedProxy RequestHeader Require RewriteBase RewriteCond RewriteEngine RewriteMap RewriteOptions RewriteRule Satisfy ScriptAlias ScriptAliasMatch SendBufferSize ServerAdmin ServerAlias ServerName ServerRoot ServerSignature ServerTokens SetEnv SetEnvIf SetEnvIfNoCase SetHandler SetInputFilter SetOutputFilter SSLCACertificateFile SSLCertificateChainFile SSLCertificateFile SSLCertificateKeyFile SSLCipherSuite SSLEngine SSLHonorCipherOrder SSLOpenSSLConfCmd SSLProtocol SSLProxyEngine SSLProxyVerify SSLSessionTickets SSLStaplingCache SSLUseStapling StartServers ThreadsPerChild TimeOut TraceEnable TransferLog TypesConfig UnDefine UnsetEnv Use UseCanonicalName User VirtualDocumentRoot"}}},
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 3, Words: "on off none all granted denied true false"}}},
@@ -879,8 +886,9 @@ var specApache = vm.Spec{
 }
 
 var specApex = vm.Spec{
-	Name: "apex",
-	Pool: &poolApp,
+	Name:       "apex",
+	Extensions: []string{"trigger"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract after and asc as before break bulk by catch class commit continue convertcurrency delete desc do else enum exception extends final finally for from future get global group having if implements in inherited insert instanceof interface into last like limit merge new not nulls offset on or order outer override package private protected public return rollback savepoint select sharing static super switch system testmethod then this throw trigger try undelete update upsert using virtual webservice when where while with without"}, {Kind: 2, Words: "Blob Boolean Date Datetime Decimal Double Id Integer Long Object String Time List Set Map SObject Database void"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -891,8 +899,9 @@ var specApex = vm.Spec{
 }
 
 var specApplescript = vm.Spec{
-	Name: "applescript",
-	Pool: &poolScripting,
+	Name:       "applescript",
+	Extensions: []string{"applescript", "scpt"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "about above after against and apart around as aside at back before beginning behind below beneath beside between but by considering contain contains continue copy div does eighth else end equal equals error every exit fifth first for fourth from front get given global if ignoring in instead into is it its last local me middle mod my ninth not of on onto or out over prop property put ref reference repeat return returning script second set seventh since sixth some start starts tell tenth that the then third through thru timeout times to transaction try until where while whose with without"}, {Kind: 2, Words: "alias boolean class date integer list number real record string text"}, {Kind: 3, Words: "true false null tab space linefeed quote"}}},
 	},
@@ -901,9 +910,10 @@ var specApplescript = vm.Spec{
 }
 
 var specTs = vm.Spec{
-	Name:    "ts",
-	Aliases: []string{"typescript", "mts", "cts"},
-	Pool:    &poolJs,
+	Name:       "ts",
+	Aliases:    []string{"typescript", "mts", "cts"},
+	Extensions: []string{"ts", "mts", "cts"},
+	Pool:       &poolJs,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "from get of set abstract accessor declare module namespace override type using"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as async asserts infer is keyof readonly satisfies"}}},
@@ -952,9 +962,10 @@ var tablesArkts = []vm.WordTableSpec{
 }
 
 var specAsciidoc = vm.Spec{
-	Name:    "asciidoc",
-	Aliases: []string{"adoc", "asciidoctor"},
-	Pool:    &poolDocs,
+	Name:       "asciidoc",
+	Aliases:    []string{"adoc", "asciidoctor"},
+	Extensions: []string{"adoc", "asciidoc", "asc"},
+	Pool:       &poolDocs,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "NOTE TIP IMPORTANT WARNING CAUTION source listing literal pass quote verse example sidebar open abstract appendix bibliography colophon dedication glossary index preface discrete float"}}},
 	},
@@ -965,9 +976,10 @@ var specAsciidoc = vm.Spec{
 }
 
 var specAsl = vm.Spec{
-	Name:    "asl",
-	Aliases: []string{"acpi", "dsl"},
-	Pool:    &poolSystems,
+	Name:       "asl",
+	Aliases:    []string{"acpi", "dsl"},
+	Extensions: []string{"asl", "dsl"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "acquire alias bankfield break breakpoint buffer case continue datatableregion default definitionblock device else elseif event external fatal field if include indexfield load loadtable method mutex name noop notify operationregion package powerresource processor release reset resourcetemplate return scope signal sleep stall switch thermalzone unload wait while"}, {Kind: 2, Words: "bufffieldobj buffobj ddbhandleobj debugobj deviceobj eventobj fieldunitobj intobj methodobj mutexobj opregionobj pkgobj powerresobj processorobj strobj thermalzoneobj unknownobj"}, {Kind: 3, Words: "activehigh activelow addressrangeacpi addressrangememory addressrangenvs addressrangereserved anyacc bufferacc byteacc cacheable dwordacc edge embeddedcontrol exclusive false ffixedhw generalpurposeio genericserialbus iorestrictioninputonly iorestrictionnone iorestrictionoutputonly ipmi level lock maxfixed maxnotfixed minfixed minnotfixed nolock noncacheable notserialized one ones pcc pci_config pcibartarget posdecode prefetchable preserve pulldown pullnone pullup pulldefault qwordacc readonly readwrite resourceconsumer resourceproducer revision serialized shared smbus subdecode systemcmos systemio systemmemory true wordacc writeasones writeaszeros writecombining zero"}}},
 	},
@@ -977,9 +989,10 @@ var specAsl = vm.Spec{
 }
 
 var specAsm = vm.Spec{
-	Name:    "asm",
-	Aliases: []string{"s", "nasm", "assembly", "mipsasm", "mips", "riscv"},
-	Pool:    &poolSystems,
+	Name:       "asm",
+	Aliases:    []string{"s", "nasm", "assembly", "mipsasm", "mips", "riscv"},
+	Extensions: []string{"asm", "s", "nasm"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "define idefine xdefine ixdefine undef assign iassign defstr idefstr deftok ideftok include pathsearch depend macro imacro rmacro irmacro endmacro exitmacro local rotate rep endrep exitrep if ifdef ifndef ifidn ifidni ifid ifnum ifstr ifempty ifenv elif elifdef elifndef elifidn elifidni elifid elifnum elifstr elifempty elifenv else endif push pop repl use pragma error warning fatal line strlen substr strcat"}}},
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "mov movq movl movw movb movzx movsx movabs movsd movss movaps movups movdqa movdqu movsb movsw movsq stosb stosw stosd stosq lodsb lodsw lodsd lodsq scasb cmpsb lea leaq push pushq pop popq xchg bswap add addq addl adc sub subq subl sbb mul mulq imul imulq div divq idiv idivq inc dec neg and or xor not shl shr sar sal rol ror bt bts btr btc bsf bsr cmp cmpq cmpl test cmove cmovne cmovg cmovl cmovge cmovle sete setne setg setl setge setle cbw cwde cdqe cdq cqo jmp je jne jz jnz jg jge jl jle ja jae jb jbe jo jno js jns jc jnc jp jnp jcxz jecxz jrcxz loop loope loopne call callq ret retq leave enter nop syscall sysenter int hlt ud2 cpuid rdtsc lfence sfence mfence pause cld std cli sti clc stc in out rep repe repne repz repnz lock ldr str stp ldp adrp adr b bl br blr cbz cbnz beq bne bgt blt svc addi ld sd lw sw jal jalr ecall section segment global extern export import default org align alignb bits use16 use32 use64 cpu common absolute struc endstruc istruc iend times db dw dd dq dt do dy dz resb resw resd resq rest reso resy resz equ incbin"}}},
@@ -991,8 +1004,9 @@ var specAsm = vm.Spec{
 }
 
 var specAstro = vm.Spec{
-	Name: "astro",
-	Pool: &poolWeb,
+	Name:       "astro",
+	Extensions: []string{"astro"},
+	Pool:       &poolWeb,
 	Code: ":\x16\x05\x00,\x16\x04\x05\x00\x06R\x04\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]" +
 		"\x00\x08\x01\x07\x01\x05\x02\x1b\x1c\x17\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x05\x08\x02\x08-o\x04\x05\x08\x02\x08.y\x04\x05\x08" +
 		"\x02\x08/\x83\x04\x01\x08\x02\x08\x08!!\xff\x0a\x00\x08\x01\x09\x0b\x08\x01=\x03\x08\x03\x00\x22\x05\x04\x03\x08\x03\x00'\x05\x04\x05\x08\x03\x00\x06R\x04\x01\x08\x03\x00\x08$$\xff\x05\x05\x08\x03\x00%\xd7\x02\x00\x08\x01\x0c\x0a\x05\x02!\x22&\x05\x08\x03\x00%\xec\x02\x00\x08\x01\x12\x0a\x05\x01!&\x00\x08\x01\x0d\x0b\x08\x01=\x00\x08\x01" +
@@ -1003,9 +1017,10 @@ var specAstro = vm.Spec{
 }
 
 var specAwk = vm.Spec{
-	Name:    "awk",
-	Aliases: []string{"gawk"},
-	Pool:    &poolShell,
+	Name:       "awk",
+	Aliases:    []string{"gawk"},
+	Extensions: []string{"awk", "gawk"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "BEGIN END BEGINFILE ENDFILE break continue delete do else exit for function getline if in next nextfile print printf return switch case default while"}, {Kind: 3, Words: "ARGC ARGIND ARGV CONVFMT ENVIRON ERRNO FILENAME FNR FS IGNORECASE NF NR OFMT OFS ORS RLENGTH RS RSTART SUBSEP"}}},
 	},
@@ -1015,9 +1030,11 @@ var specAwk = vm.Spec{
 }
 
 var specBash = vm.Spec{
-	Name:    "bash",
-	Aliases: []string{"sh", "shell", "zsh", "console"},
-	Pool:    &poolShell,
+	Name:       "bash",
+	Aliases:    []string{"sh", "shell", "zsh", "console"},
+	Filenames:  []string{".bashrc", ".bash_profile", ".bash_login", ".bash_logout", ".profile", ".zshrc", ".zshenv", ".zprofile", ".zlogin", ".zlogout", "pkgbuild", "apkbuild"},
+	Extensions: []string{"sh", "bash", "zsh"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "sql graphql gql kql surrealql sparql cypher json json5 jsonc yaml yml toml xml svg csv tsv ini kdl jsonnet dotenv hcl terraform prisma proto protobuf jq hurl html htm css scss sass less erb haml jinja jinja2 liquid twig blade handlebars hbs mustache js javascript jsx ts typescript tsx vue svelte sh bash zsh fish powershell ps1 pwsh awk nix docker dockerfile cmake makefile nginx caddy http regex md markdown mdx rst tex latex bibtex mermaid typst asciidoc gherkin lineform rb ruby py python php perl lua cpp csharp objc java kotlin scala golang rust zig swift fsharp solidity elixir haskell ocaml clojure erlang glsl hlsl wgsl wat wasm"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "break case continue coproc declare do done elif else esac exit export fi for function if in local readonly return select set then time typeset unset until while"}, {Kind: 3, Words: "true false"}, {Kind: 8, Words: "builtin command doas env exec nohup sudo"}}},
@@ -1056,9 +1073,10 @@ var specBashMake = vm.Spec{
 }
 
 var specBat = vm.Spec{
-	Name:    "bat",
-	Aliases: []string{"cmd", "batch", "dos"},
-	Pool:    &poolShell,
+	Name:       "bat",
+	Aliases:    []string{"cmd", "batch", "dos"},
+	Extensions: []string{"bat", "cmd"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "echo if for else call start set setlocal endlocal goto exit shift rem"}}},
 		{FoldCase: true, Base: 1, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "not exist defined errorlevel equ neq lss leq gtr geq"}}},
@@ -1073,8 +1091,9 @@ var specBat = vm.Spec{
 }
 
 var specBeancount = vm.Spec{
-	Name: "beancount",
-	Pool: &poolData,
+	Name:       "beancount",
+	Extensions: []string{"beancount", "bean"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "open close commodity pad balance note document price event query custom option include plugin pushtag poptag txn"}, {Kind: 3, Words: "TRUE FALSE NULL"}}},
 	},
@@ -1083,9 +1102,10 @@ var specBeancount = vm.Spec{
 }
 
 var specBibtex = vm.Spec{
-	Name:    "bibtex",
-	Aliases: []string{"bib"},
-	Pool:    &poolDocs,
+	Name:       "bibtex",
+	Aliases:    []string{"bib"},
+	Extensions: []string{"bib"},
+	Pool:       &poolDocs,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "article book booklet inbook incollection inproceedings conference manual mastersthesis misc phdthesis proceedings techreport unpublished online dataset software mvbook collection mvcollection reference mvreference report thesis patent periodical"}}},
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 3, Words: "jan feb mar apr may jun jul aug sep oct nov dec"}}},
@@ -1095,8 +1115,9 @@ var specBibtex = vm.Spec{
 }
 
 var specBicep = vm.Spec{
-	Name: "bicep",
-	Pool: &poolData,
+	Name:       "bicep",
+	Extensions: []string{"bicep", "bicepparam"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "param var resource module output targetScope type func metadata import using existing for in if with as from extends assert test"}, {Kind: 2, Words: "string int bool object array any"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false null"}}},
@@ -1108,9 +1129,10 @@ var specBicep = vm.Spec{
 }
 
 var specBlade = vm.Spec{
-	Name:    "blade",
-	Aliases: []string{"laravel-blade"},
-	Pool:    &poolWeb,
+	Name:       "blade",
+	Aliases:    []string{"laravel-blade"},
+	Extensions: []string{"blade.php"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "append auth aware break can canany cannot case checked choice class component context continue csrf dd default disabled dump each else elsecan elsecanany elsecannot elseif empty endauth endcan endcanany endcannot endcomponent endcontext endempty endenv enderror endfor endforeach endforelse endfragment endguest endif endisset endonce endphp endprepend endproduction endpush endpushIf endpushOnce endsection endsession endslot endswitch endunless endverbatim endwhile env error extends for foreach forelse fragment guest hasSection if include includeFirst includeIf includeUnless includeWhen inject isset js json lang livewire livewireScripts livewireStyles method once overwrite parent php prepend production props push pushIf pushOnce readonly required section sectionMissing selected session show slot stack stop style switch unless use verbatim vite viteReactRefresh while yield"}}},
 	},
@@ -1126,9 +1148,10 @@ var specBlade = vm.Spec{
 }
 
 var specC = vm.Spec{
-	Name:    "c",
-	Aliases: []string{"h"},
-	Pool:    &poolSystems,
+	Name:       "c",
+	Aliases:    []string{"h"},
+	Extensions: []string{"c", "h"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "alignas alignof auto break case const constexpr continue default do else enum extern for goto if inline register restrict return sizeof static static_assert struct switch thread_local typedef typeof typeof_unqual union volatile while _Alignas _Alignof _Atomic _Complex _Generic _Imaginary _Noreturn _Static_assert _Thread_local"}, {Kind: 2, Words: "bool _Bool char double float int long short signed unsigned void size_t ssize_t ptrdiff_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t FILE"}, {Kind: 3, Words: "true false NULL nullptr"}}},
 	},
@@ -1141,8 +1164,9 @@ var specC = vm.Spec{
 }
 
 var specC3 = vm.Spec{
-	Name: "c3",
-	Pool: &poolSystems,
+	Name:       "c3",
+	Extensions: []string{"c3", "c3i", "c3t"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "if for foreach switch case default else endif endfor endswitch assert echo error include exec typeof sizeof alignof defined nameof stringify vaarg vacount vaconst vaexpr vasplat typefrom eval evaltype"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "alias any asm assert attrdef bitstruct break case catch const continue def default defer do else enum extern fault fn for foreach foreach_r if import inline interface local macro module nextcase return static struct switch tlocal try union var while"}, {Kind: 2, Words: "bool char ichar short ushort int uint long ulong int128 uint128 isz usz iptr uptr float double float16 float128 void anyfault typeid String ZString"}}},
@@ -1156,9 +1180,11 @@ var specC3 = vm.Spec{
 }
 
 var specCaddy = vm.Spec{
-	Name:    "caddy",
-	Aliases: []string{"caddyfile"},
-	Pool:    &poolData,
+	Name:       "caddy",
+	Aliases:    []string{"caddyfile"},
+	Filenames:  []string{"caddyfile", "caddyfile.*"},
+	Extensions: []string{"caddy", "caddyfile"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abort acme_ca acme_server admin auto_https basic_auth basicauth bind browse debug default_bind default_sni dial_timeout email encode error expression fallback_sni file file_server flush_interval format forward_auth grace_period handle handle_errors handle_path header header_down header_regexp header_up health_interval health_port health_status health_timeout health_uri host http_port https_port import invoke lb_policy lb_retries lb_try_duration local_certs log map max_header_size method ocsp_stapling on_demand order output path path_regexp persist_config php_fastcgi pki protocol push query rate_limit redir remote_ip renew_interval request_body request_header respond reverse_proxy rewrite roll_keep roll_size root route servers skip_install_trust storage templates timeouts tls tracing transport trusted_proxies try_files uri vars"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "on off true false permanent temporary internal"}}},
@@ -1169,8 +1195,9 @@ var specCaddy = vm.Spec{
 }
 
 var specCairo = vm.Spec{
-	Name: "cairo",
-	Pool: &poolApp,
+	Name:       "cairo",
+	Extensions: []string{"cairo"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as break const continue else enum extern fn for if impl in let loop match mod nopanic of pub return self Self struct trait type unsafe use where while"}, {Kind: 2, Words: "bool felt252 i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 u256 usize ByteArray ContractAddress ClassHash StorageAddress Array Span Option Result Box Snapshot"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "mut ref"}, {Kind: 3, Words: "true false"}}},
@@ -1186,9 +1213,10 @@ var specCairo = vm.Spec{
 }
 
 var specCangjie = vm.Spec{
-	Name:    "cangjie",
-	Aliases: []string{"cj"},
-	Pool:    &poolApp,
+	Name:       "cangjie",
+	Aliases:    []string{"cj"},
+	Extensions: []string{"cj"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract internal open override private protected public redef sealed"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as break case catch class const continue do else enum extend finally for foreign from func if import in init inout interface is let macro main match mut operator package prop quote return spawn static struct super synchronized this throw try type unsafe var where while"}, {Kind: 2, Words: "Bool Float16 Float32 Float64 Int8 Int16 Int32 Int64 IntNative Nothing Rune This UInt8 UInt16 UInt32 UInt64 UIntNative Unit VArray"}}},
@@ -1209,9 +1237,10 @@ var specCangjie = vm.Spec{
 }
 
 var specClojure = vm.Spec{
-	Name:    "clojure",
-	Aliases: []string{"clj", "cljs", "cljc", "edn"},
-	Pool:    &poolFunctional,
+	Name:       "clojure",
+	Aliases:    []string{"clj", "cljs", "cljc", "edn"},
+	Extensions: []string{"clj", "cljs", "cljc", "edn"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "def defn defn- defmacro defmulti defmethod defprotocol defrecord deftype defonce ns require import use refer fn let letfn loop recur do if if-let if-not when when-let when-not cond condp case try catch finally throw quote var set! new for doseq dotimes while with-open binding declare"}, {Kind: 3, Words: "true false nil"}}},
 	},
@@ -1221,8 +1250,10 @@ var specClojure = vm.Spec{
 }
 
 var specCmake = vm.Spec{
-	Name: "cmake",
-	Pool: &poolData,
+	Name:       "cmake",
+	Filenames:  []string{"cmakelists.txt"},
+	Extensions: []string{"cmake", "cmake.in"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "add_compile_definitions add_compile_options add_custom_command add_custom_target add_definitions add_dependencies add_executable add_library add_link_options add_subdirectory add_test block break cmake_minimum_required cmake_policy configure_file continue else elseif endblock endforeach endfunction endif endmacro endwhile execute_process fetchcontent_declare fetchcontent_makeavailable file find_library find_package find_path find_program foreach function get_property if include include_directories install list macro mark_as_advanced math message option project return set set_property set_target_properties string target_compile_definitions target_compile_features target_compile_options target_include_directories target_link_directories target_link_libraries target_link_options target_sources unset while"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "ON OFF TRUE FALSE YES NO NOTFOUND PUBLIC PRIVATE INTERFACE STATIC SHARED MODULE OBJECT IMPORTED REQUIRED QUIET CONFIG"}}},
@@ -1232,9 +1263,10 @@ var specCmake = vm.Spec{
 }
 
 var specCobol = vm.Spec{
-	Name:    "cobol",
-	Aliases: []string{"cob"},
-	Pool:    &poolApp,
+	Name:       "cobol",
+	Aliases:    []string{"cob"},
+	Extensions: []string{"cob", "cbl", "cpy"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "ACCEPT ADD AFTER ALL ALSO ALTERNATE AND ANY ARE AREA AS ASCENDING ASSIGN AT AUTHOR BEFORE BEGINNING BY CALL CANCEL CLOSE COBOL COMPUTE CONFIGURATION CONTAINS CONTINUE COPY CORR CORRESPONDING COUNT DATA DATE-WRITTEN DECIMAL-POINT DECLARATIVES DELETE DELIMITED DELIMITER DEPENDING DESCENDING DISPLAY DIVIDE DIVISION DOWN DUPLICATES ELSE END END-ADD END-CALL END-COMPUTE END-DELETE END-DIVIDE END-EVALUATE END-IF END-MULTIPLY END-PERFORM END-READ END-RETURN END-REWRITE END-SEARCH END-START END-STRING END-SUBTRACT END-UNSTRING END-WRITE ENVIRONMENT EQUAL ERROR EVALUATE EVERY EXCEPTION EXIT EXTEND EXTERNAL FD FILE FILE-CONTROL FILLER FIRST FOR FROM FUNCTION GIVING GO GREATER GROUP HEADING IDENTIFICATION IF IN INDEX INDEXED INDICATE INITIAL INITIALIZE INPUT INSPECT INTO INVALID IS JUST JUSTIFIED KEY LAST LEADING LEFT LENGTH LESS LIMIT LINAGE LINE LINES LINKAGE LOCAL-STORAGE LOCK MEMORY MERGE MODE MODULES MOVE MULTIPLE MULTIPLY NATIVE NEGATIVE NEXT NO NOT NUMBER NUMERIC OBJECT-COMPUTER OCCURS OF OFF OMITTED ON OPEN OPTIONAL OR ORDER ORGANIZATION OTHER OUTPUT OVERFLOW PACKED-DECIMAL PADDING PAGE PERFORM PIC PICTURE PLUS POINTER POSITION POSITIVE PROCEDURE PROCEDURES PROCEED PROGRAM PROGRAM-ID RANDOM RD READ RECEIVE RECORD RECORDS REDEFINES REEL REFERENCE RELATIVE RELEASE REMAINDER REMOVAL RENAMES REPLACE REPLACING REPORT REPORTING REPORTS RERUN RESERVE RESET RETURN REVERSED REWIND REWRITE RIGHT ROUNDED RUN SAME SD SEARCH SECTION SECURITY SEGMENT SELECT SEND SENTENCE SEPARATE SEQUENCE SEQUENTIAL SET SIGN SIZE SORT SORT-MERGE SOURCE SOURCE-COMPUTER SPECIAL-NAMES STANDARD START STATUS STOP STRING SUBTRACT SUM SUPPRESS SYMBOLIC SYNC SYNCHRONIZED TABLE TALLYING TAPE TERMINAL TERMINATE TEST TEXT THAN THEN THROUGH THRU TIME TIMES TO TOP TRAILING TYPE UNIT UNSTRING UNTIL UP UPON USAGE USE USING VALUE VALUES VARYING WHEN WITH WORDS WORKING-STORAGE WRITE"}, {Kind: 2, Words: "COMP COMP-1 COMP-2 COMP-3 COMP-4 COMP-5 BINARY DISPLAY-1 NATIONAL"}, {Kind: 3, Words: "TRUE FALSE NULL NULLS SPACE SPACES ZERO ZEROES ZEROS QUOTE QUOTES HIGH-VALUE HIGH-VALUES LOW-VALUE LOW-VALUES"}}},
 	},
@@ -1242,16 +1274,18 @@ var specCobol = vm.Spec{
 }
 
 var specCodeowners = vm.Spec{
-	Name: "codeowners",
-	Pool: &poolData,
+	Name:      "codeowners",
+	Filenames: []string{"codeowners"},
+	Pool:      &poolData,
 	Code: "\x0c\x03\x04\x01\x00\x01\x0a\x05\x09\x01\x02<s\x06\x00\x09\x01\x01\x0b\x08\x01!\x05\x08\x01\x02\x05\xb9\x06\x05\x00\x1e\xbc\x06\x05\x00\x08\xcb\x06\x00\x00\x0b\x00\x01+\x00\x00\x0b\x08\x02*?\x00\x00\x0c\x08\x01/\x04\x02\x05\x00\x01\x0a\x05\x00\x04\x07\x07\x05\x00A\x19\x07\x0d\x01\x00\x07\x01\x03\x00\x01\x02\x04\x01\x00\x06\x03\x04\x05\x06\x07\x08\x05\x01\x00" +
 		"\x03\x09\x0a\x0b",
 }
 
 var specCodeql = vm.Spec{
-	Name:    "codeql",
-	Aliases: []string{"ql"},
-	Pool:    &poolData,
+	Name:       "codeql",
+	Aliases:    []string{"ql"},
+	Extensions: []string{"ql", "qll"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract and any as asc avg bindingset by class concat count deprecated desc distinct else exists extends final forall forex from if implies import in instanceof max min module newtype none not or order override pragma predicate private rank result select strictconcat strictcount strictsum sum super then this where"}, {Kind: 2, Words: "boolean date float int string"}, {Kind: 3, Words: "true false"}}},
 	},
@@ -1261,9 +1295,10 @@ var specCodeql = vm.Spec{
 }
 
 var specCoffee = vm.Spec{
-	Name:    "coffee",
-	Aliases: []string{"coffeescript"},
-	Pool:    &poolJs,
+	Name:       "coffee",
+	Aliases:    []string{"coffeescript"},
+	Extensions: []string{"coffee", "cson", "cake"},
+	Pool:       &poolJs,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and async await by catch class continue debugger delete do else export extends finally for from if import in instanceof is isnt loop new no not of off on or own return static super switch then this throw try unless until when while yes yield"}, {Kind: 3, Words: "true false null undefined NaN Infinity"}}},
 	},
@@ -1297,9 +1332,10 @@ var specCoq = vm.Spec{
 }
 
 var specCpp = vm.Spec{
-	Name:    "cpp",
-	Aliases: []string{"c++", "cc", "cxx", "hpp", "cu", "cuh", "ino", "hh", "hxx"},
-	Pool:    &poolSystems,
+	Name:       "cpp",
+	Aliases:    []string{"c++", "cc", "cxx", "hpp", "cu", "cuh", "ino", "hh", "hxx"},
+	Extensions: []string{"cpp", "cc", "cxx", "hpp", "cu", "cuh", "ino", "hh", "hxx"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "final import module override"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "alignas alignof and and_eq asm auto bitand bitor break case catch class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do dynamic_cast else enum explicit export extern for friend goto if inline mutable namespace new noexcept not not_eq operator or or_eq private protected public register reinterpret_cast requires return sizeof static static_assert static_cast struct switch template this thread_local throw try typedef typeid typename union using virtual volatile while xor xor_eq"}, {Kind: 2, Words: "bool char char8_t char16_t char32_t double float int long short signed unsigned void wchar_t size_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t std string string_view vector map unordered_map optional variant span unique_ptr shared_ptr"}, {Kind: 3, Words: "true false NULL nullptr"}}},
@@ -1313,9 +1349,10 @@ var specCpp = vm.Spec{
 }
 
 var specCrystal = vm.Spec{
-	Name:    "crystal",
-	Aliases: []string{"cr"},
-	Pool:    &poolApp,
+	Name:       "crystal",
+	Aliases:    []string{"cr"},
+	Extensions: []string{"cr"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract alias annotation as as? asm begin break case class def do else elsif end ensure enum extend for fun if in include instance_sizeof is_a? lib macro module next of offsetof out pointerof private protected require rescue responds_to? return select self sizeof struct super then type typeof uninitialized union unless until verbatim when while with yield"}, {Kind: 2, Words: "Bool Char Float32 Float64 Int8 Int16 Int32 Int64 Int128 UInt8 UInt16 UInt32 UInt64 UInt128 Nil NoReturn Number Object Pointer Proc Range Regex Set Slice StaticArray String Struct Symbol Tuple Union Value Void Array Hash"}, {Kind: 3, Words: "true false nil"}}},
 	},
@@ -1328,9 +1365,10 @@ var specCrystal = vm.Spec{
 }
 
 var specCs = vm.Spec{
-	Name:    "cs",
-	Aliases: []string{"csharp", "c#"},
-	Pool:    &poolApp,
+	Name:       "cs",
+	Aliases:    []string{"csharp", "c#"},
+	Extensions: []string{"cs"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and async await get init not or partial record required set var when where yield"}}},
 		{Base: 4, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract as base break case catch checked class const continue default delegate do else enum event explicit extern finally fixed for foreach goto if implicit in interface internal is lock namespace new operator out override params private protected public readonly ref return sealed sizeof stackalloc static struct switch this throw try typeof unchecked unsafe using virtual volatile while"}, {Kind: 2, Words: "bool byte char decimal double float int long nint nuint object sbyte short string uint ulong ushort void dynamic Task List Dictionary"}}},
@@ -1351,9 +1389,10 @@ var specCs = vm.Spec{
 }
 
 var specCss = vm.Spec{
-	Name:    "css",
-	Aliases: []string{"wxss", "qss"},
-	Pool:    &poolWeb,
+	Name:       "css",
+	Aliases:    []string{"wxss", "qss"},
+	Extensions: []string{"css", "wxss", "qss"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "inherit initial unset none auto"}}},
 	},
@@ -1365,14 +1404,16 @@ var specCss = vm.Spec{
 }
 
 var specCsv = vm.Spec{
-	Name: "csv",
-	Pool: &poolData,
-	Code: "\x05\x01\x00\x00\x0c\x08\x01,\x03\x00\x22\x05\x07\x05\x00EZ\x07\x05\x00F\x94\x07\x05\x00G\xb6\x07\x01\x05\x00\x01\x02\x03\x04",
+	Name:       "csv",
+	Extensions: []string{"csv"},
+	Pool:       &poolData,
+	Code:       "\x05\x01\x00\x00\x0c\x08\x01,\x03\x00\x22\x05\x07\x05\x00EZ\x07\x05\x00F\x94\x07\x05\x00G\xb6\x07\x01\x05\x00\x01\x02\x03\x04",
 }
 
 var specCue = vm.Spec{
-	Name: "cue",
-	Pool: &poolData,
+	Name:       "cue",
+	Extensions: []string{"cue"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "package import let for in if else div mod quo rem"}, {Kind: 2, Words: "string bytes int float number bool int8 int16 int32 int64 int128 uint uint8 uint16 uint32 uint64 uint128 rune byte float32 float64"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -1385,9 +1426,10 @@ var specCue = vm.Spec{
 }
 
 var specCypher = vm.Spec{
-	Name:    "cypher",
-	Aliases: []string{"cql"},
-	Pool:    &poolData,
+	Name:       "cypher",
+	Aliases:    []string{"cql"},
+	Extensions: []string{"cypher", "cql"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "all and any as asc ascending by call case constraint contains count create csv delete desc descending detach distinct drop else end ends exists foreach from headers in index is limit load mandatory match merge none not on optional or order remove return set single skip starts then union unique unwind using when where with xor yield"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -1396,9 +1438,10 @@ var specCypher = vm.Spec{
 }
 
 var specD = vm.Spec{
-	Name:    "d",
-	Aliases: []string{"dlang"},
-	Pool:    &poolSystems,
+	Name:       "d",
+	Aliases:    []string{"dlang"},
+	Extensions: []string{"d", "di"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "safe trusted system nogc property disable live"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract alias align asm assert auto body break case cast catch class const continue debug default delegate delete deprecated do else enum export extern final finally for foreach foreach_reverse function goto if immutable import in inout interface invariant is lazy macro mixin module new nothrow out override package pragma private protected public pure ref return scope shared static struct super switch synchronized template this throw try typedef typeid typeof union unittest version while with __gshared __traits __vector __parameters"}, {Kind: 2, Words: "bool byte ubyte short ushort int uint long ulong cent ucent float double real ifloat idouble ireal cfloat cdouble creal char wchar dchar void string wstring dstring size_t ptrdiff_t noreturn Object Throwable Exception Error"}, {Kind: 3, Words: "true false null __FILE__ __FILE_FULL_PATH__ __MODULE__ __LINE__ __FUNCTION__ __PRETTY_FUNCTION__ __DATE__ __TIME__ __TIMESTAMP__ __VENDOR__ __VERSION__"}}},
@@ -1410,8 +1453,9 @@ var specD = vm.Spec{
 }
 
 var specDart = vm.Spec{
-	Name: "dart",
-	Pool: &poolApp,
+	Name:       "dart",
+	Extensions: []string{"dart"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 2, Words: "bool double int num String Object List Map Set Future Stream Iterable dynamic Never"}}},
 		{Base: 4, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "assert await break case catch class const continue default do else enum extends final finally for if import in is new rethrow return static super switch this throw try var void while with yield"}, {Kind: 2, Words: "bool double int num String Object List Map Set Future Stream Iterable dynamic Never"}}},
@@ -1428,9 +1472,10 @@ var specDart = vm.Spec{
 }
 
 var specDiff = vm.Spec{
-	Name:    "diff",
-	Aliases: []string{"patch"},
-	Pool:    &poolShell,
+	Name:       "diff",
+	Aliases:    []string{"patch"},
+	Extensions: []string{"diff", "patch"},
+	Pool:       &poolShell,
 	Code: "\x1a\x04\x05\x09\x01\x004x\x05\x05\x09\x01\x005\x82\x05\x05\x09\x01\x006\x8c\x05\x05\x09\x01\x004\x96\x05\x05\x09\x01\x007\xa0\x05\x05\x09\x01\x006\xaa\x05\x05\x09\x01\x008\xb4\x05\x05\x09\x01\x008\xbe\x05\x05\x09\x01\x009\xc8\x05\x05\x09\x01\x009\xd2\x05\x05\x09\x01\x00:\xdc\x05\x05\x09\x01\x004\xe6\x05\x05\x09\x01\x00;\xf0\x05\x05\x01\x0a" +
 		"\xfa\x05\x05\x09\x01\x01\x05\x04\x06\x05\x01\x19\x10\x06\x05\x01<\x1a\x06\x05\x01<$\x06\x05\x01\x19.\x06\x05\x08\x01\x02=8\x06\x05\x09\x01\x00\x19D\x06\x05\x09\x01\x00\x19N\x06\x05\x09\x01\x00<X\x06\x05\x09\x01\x00<b\x06\x05\x01=l\x06\x05\x01=x\x06\x00\x13\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x06" +
 		"\x01\x01\x03\x01\x13\x06\x07\x01\x03\x00\x00\x17\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x14\x15\x16\x17\x11\x18\x12\x19",
@@ -1457,9 +1502,11 @@ var specDocComment = vm.Spec{
 }
 
 var specDocker = vm.Spec{
-	Name:    "docker",
-	Aliases: []string{"dockerfile"},
-	Pool:    &poolShell,
+	Name:       "docker",
+	Aliases:    []string{"dockerfile"},
+	Filenames:  []string{"dockerfile", "dockerfile.*", "containerfile", "containerfile.*"},
+	Extensions: []string{"dockerfile", "containerfile"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "add arg cmd copy entrypoint env expose from healthcheck label maintainer onbuild run shell stopsignal user volume workdir"}}},
 	},
@@ -1469,17 +1516,20 @@ var specDocker = vm.Spec{
 }
 
 var specDotenv = vm.Spec{
-	Name:    "dotenv",
-	Aliases: []string{"env"},
-	Pool:    &poolData,
+	Name:       "dotenv",
+	Aliases:    []string{"env"},
+	Filenames:  []string{".env", ".env.*"},
+	Extensions: []string{"env"},
+	Pool:       &poolData,
 	Code: "\x0f\x05\x04\x00\x00\x01\x0a\x00\x01\x01\x04\x01>\x05\x05\x08\x01\x01\x03\x91\x09\x00\x08\x06\x04\x03\x05\x08\x01\x22\x03\x08\x01\x03'\x05\x04\x03\x08\x01\x03`\x05\x04\x05\x08\x01\x03\x1a\xa4\x09\x05\x08\x01\x03RV\x0a\x00\x00\x00\x08\x01\x0d\x00\x00\x06\x00\x01?\x05\x00\x0et\x0a\x05\x00\x0e\x9c\x05\x05\x00\x05\x83\x0a\x00\x08\x03\x00\x05\x08\x01\x22\x05\x00\x1e" +
 		"\xfd\x02\x01\x03\x00\x01\x02\x0d\x01\x00\x07\x02\x06\x00\x03\x04\x05\x06\x07\x06\x05\x01\x00\x06\x08\x00\x09\x0a\x0b\x0c\x05\x01\x00\x01\x00\x02\x05\x04\x0a\x0b\x0d\x0e",
 }
 
 var specDts = vm.Spec{
-	Name:    "dts",
-	Aliases: []string{"devicetree", "dtsi", "dtso"},
-	Pool:    &poolSystems,
+	Name:       "dts",
+	Aliases:    []string{"devicetree", "dtsi", "dtso"},
+	Extensions: []string{"dts", "dtsi", "dtso"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "dts-v1 plugin include memreserve delete-node delete-property omit-if-no-ref bits"}, {Kind: 3, Words: "true false"}}},
 	},
@@ -1489,9 +1539,10 @@ var specDts = vm.Spec{
 }
 
 var specElixir = vm.Spec{
-	Name:    "elixir",
-	Aliases: []string{"ex", "exs"},
-	Pool:    &poolFunctional,
+	Name:       "elixir",
+	Aliases:    []string{"ex", "exs"},
+	Extensions: []string{"ex", "exs"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "after alias and bc case catch cond def defdelegate defexception defguard defguardp defimpl defmacro defmacrop defmodule defoverridable defp defprotocol defstruct do else end fn for if import in not or quote raise receive require rescue super throw try unless unquote unquote_splicing use when with"}, {Kind: 3, Words: "true false nil __MODULE__ __DIR__ __ENV__ __CALLER__ __STACKTRACE__"}}},
 	},
@@ -1504,8 +1555,9 @@ var specElixir = vm.Spec{
 }
 
 var specElm = vm.Spec{
-	Name: "elm",
-	Pool: &poolFunctional,
+	Name:       "elm",
+	Extensions: []string{"elm"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "True False Nothing Just Ok Err LT EQ GT"}}},
 		{Base: 1, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "alias as case else exposing if import in infix infixl infixr let module of port then type where"}, {Kind: 2, Words: "Bool Char Float Int String List Maybe Result Dict Set Array Tuple Order Never Cmd Sub Html Attribute Program"}}},
@@ -1515,9 +1567,10 @@ var specElm = vm.Spec{
 }
 
 var specErb = vm.Spec{
-	Name:    "erb",
-	Aliases: []string{"rhtml"},
-	Pool:    &poolWeb,
+	Name:       "erb",
+	Aliases:    []string{"rhtml"},
+	Extensions: []string{"erb", "rhtml"},
+	Pool:       &poolWeb,
 	Code: "=\x18\x04\x00\x01uv\x00\x00\x06\x00\x02wx\x05\x00OX\x09\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00" +
 		"\x08\x03\x00\x0d\x08\x01]\x00\x08\x01\x07\x01\x05\x02\x1b\x1c\x17\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x01\x08\x02\x08\x08!!\xff\x0a" +
 		"\x00\x08\x01\x09\x0b\x08\x01=\x00\x08\x01\x0c\x05\x08\x01\x22\x00\x08\x01\x0d\x05\x08\x01'\x04\x08\x03\x00\x01uv\x00\x08\x03\x00\x06\x00\x02wx\x05\x08\x03\x00OX\x09\x01\x08\x03\x00\x08$$\xff\x05\x05\x08\x03\x00%F\x06\x00\x08\x01\x0e\x0a\x05\x02!\x22&\x05\x08\x03\x00%\xec\x02\x00\x08\x01\x14\x0a\x05\x01!&\x00\x08\x03\x00\x05\x08\x01" +
@@ -1529,9 +1582,10 @@ var specErb = vm.Spec{
 }
 
 var specErlang = vm.Spec{
-	Name:    "erlang",
-	Aliases: []string{"erl", "hrl"},
-	Pool:    &poolFunctional,
+	Name:       "erlang",
+	Aliases:    []string{"erl", "hrl"},
+	Extensions: []string{"erl", "hrl", "escript"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if let maybe not of or orelse receive rem try when xor"}, {Kind: 3, Words: "true false ok error undefined"}}},
 	},
@@ -1540,8 +1594,9 @@ var specErlang = vm.Spec{
 }
 
 var specFish = vm.Spec{
-	Name: "fish",
-	Pool: &poolShell,
+	Name:       "fish",
+	Extensions: []string{"fish"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and begin break case continue else end for function if in not or return set switch time while"}, {Kind: 3, Words: "true false"}, {Kind: 8, Words: "builtin command doas env eval exec nohup sudo"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "in"}}},
@@ -1555,9 +1610,10 @@ var specFish = vm.Spec{
 }
 
 var specFortran = vm.Spec{
-	Name:    "fortran",
-	Aliases: []string{"f90", "f95", "f03", "f77"},
-	Pool:    &poolSystems,
+	Name:       "fortran",
+	Aliases:    []string{"f90", "f95", "f03", "f77"},
+	Extensions: []string{"f90", "f95", "f03", "f08", "f", "for"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract allocatable allocate assign associate asynchronous backspace bind block call case class close common concurrent contains continue cycle data deallocate default deferred dimension do elemental else elseif elsewhere end endassociate endblock enddo endenum endforall endfunction endif endinterface endmodule endprogram endselect endsubroutine endtype endwhere entry enum enumerator equivalence error exit external final flush forall format function generic go goto if implicit import in include inout inquire intent interface intrinsic is module namelist none nopass null nullify only open operator optional out parameter pass pause pointer print private procedure program protected public pure read recursive result return rewind rewrite save select sequence stop submodule subroutine target then to type use value volatile wait where while write"}, {Kind: 2, Words: "integer real double precision complex logical character"}}},
 	},
@@ -1566,9 +1622,10 @@ var specFortran = vm.Spec{
 }
 
 var specFsharp = vm.Spec{
-	Name:    "fsharp",
-	Aliases: []string{"fs", "fsx", "fsi"},
-	Pool:    &poolFunctional,
+	Name:       "fsharp",
+	Aliases:    []string{"fs", "fsx", "fsi"},
+	Extensions: []string{"fs", "fsx", "fsi"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract and as assert base begin class default delegate do done downcast downto elif else end exception extern finally for fun function global if in inherit inline interface internal lazy let match member module mutable namespace new not of open or override private public rec return select static struct then to try type upcast use val void when while with yield async task"}, {Kind: 2, Words: "bool byte sbyte int int16 int32 int64 uint uint16 uint32 uint64 float float32 decimal char string obj unit list array seq option result Result Option Async Task Map Set"}, {Kind: 3, Words: "true false null None Some Ok Error"}}},
 	},
@@ -1581,9 +1638,10 @@ var specFsharp = vm.Spec{
 }
 
 var specGdscript = vm.Spec{
-	Name:    "gdscript",
-	Aliases: []string{"gd"},
-	Pool:    &poolScripting,
+	Name:       "gdscript",
+	Aliases:    []string{"gd"},
+	Extensions: []string{"gd"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "if elif else for while match when break continue pass return class class_name extends is in as self super signal func static const enum var breakpoint preload await yield assert and or not trait namespace"}, {Kind: 2, Words: "void bool int float String Vector2 Vector2i Rect2 Rect2i Vector3 Vector3i Transform2D Vector4 Vector4i Plane Quaternion AABB Basis Transform3D Projection Color StringName NodePath RID Object Callable Signal Dictionary Array PackedByteArray PackedInt32Array PackedInt64Array PackedFloat32Array PackedFloat64Array PackedStringArray PackedVector2Array PackedVector3Array PackedColorArray Variant Node Node2D Node3D Control Resource RefCounted CharacterBody2D CharacterBody3D RigidBody2D RigidBody3D Area2D Area3D Sprite2D Camera2D Camera3D SceneTree Tween Timer"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false null PI TAU INF NAN"}}},
@@ -1597,8 +1655,9 @@ var specGdscript = vm.Spec{
 }
 
 var specGdshader = vm.Spec{
-	Name: "gdshader",
-	Pool: &poolSystems,
+	Name:       "gdshader",
+	Extensions: []string{"gdshader", "gdshaderinc"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "break case const continue default discard do else flat for global group_uniforms highp if in inout instance lowp mediump out render_mode return shader_type smooth struct switch uniform varying void while filter_linear filter_linear_mipmap filter_linear_mipmap_anisotropic filter_nearest filter_nearest_mipmap filter_nearest_mipmap_anisotropic hint_anisotropy hint_color hint_default_black hint_default_transparent hint_default_white hint_depth_texture hint_normal hint_normal_roughness_texture hint_range hint_roughness_a hint_roughness_b hint_roughness_g hint_roughness_gray hint_roughness_normal hint_roughness_r hint_screen_texture repeat_disable repeat_enable source_color"}, {Kind: 2, Words: "bool bvec2 bvec3 bvec4 float int isampler2D isampler2DArray isampler3D ivec2 ivec3 ivec4 mat2 mat3 mat4 sampler2D sampler2DArray sampler3D samplerCube samplerCubeArray uint usampler2D usampler2DArray usampler3D uvec2 uvec3 uvec4 vec2 vec3 vec4"}, {Kind: 3, Words: "true false PI TAU E"}}},
 	},
@@ -1608,9 +1667,10 @@ var specGdshader = vm.Spec{
 }
 
 var specGherkin = vm.Spec{
-	Name:    "gherkin",
-	Aliases: []string{"cucumber"},
-	Pool:    &poolDocs,
+	Name:       "gherkin",
+	Aliases:    []string{"cucumber"},
+	Extensions: []string{"feature"},
+	Pool:       &poolDocs,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 13, Words: "Feature Rule Background Scenario Examples Scenarios"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "Given When Then And But"}}},
@@ -1620,9 +1680,10 @@ var specGherkin = vm.Spec{
 }
 
 var specGitCommit = vm.Spec{
-	Name:    "git-commit",
-	Aliases: []string{"gitcommit"},
-	Pool:    &poolData,
+	Name:      "git-commit",
+	Aliases:   []string{"gitcommit"},
+	Filenames: []string{"commit_editmsg", "merge_msg", "squash_msg", "tag_editmsg"},
+	Pool:      &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "modified renamed copied typechange"}, {Kind: 14, Words: "new"}, {Kind: 15, Words: "deleted"}, {Kind: 16, Words: "both"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "feat fix chore docs refactor test ci build perf style revert"}}},
@@ -1634,9 +1695,10 @@ var specGitCommit = vm.Spec{
 }
 
 var specGitRebase = vm.Spec{
-	Name:    "git-rebase",
-	Aliases: []string{"gitrebase"},
-	Pool:    &poolData,
+	Name:      "git-rebase",
+	Aliases:   []string{"gitrebase"},
+	Filenames: []string{"git-rebase-todo"},
+	Pool:      &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "pick p reword r edit e squash s fixup f exec x break b drop d label l reset t merge m update-ref u"}}},
 	},
@@ -1645,9 +1707,11 @@ var specGitRebase = vm.Spec{
 }
 
 var specGitattributes = vm.Spec{
-	Name:    "gitattributes",
-	Aliases: []string{"git-attributes"},
-	Pool:    &poolData,
+	Name:       "gitattributes",
+	Aliases:    []string{"git-attributes"},
+	Filenames:  []string{".gitattributes"},
+	Extensions: []string{"gitattributes"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false auto lf crlf input"}}},
 	},
@@ -1655,15 +1719,18 @@ var specGitattributes = vm.Spec{
 }
 
 var specGitignore = vm.Spec{
-	Name:    "gitignore",
-	Aliases: []string{"ignore", "dockerignore", "npmignore", "prettierignore", "eslintignore", "stylelintignore", "containerignore", "hgignore"},
-	Pool:    &poolData,
-	Code:    "\x07\x01\x04\x01\x00\x01\x0a\x00\x01\x0b\x08\x01!\x05\x00\x1e\xbc\x06\x05\x00\x08\xcb\x06\x00\x00\x0b\x00\x01+\x00\x00\x0b\x08\x02*?\x00\x00\x0c\x08\x01/\x00\x07\x00\x01\x02\x03\x04\x05\x06",
+	Name:       "gitignore",
+	Aliases:    []string{"ignore", "dockerignore", "npmignore", "prettierignore", "eslintignore", "stylelintignore", "containerignore", "hgignore"},
+	Filenames:  []string{".gitignore", ".dockerignore", ".npmignore", ".prettierignore", ".eslintignore", ".stylelintignore", ".containerignore", ".hgignore"},
+	Extensions: []string{"gitignore", "dockerignore", "npmignore", "hgignore"},
+	Pool:       &poolData,
+	Code:       "\x07\x01\x04\x01\x00\x01\x0a\x00\x01\x0b\x08\x01!\x05\x00\x1e\xbc\x06\x05\x00\x08\xcb\x06\x00\x00\x0b\x00\x01+\x00\x00\x0b\x08\x02*?\x00\x00\x0c\x08\x01/\x00\x07\x00\x01\x02\x03\x04\x05\x06",
 }
 
 var specGleam = vm.Spec{
-	Name: "gleam",
-	Pool: &poolFunctional,
+	Name:       "gleam",
+	Extensions: []string{"gleam"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as assert case const echo else fn if import let opaque panic pub todo type use"}, {Kind: 2, Words: "BitArray Bool Float Int List Option Result String UtfCodepoint"}, {Kind: 3, Words: "True False Ok Error Some None Nil"}}},
 	},
@@ -1672,9 +1739,10 @@ var specGleam = vm.Spec{
 }
 
 var specGlsl = vm.Spec{
-	Name:    "glsl",
-	Aliases: []string{"vert", "frag"},
-	Pool:    &poolSystems,
+	Name:       "glsl",
+	Aliases:    []string{"vert", "frag"},
+	Extensions: []string{"glsl", "vert", "frag"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "attribute break buffer case centroid coherent const continue default discard do else flat for highp if in inout invariant layout lowp mediump noperspective out patch precise readonly restrict return sample shared smooth struct subroutine switch uniform varying volatile while writeonly"}, {Kind: 2, Words: "void bool int uint float double vec2 vec3 vec4 dvec2 dvec3 dvec4 bvec2 bvec3 bvec4 ivec2 ivec3 ivec4 uvec2 uvec3 uvec4 mat2 mat3 mat4 mat2x2 mat2x3 mat2x4 mat3x2 mat3x3 mat3x4 mat4x2 mat4x3 mat4x4 atomic_uint sampler1D sampler2D sampler3D samplerCube sampler1DArray sampler2DArray samplerCubeArray sampler2DMS sampler2DMSArray samplerBuffer sampler2DRect sampler1DShadow sampler2DShadow samplerCubeShadow sampler1DArrayShadow sampler2DArrayShadow samplerCubeArrayShadow sampler2DRectShadow isampler1D isampler2D isampler3D isamplerCube isampler1DArray isampler2DArray isamplerCubeArray isampler2DMS isampler2DMSArray isamplerBuffer isampler2DRect usampler1D usampler2D usampler3D usamplerCube usampler1DArray usampler2DArray usamplerCubeArray usampler2DMS usampler2DMSArray usamplerBuffer usampler2DRect image1D image2D image3D imageCube image1DArray image2DArray imageCubeArray image2DMS image2DMSArray imageBuffer image2DRect iimage1D iimage2D iimage3D iimageCube iimage1DArray iimage2DArray iimageCubeArray iimage2DMS iimage2DMSArray iimageBuffer iimage2DRect uimage1D uimage2D uimage3D uimageCube uimage1DArray uimage2DArray uimageCubeArray uimage2DMS uimage2DMSArray uimageBuffer uimage2DRect"}, {Kind: 3, Words: "true false"}}},
 	},
@@ -1684,8 +1752,9 @@ var specGlsl = vm.Spec{
 }
 
 var specGn = vm.Spec{
-	Name: "gn",
-	Pool: &poolShell,
+	Name:       "gn",
+	Extensions: []string{"gn", "gni"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 8, Words: "action action_foreach assert bundle_data config copy create_bundle declare_args defined executable filter_exclude filter_include foreach forward_variables_from generated_file get_label_info get_path_info get_target_outputs getenv group import loadable_module not_needed pool print process_file_template read_file rebase_path rust_library rust_proc_macro set_default_toolchain set_defaults shared_library source_set split_list static_library string_join string_replace string_split target template tool toolchain toolchain_args write_file"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "else if"}, {Kind: 3, Words: "true false"}}},
@@ -1696,9 +1765,10 @@ var specGn = vm.Spec{
 }
 
 var specGo = vm.Spec{
-	Name:    "go",
-	Aliases: []string{"golang"},
-	Pool:    &poolSystems,
+	Name:       "go",
+	Aliases:    []string{"golang"},
+	Extensions: []string{"go"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var"}, {Kind: 2, Words: "any bool byte comparable complex64 complex128 error float32 float64 int int8 int16 int32 int64 rune string uint uint8 uint16 uint32 uint64 uintptr"}, {Kind: 3, Words: "true false nil iota"}}},
 	},
@@ -1715,9 +1785,10 @@ var specGo = vm.Spec{
 }
 
 var specGraphql = vm.Spec{
-	Name:    "graphql",
-	Aliases: []string{"gql"},
-	Pool:    &poolData,
+	Name:       "graphql",
+	Aliases:    []string{"gql"},
+	Extensions: []string{"graphql", "gql"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "directive enum extend fragment implements input interface mutation on query repeatable scalar schema subscription type union"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 2, Words: "Boolean Float ID Int String"}, {Kind: 3, Words: "true false null"}}},
@@ -1729,9 +1800,11 @@ var specGraphql = vm.Spec{
 }
 
 var specGroovy = vm.Spec{
-	Name:    "groovy",
-	Aliases: []string{"gradle", "jenkinsfile"},
-	Pool:    &poolApp,
+	Name:       "groovy",
+	Aliases:    []string{"gradle", "jenkinsfile"},
+	Filenames:  []string{"jenkinsfile", "jenkinsfile.*"},
+	Extensions: []string{"groovy", "gradle"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "permits record sealed trait yield"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract as assert break case catch class const continue def default do else enum extends final finally for goto if implements import in instanceof interface native new non-sealed package private protected public return static strictfp super switch synchronized this throw throws transient try var volatile while"}, {Kind: 2, Words: "boolean byte char double float int long short void Boolean Byte Character Double Float Integer Long Short String Object List Map Set Closure Range"}, {Kind: 3, Words: "true false null"}}},
@@ -1746,8 +1819,9 @@ var specGroovy = vm.Spec{
 }
 
 var specHack = vm.Spec{
-	Name: "hack",
-	Pool: &poolApp,
+	Name:       "hack",
+	Extensions: []string{"hack", "hhi"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract as async attribute await break case catch category children class clone concurrent const continue ctx default do echo else elseif enum extends final finally for foreach function if implements inout instanceof insteadof interface is list match namespace new newtype parent print private protected public readonly reify require require_once return self shape static super switch this throw trait try tuple type unset use using var while xhp yield"}, {Kind: 2, Words: "arraykey bool classname dict dynamic float int keyset mixed nonnull noreturn nothing num resource string vec void Awaitable Vector Map Set Pair"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -1761,17 +1835,19 @@ var specHack = vm.Spec{
 }
 
 var specHaml = vm.Spec{
-	Name: "haml",
-	Pool: &poolWeb,
+	Name:       "haml",
+	Extensions: []string{"haml"},
+	Pool:       &poolWeb,
 	Code: "\x1c\x07\x05\x01P\xd7\x09\x05\x01P\xfe\x09\x05\x01Q\x10\x0a\x05\x015\x1a\x0a\x05\x09\x01\x01T&\x0a\x05\x09\x01\x01U2\x0a\x00\x09\x01\x05\x0c\x00\x01(\x05\x01W>\x0a\x00\x09\x01\x05\x06\x08\x01\x5c\x05\x00Df\x0a\x05\x00#\xb3\x0a\x05\x00U2\x0a\x05\x00\x06\xd0\x0a\x00\x08\x02\x02\x0c\x08\x01(\x05\x00\x1d\xed\x0a\x00\x00\x0c\x08\x03<" +
 		">/\x00\x08\x01\x05\x0c\x00\x01(\x05\x00Y\x0a\x0b\x05\x08\x01\x05\x0d,\x0b\x00\x08\x03\x00\x0c\x08\x01)\x05\x08\x01\x03\x16/\x0b\x00\x08\x01\x04\x0b\x08\x01=\x00\x08\x06\x06\x02\x05\x08\x01\x22\x03\x08\x01\x02'\x05\x06\x02\x08\x01\x02\x00\x05\x08\x01\x02[9\x0b\x00\x08\x03\x00\x05\x08\x01\x22\x05\x00D\x84\x0b\x01\x0b\x00\x01\x02\x03\x04\x05\x06\x07" +
 		"\x08\x09\x0a\x04\x01\x00\x08\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x01\x02\x13\x14\x0d\x01\x02\x07\x02\x01\x15\x0d\x01\x02\x07\x02\x04\x16\x17\x18\x19\x04\x01\x00\x02\x09\x0a\x02\x05\x04\x09\x0a\x1a\x1b",
 }
 
 var specHandlebars = vm.Spec{
-	Name:    "handlebars",
-	Aliases: []string{"hbs", "mustache"},
-	Pool:    &poolWeb,
+	Name:       "handlebars",
+	Aliases:    []string{"hbs", "mustache"},
+	Extensions: []string{"hbs", "handlebars", "mustache"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "if unless each with else lookup log inline"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "if unless each with else as lookup log this"}, {Kind: 3, Words: "true false null undefined"}}},
@@ -1791,9 +1867,10 @@ var specHandlebars = vm.Spec{
 }
 
 var specHaskell = vm.Spec{
-	Name:    "haskell",
-	Aliases: []string{"hs"},
-	Pool:    &poolFunctional,
+	Name:       "haskell",
+	Aliases:    []string{"hs"},
+	Extensions: []string{"hs", "lhs"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as case class data default deriving do else forall foreign hiding if import in infix infixl infixr instance let mdo module newtype of proc qualified rec then type where"}, {Kind: 2, Words: "Bool Char Double Either Float Int Integer IO Maybe Ordering Rational String Word Void Functor Applicative Monad Semigroup Monoid Foldable Traversable Eq Ord Show Read Enum Bounded Num Integral Fractional Floating"}, {Kind: 3, Words: "True False Nothing Just Left Right LT EQ GT otherwise"}}},
 	},
@@ -1802,9 +1879,10 @@ var specHaskell = vm.Spec{
 }
 
 var specHaxe = vm.Spec{
-	Name:    "haxe",
-	Aliases: []string{"hx"},
-	Pool:    &poolApp,
+	Name:       "haxe",
+	Aliases:    []string{"hx"},
+	Extensions: []string{"hx"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract break case cast catch class continue default do dynamic else enum extends extern final for function if implements import in inline interface macro new operator overload override package private public return static switch this throw try typedef untyped using var while"}, {Kind: 2, Words: "Any Array Bool Class Dynamic Enum Float Int Iterable Iterator Map Null Single String UInt Void"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false null"}}},
@@ -1819,9 +1897,10 @@ var specHaxe = vm.Spec{
 }
 
 var specHcl = vm.Spec{
-	Name:    "hcl",
-	Aliases: []string{"terraform", "tf", "tfvars", "tofu"},
-	Pool:    &poolData,
+	Name:       "hcl",
+	Aliases:    []string{"terraform", "tf", "tfvars", "tofu"},
+	Extensions: []string{"hcl", "tf", "tfvars", "tofu"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "check data dynamic else endfor endif for if in import locals module moved output provider removed resource terraform variable"}, {Kind: 2, Words: "any bool list map number object set string tuple"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -1831,9 +1910,10 @@ var specHcl = vm.Spec{
 }
 
 var specHlsl = vm.Spec{
-	Name:    "hlsl",
-	Aliases: []string{"fx", "hlsli"},
-	Pool:    &poolSystems,
+	Name:       "hlsl",
+	Aliases:    []string{"fx", "hlsli"},
+	Extensions: []string{"hlsl", "hlsli", "fx", "fxh"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 3, Words: "binormal blendindices blendweight color depth fog normal position positiont psize tangent tessfactor texcoord vface vpos"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "asm asm_fragment break case cbuffer centroid class column_major compile compile_fragment const continue default discard do else export extern for fxgroup groupshared if in inline inout interface line lineadj linear namespace nointerpolation noperspective out packoffset pass pixelfragment point precise register return row_major sample shared snorm stateblock stateblock_state static struct switch tbuffer technique technique10 technique11 template this triangle triangleadj typedef uniform unorm unsigned vertexfragment volatile while"}, {Kind: 2, Words: "void bool int uint dword half float double min16float min10float min16int min12int min16uint int16_t int32_t int64_t uint16_t uint32_t uint64_t float16_t float32_t float64_t string vector matrix Buffer RWBuffer ByteAddressBuffer RWByteAddressBuffer StructuredBuffer RWStructuredBuffer AppendStructuredBuffer ConsumeStructuredBuffer ConstantBuffer Texture1D Texture1DArray Texture2D Texture2DArray Texture2DMS Texture2DMSArray Texture3D TextureCube TextureCubeArray RWTexture1D RWTexture1DArray RWTexture2D RWTexture2DArray RWTexture3D FeedbackTexture2D FeedbackTexture2DArray SamplerState SamplerComparisonState sampler sampler1D sampler2D sampler3D samplerCUBE InputPatch OutputPatch PointStream LineStream TriangleStream RaytracingAccelerationStructure RayQuery BuiltInTriangleIntersectionAttributes bool1 bool1x1 bool1x2 bool1x3 bool1x4 bool2 bool2x1 bool2x2 bool2x3 bool2x4 bool3 bool3x1 bool3x2 bool3x3 bool3x4 bool4 bool4x1 bool4x2 bool4x3 bool4x4 int1 int1x1 int1x2 int1x3 int1x4 int2 int2x1 int2x2 int2x3 int2x4 int3 int3x1 int3x2 int3x3 int3x4 int4 int4x1 int4x2 int4x3 int4x4 uint1 uint1x1 uint1x2 uint1x3 uint1x4 uint2 uint2x1 uint2x2 uint2x3 uint2x4 uint3 uint3x1 uint3x2 uint3x3 uint3x4 uint4 uint4x1 uint4x2 uint4x3 uint4x4 half1 half1x1 half1x2 half1x3 half1x4 half2 half2x1 half2x2 half2x3 half2x4 half3 half3x1 half3x2 half3x3 half3x4 half4 half4x1 half4x2 half4x3 half4x4 float1 float1x1 float1x2 float1x3 float1x4 float2 float2x1 float2x2 float2x3 float2x4 float3 float3x1 float3x2 float3x3 float3x4 float4 float4x1 float4x2 float4x3 float4x4 double1 double1x1 double1x2 double1x3 double1x4 double2 double2x1 double2x2 double2x3 double2x4 double3 double3x1 double3x2 double3x3 double3x4 double4 double4x1 double4x2 double4x3 double4x4 min16float2 min16float3 min16float4 min10float2 min10float3 min10float4 min16int2 min16int3 min16int4 min12int2 min12int3 min12int4 min16uint2 min16uint3 min16uint4 float16_t2 float16_t3 float16_t4 int16_t2 int16_t3 int16_t4 uint16_t2 uint16_t3 uint16_t4"}, {Kind: 3, Words: "true false NULL"}}},
@@ -1845,9 +1925,10 @@ var specHlsl = vm.Spec{
 }
 
 var specHtml = vm.Spec{
-	Name:    "html",
-	Aliases: []string{"htm", "xhtml"},
-	Pool:    &poolWeb,
+	Name:       "html",
+	Aliases:    []string{"htm", "xhtml"},
+	Extensions: []string{"html", "htm"},
+	Pool:       &poolWeb,
 	Code: "5\x16\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x00\x08\x01\x07\x01\x05\x02\x1b\x1c\x17" +
 		"\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x01\x08\x02\x08\x08!!\xff\x0a\x00\x08\x01\x09\x0b\x08\x01=\x03\x08\x03\x00\x22\x05\x04\x03\x08" +
 		"\x03\x00'\x05\x04\x01\x08\x03\x00\x08$$\xff\x05\x05\x08\x03\x00%F\x06\x00\x08\x01\x0c\x0a\x05\x02!\x22&\x05\x08\x03\x00%\xec\x02\x00\x08\x01\x12\x0a\x05\x01!&\x00\x08\x01\x0d\x0b\x08\x01=\x00\x08\x01\x0e\x05\x01\x029:\x00\x08\x01\x0e\x05\x05\x01;\x1b\x00\x08\x01\x0f\x05\x01\x02<=\x00\x08\x01\x0f\x05\x05\x01>\x1b\x00\x08\x01\x10\x05" +
@@ -1858,15 +1939,17 @@ var specHtml = vm.Spec{
 }
 
 var specHttp = vm.Spec{
-	Name: "http",
-	Pool: &poolShell,
+	Name:       "http",
+	Extensions: []string{"http"},
+	Pool:       &poolShell,
 	Code: "\x0e\x07\x00\x00\x00\x08\x03\x0d\x20\x09\x04\x01\x00\x03\x89\x02\x8a\x05\x09\x01\x02\x05>\x0d\x05\x09\x01\x03QU\x0d\x05\x09\x01\x01R}\x0d\x05\x09\x01\x01S\x8b\x0d\x00\x00\x00\x08\x01\x0d\x05\x00U\x95\x0d\x05\x00=\xa1\x0d\x04\x09\x01\x00\x00\x01\x89\x04\x09\x01\x05\x00\x02\x02\x8a\x05\x09\x01\x04V\xad\x0d\x05\x01\x01\xbe\x0d\x05\x00\x01\xc7\x0d\x00\x06\x00" +
 		"\x01\x02\x03\x04\x05\x06\x05\x01\x03\x03\x06\x07\x08\x06\x05\x01\x00\x02\x06\x07\x04\x01\x06\x05\x06\x09\x0a\x0b\x0c\x06\x05\x01\x03\x02\x06\x07\x04\x01\x03\x01\x06\x00\x03\x06\x09\x0d",
 }
 
 var specHurl = vm.Spec{
-	Name: "hurl",
-	Pool: &poolShell,
+	Name:       "hurl",
+	Extensions: []string{"hurl"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 13, Words: "Query QueryStringParams Form FormParams Multipart MultipartFormData Cookies Options BasicAuth"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "GET POST PUT PATCH DELETE HEAD OPTIONS CONNECT TRACE"}}},
@@ -1879,9 +1962,11 @@ var specHurl = vm.Spec{
 }
 
 var specIni = vm.Spec{
-	Name:    "ini",
-	Aliases: []string{"conf", "cfg", "properties", "editorconfig", "gitconfig", "gitmodules", "dosini", "systemd", "desktop", "reg"},
-	Pool:    &poolData,
+	Name:       "ini",
+	Aliases:    []string{"conf", "cfg", "properties", "editorconfig", "gitconfig", "gitmodules", "dosini", "systemd", "desktop", "reg"},
+	Filenames:  []string{".editorconfig", ".gitconfig", ".gitmodules"},
+	Extensions: []string{"ini", "conf", "cfg", "properties", "service", "timer", "socket", "desktop", "reg"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false yes no on off"}}},
 	},
@@ -1889,8 +1974,9 @@ var specIni = vm.Spec{
 }
 
 var specJai = vm.Spec{
-	Name: "jai",
-	Pool: &poolSystems,
+	Name:       "jai",
+	Extensions: []string{"jai"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "if ifx then else case for while break continue remove return defer using cast xx struct union enum enum_flags inline no_inline push_context operator size_of type_of type_info initializer_of code_of is_constant context it it_index interface soa aos"}, {Kind: 2, Words: "void bool int s8 s16 s32 s64 u8 u16 u32 u64 float float32 float64 string Any Type Code Source_Code_Location Context Allocator"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -1901,8 +1987,9 @@ var specJai = vm.Spec{
 }
 
 var specJava = vm.Spec{
-	Name: "java",
-	Pool: &poolApp,
+	Name:       "java",
+	Extensions: []string{"java"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "exports module open opens permits record requires sealed to transitive uses var when with yield"}}},
 		{Base: 4, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract assert break case catch class const continue default do else enum extends final finally for goto if implements import instanceof interface native new non-sealed package private protected public return static strictfp super switch synchronized this throw throws transient try volatile while"}, {Kind: 2, Words: "boolean byte char double float int long short void Boolean Byte Character Double Float Integer Long Short String Object List Map Set Optional"}}},
@@ -1917,9 +2004,10 @@ var specJava = vm.Spec{
 }
 
 var specJinja = vm.Spec{
-	Name:    "jinja",
-	Aliases: []string{"jinja2", "j2"},
-	Pool:    &poolWeb,
+	Name:       "jinja",
+	Aliases:    []string{"jinja2", "j2"},
+	Extensions: []string{"j2", "jinja", "jinja2"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and as autoescape block break call context continue defined do elif else endautoescape endblock endcall endfilter endfor endif endmacro endraw endset endtrans endwith extends filter for from if ignore import in include is loop macro missing not or pluralize raw recursive required scoped self set super trans undefined with without"}, {Kind: 3, Words: "True False None true false none"}}},
 	},
@@ -1936,8 +2024,9 @@ var specJinja = vm.Spec{
 }
 
 var specJq = vm.Spec{
-	Name: "jq",
-	Pool: &poolData,
+	Name:       "jq",
+	Extensions: []string{"jq"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "def as if then elif else end try catch reduce foreach import include module label break and or not empty"}, {Kind: 3, Words: "true false null"}, {Kind: 8, Words: "map map_values select keys keys_unsorted values length utf8bytelength has in contains inside to_entries from_entries with_entries group_by sort sort_by unique unique_by reverse flatten join split test match capture scan sub gsub tostring tonumber tojson fromjson type error debug env input inputs range first last nth limit isempty all any add min max min_by max_by floor ceil round sqrt abs ascii_downcase ascii_upcase ltrimstr rtrimstr startswith endswith indices index rindex paths leaf_paths getpath setpath delpaths del pick walk recurse transpose combinations explode implode booleans numbers strings arrays objects iterables scalars nulls normals finites infinite nan isinfinite isnan isfinite isnormal now todate fromdate strftime strptime mktime gmtime localtime builtins format halt halt_error"}}},
 	},
@@ -1947,9 +2036,10 @@ var specJq = vm.Spec{
 }
 
 var specJs = vm.Spec{
-	Name:    "js",
-	Aliases: []string{"javascript", "mjs", "cjs"},
-	Pool:    &poolJs,
+	Name:       "js",
+	Aliases:    []string{"javascript", "mjs", "cjs"},
+	Extensions: []string{"js", "mjs", "cjs"},
+	Pool:       &poolJs,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "from get of set"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as async"}}},
@@ -1978,9 +2068,11 @@ var specJs = vm.Spec{
 }
 
 var specJson = vm.Spec{
-	Name:    "json",
-	Aliases: []string{"jsonc", "json5", "jsonl", "ndjson"},
-	Pool:    &poolJson,
+	Name:       "json",
+	Aliases:    []string{"jsonc", "json5", "jsonl", "ndjson"},
+	Filenames:  []string{"flake.lock", "composer.lock"},
+	Extensions: []string{"json", "jsonc", "json5"},
+	Pool:       &poolJson,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false null Infinity NaN"}}},
 	},
@@ -1990,9 +2082,10 @@ var specJson = vm.Spec{
 }
 
 var specJsonnet = vm.Spec{
-	Name:    "jsonnet",
-	Aliases: []string{"libsonnet"},
-	Pool:    &poolData,
+	Name:       "jsonnet",
+	Aliases:    []string{"libsonnet"},
+	Extensions: []string{"jsonnet", "libsonnet"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "assert else error for function if import importbin importstr in local self super tailstrict then"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -2001,8 +2094,9 @@ var specJsonnet = vm.Spec{
 }
 
 var specJsx = vm.Spec{
-	Name: "jsx",
-	Pool: &poolJs,
+	Name:       "jsx",
+	Extensions: []string{"jsx"},
+	Pool:       &poolJs,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "from get of set"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as async"}}},
@@ -2035,9 +2129,10 @@ var specJsx = vm.Spec{
 }
 
 var specJulia = vm.Spec{
-	Name:    "julia",
-	Aliases: []string{"jl"},
-	Pool:    &poolScripting,
+	Name:       "julia",
+	Aliases:    []string{"jl"},
+	Extensions: []string{"jl"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract baremodule begin break catch const continue do else elseif end export finally for function global if import in isa let local macro module mutable outer primitive quote return struct try type using where while"}, {Kind: 2, Words: "Any Bool Char Float16 Float32 Float64 Int Int8 Int16 Int32 Int64 Int128 UInt UInt8 UInt16 UInt32 UInt64 UInt128 BigInt BigFloat Complex Rational String SubString Symbol Regex Vector Matrix Array Dict Set Tuple NamedTuple Pair Nothing Missing Number Real Integer AbstractFloat AbstractString AbstractArray Union Type Function Module"}, {Kind: 3, Words: "true false nothing missing NaN Inf im pi"}}},
 	},
@@ -2049,9 +2144,11 @@ var specJulia = vm.Spec{
 }
 
 var specJust = vm.Spec{
-	Name:    "just",
-	Aliases: []string{"justfile"},
-	Pool:    &poolShell,
+	Name:       "just",
+	Aliases:    []string{"justfile"},
+	Filenames:  []string{"justfile", ".justfile", "justfile.*"},
+	Extensions: []string{"just"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "set alias export unexport import mod"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "if else and or"}, {Kind: 3, Words: "true false"}}},
@@ -2066,8 +2163,9 @@ var specJust = vm.Spec{
 }
 
 var specKdl = vm.Spec{
-	Name: "kdl",
-	Pool: &poolData,
+	Name:       "kdl",
+	Extensions: []string{"kdl"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 4, Words: "inf -inf nan"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false null"}}},
@@ -2080,9 +2178,10 @@ var specKdl = vm.Spec{
 }
 
 var specKt = vm.Spec{
-	Name:    "kt",
-	Aliases: []string{"kotlin", "kts"},
-	Pool:    &poolApp,
+	Name:       "kt",
+	Aliases:    []string{"kotlin", "kts"},
+	Extensions: []string{"kt", "kts"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "actual annotation by companion const constructor crossinline data delegate dynamic enum expect external final get import infix init inline inner internal lateinit noinline open operator out override private protected public reified sealed set suspend tailrec vararg where"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract as break catch class continue do else finally for fun if in interface is object package return super this throw try typealias val var when while"}, {Kind: 2, Words: "Any Boolean Byte Char Double Float Int Long Nothing Number Short String Unit Array List MutableList Map MutableMap Set Pair Result"}}},
@@ -2100,9 +2199,10 @@ var specKt = vm.Spec{
 }
 
 var specKusto = vm.Spec{
-	Name:    "kusto",
-	Aliases: []string{"kql"},
-	Pool:    &poolData,
+	Name:       "kusto",
+	Aliases:    []string{"kql"},
+	Extensions: []string{"kql", "kusto"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 4, Words: "d day days h hr hour hours m min minute minutes s sec second seconds ms millisecond milliseconds us microsecond microseconds ns nanosecond nanoseconds tick ticks"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "make-series mv-apply mv-expand parse-where project-away project-keep project-rename project-reorder sample-distinct top-hitters top-nested"}}},
@@ -2114,9 +2214,10 @@ var specKusto = vm.Spec{
 }
 
 var specLean = vm.Spec{
-	Name:    "lean",
-	Aliases: []string{"lean4"},
-	Pool:    &poolFunctional,
+	Name:       "lean",
+	Aliases:    []string{"lean4"},
+	Extensions: []string{"lean"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abbrev attribute axiom by calc class coinductive def deriving do else end example extends for fun have if import in inductive infix infixl infixr instance lemma let macro match mutual namespace noncomputable notation open partial postfix prefix private protected rec return section set_option show structure syntax tactic theorem try universe variable where with"}, {Kind: 2, Words: "Bool Char Float Int IO List Nat Option Prop Result Sort String Subtype Type Unit UInt8 UInt16 UInt32 UInt64 USize Fin Array Except StateM"}, {Kind: 3, Words: "true false none some ok error sorry trivial rfl"}}},
 	},
@@ -2128,9 +2229,10 @@ var specLean = vm.Spec{
 }
 
 var specLineform = vm.Spec{
-	Name:    "lineform",
-	Aliases: []string{"lf"},
-	Pool:    &poolDocs,
+	Name:       "lineform",
+	Aliases:    []string{"lf"},
+	Extensions: []string{"lf", "lineform"},
+	Pool:       &poolDocs,
 	Tables: []vm.WordTableSpec{
 		{Base: 6, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "row col grid group auto manual lanes lane stack sequence dim note mark phase alt else loop opt"}, {Kind: 2, Words: "box plate store bus chip circle start end diamond cards label bar region record packet"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "variant theme accent projection port_labels style layer step"}}},
@@ -2147,8 +2249,9 @@ var specLineform = vm.Spec{
 }
 
 var specLiquid = vm.Spec{
-	Name: "liquid",
-	Pool: &poolWeb,
+	Name:       "liquid",
+	Extensions: []string{"liquid"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and as assign break by capture case cols comment contains continue cycle decrement doc echo else elsif endcapture endcase endcomment enddoc endfor endform endif endjavascript endpaginate endraw endschema endstyle endtablerow endunless for form if in include increment javascript layout limit liquid offset or paginate raw render reversed schema section sections style tablerow unless when with"}, {Kind: 3, Words: "true false nil null empty blank"}}},
 	},
@@ -2164,9 +2267,10 @@ var specLiquid = vm.Spec{
 }
 
 var specLisp = vm.Spec{
-	Name:    "lisp",
-	Aliases: []string{"common-lisp", "cl", "el", "elisp"},
-	Pool:    &poolFunctional,
+	Name:       "lisp",
+	Aliases:    []string{"common-lisp", "cl", "el", "elisp"},
+	Extensions: []string{"lisp", "lsp", "cl", "el"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "optional rest key body allow-other-keys aux whole environment"}}},
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "defun defmacro defvar defparameter defconstant defstruct defclass defgeneric defmethod defpackage in-package lambda let let* flet labels macrolet if when unless cond case ecase typecase progn prog1 prog2 block return return-from tagbody go loop do do* dolist dotimes setq setf psetf quote function values multiple-value-bind handler-case unwind-protect eval-when declare require provide"}, {Kind: 3, Words: "t nil"}}},
@@ -2177,9 +2281,10 @@ var specLisp = vm.Spec{
 }
 
 var specLlvm = vm.Spec{
-	Name:    "llvm",
-	Aliases: []string{"ll", "llvm-ir"},
-	Pool:    &poolSystems,
+	Name:       "llvm",
+	Aliases:    []string{"ll", "llvm-ir"},
+	Extensions: []string{"ll"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "define declare target datalayout triple source_filename attributes type opaque global constant private internal available_externally linkonce weak common appending extern_weak linkonce_odr weak_odr external dso_local dso_preemptable unnamed_addr local_unnamed_addr comdat module asm section align gc prefix prologue personality alias ifunc addrspace thread_local localdynamic initialexec localexec dllexport dllimport default hidden protected ccc fastcc coldcc tailcc swiftcc swifttailcc ghccc anyregcc preserve_mostcc preserve_allcc win64cc x86_64_sysvcc distinct vscale add fadd sub fsub mul fmul udiv sdiv fdiv urem srem frem fneg shl lshr ashr and or xor alloca load store getelementptr trunc zext sext fptrunc fpext fptoui fptosi uitofp sitofp ptrtoint inttoptr bitcast addrspacecast icmp fcmp phi select freeze call invoke callbr tail musttail notail ret br switch indirectbr resume catchswitch catchret cleanupret unreachable landingpad catchpad cleanuppad extractelement insertelement shufflevector extractvalue insertvalue fence cmpxchg atomicrmw va_arg to nsw nuw exact disjoint inbounds inrange volatile atomic syncscope unordered monotonic acquire release acq_rel seq_cst nounwind readonly readnone writeonly argmemonly inaccessiblememonly inaccessiblemem_or_argmemonly willreturn nosync nofree norecurse nocallback nocapture nonnull noundef dereferenceable zeroext signext inreg byval byref preallocated inalloca sret noalias returned swiftself swifterror immarg dead_on_unwind mustprogress optnone optsize minsize alwaysinline noinline inlinehint cold hot uwtable ssp sspreq sspstrong safestack memory fast nnan ninf nsz arcp contract afn reassoc eq ne ugt uge ult ule sgt sge slt sle oeq ogt oge olt ole one ord ueq une uno cleanup catch filter xchg nand max min umax umin fmax fmin sideeffect alignstack inteldialect any exactmatch largest noduplicates samesize"}, {Kind: 2, Words: "void ptr half bfloat float double fp128 x86_fp80 ppc_fp128 label token metadata x86_mmx x86_amx"}, {Kind: 3, Words: "true false null none undef poison zeroinitializer"}, {Kind: 11, Words: "x"}}},
 	},
@@ -2188,9 +2293,10 @@ var specLlvm = vm.Spec{
 }
 
 var specLog = vm.Spec{
-	Name:    "log",
-	Aliases: []string{"logs"},
-	Pool:    &poolShell,
+	Name:       "log",
+	Aliases:    []string{"logs"},
+	Extensions: []string{"log"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "WRN"}, {Kind: 7, Words: "DBG TRC VRB"}, {Kind: 14, Words: "INF"}, {Kind: 16, Words: "FTL PNC"}}},
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 3, Words: "warn warning deprecated true false null nil"}, {Kind: 7, Words: "debug trace verbose"}, {Kind: 14, Words: "info ok success passed"}, {Kind: 16, Words: "error err fatal panic crit critical alert emerg fail failed"}}},
@@ -2200,8 +2306,9 @@ var specLog = vm.Spec{
 }
 
 var specLua = vm.Spec{
-	Name: "lua",
-	Pool: &poolScripting,
+	Name:       "lua",
+	Extensions: []string{"lua"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and break do else elseif end for function goto if in local not or repeat return then until while"}, {Kind: 3, Words: "true false nil"}}},
 	},
@@ -2211,8 +2318,9 @@ var specLua = vm.Spec{
 }
 
 var specLuau = vm.Spec{
-	Name: "luau",
-	Pool: &poolScripting,
+	Name:       "luau",
+	Extensions: []string{"luau"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and break continue do else elseif end export for function if in local not or repeat return then type typeof until while"}, {Kind: 2, Words: "any boolean buffer never number string thread unknown userdata vector"}, {Kind: 3, Words: "true false nil"}}},
 	},
@@ -2224,9 +2332,11 @@ var specLuau = vm.Spec{
 }
 
 var specMake = vm.Spec{
-	Name:    "make",
-	Aliases: []string{"makefile", "mk"},
-	Pool:    &poolShell,
+	Name:       "make",
+	Aliases:    []string{"makefile", "mk"},
+	Filenames:  []string{"makefile", "makefile.*", "gnumakefile", "gnumakefile.*"},
+	Extensions: []string{"mk", "mak"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "endef else endif ifdef ifeq ifndef ifneq include sinclude vpath .PHONY"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "define export override undefine unexport"}}},
@@ -2239,9 +2349,10 @@ var specMake = vm.Spec{
 }
 
 var specMatlab = vm.Spec{
-	Name:    "matlab",
-	Aliases: []string{"octave"},
-	Pool:    &poolScripting,
+	Name:       "matlab",
+	Aliases:    []string{"octave"},
+	Extensions: []string{"m"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "arguments break case catch classdef continue else elseif end enumeration events for function global if methods otherwise parfor persistent properties return spmd switch try while"}, {Kind: 2, Words: "double single int8 int16 int32 int64 uint8 uint16 uint32 uint64 logical char string cell struct table categorical function_handle"}, {Kind: 3, Words: "true false pi inf Inf nan NaN eps i j"}}},
 	},
@@ -2250,9 +2361,10 @@ var specMatlab = vm.Spec{
 }
 
 var specMd = vm.Spec{
-	Name:    "md",
-	Aliases: []string{"markdown"},
-	Pool:    &poolDocs,
+	Name:       "md",
+	Aliases:    []string{"markdown"},
+	Extensions: []string{"md", "markdown"},
+	Pool:       &poolDocs,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abbr address area article aside audio base bdi bdo blockquote body br button canvas caption center cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hgroup hr html iframe img input ins kbd label legend li link main map mark math menu meter nav noscript object ol optgroup option output param picture pre progress rp rt ruby samp script search section select slot small source span strong style sub summary sup svg table tbody td template textarea tfoot th thead time title tr track ul var video wbr"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "a b i p q s u"}}},
@@ -2263,8 +2375,9 @@ var specMd = vm.Spec{
 }
 
 var specMdx = vm.Spec{
-	Name: "mdx",
-	Pool: &poolDocs,
+	Name:       "mdx",
+	Extensions: []string{"mdx"},
+	Pool:       &poolDocs,
 	Code: "/\x09\x05\x00\x02\x0e\x0f\x05\x01<J\x0f\x05\x01>\x94\x0f\x05\x01hy\x10\x00\x08\x01\x01\x00\x00\x02FG\x00\x08\x01\x01\x00\x08\x01\x20\x05\x00,\xc3\x0a\x05\x00H\xd1\x0a\x05\x00I\x09\x0b\x05\x08\x01\x02J\x13\x0b\x00\x08\x01\x02\x0b\x0c\x03-*+9\x05\x08\x01\x02\x164\x0b\x05\x08\x01\x02\x11@\x0b\x04\x00\x01O2\x05\x00\x17\xe8\x11" +
 		"\x00\x00\x0c\x00\x02gh\x00\x08\x02\x04\x0c\x04\x01Pj\x00\x0e\x1d\x02\x03\x0c\x0c\x01<j\x05\x08\x02\x03\x17\x0c\x12\x05\x00$2\x12\x05\x00P7\x0d\x00\x00\x00\x0c\x01\x5cQ\x05\x00\x1c\x83\x03\x05\x00'E\x0d\x05\x00\x06X\x0d\x05\x00\x06\xa8\x0d\x05\x00=\xd4\x0d\x05\x06\x1d\x07\x00\x0e\x05\x06\x1d\x07N\x0e\x05\x00\x06\x84\x0e\x05\x06\x1d\x06" +
 		"\x98\x0e\x05\x06\x1d\x07\xa4\x0e\x05\x00W\xc3\x0e\x00\x00\x0c\x08\x01|\x01\x08\x01\x06\x08lk\xff\x02\x01\x08\x01\x06\x08ok\xff\x01\x01\x08\x01\x05\x08lk\xff\x02\x01\x08\x01\x05\x08ok\xff\x01\x00\x08\x03\x00\x0c\x08\x01>\x04\x00\x00\x01\x08\x04\x00\x01UV\x00\x08\x03\x00\x0c\x00\x01Q\x01\x08\x01\x07\x08##\xff\x0a\x00\x08\x01\x08\x0b\x08" +
@@ -2273,9 +2386,10 @@ var specMdx = vm.Spec{
 }
 
 var specMermaid = vm.Spec{
-	Name:    "mermaid",
-	Aliases: []string{"mmd"},
-	Pool:    &poolDocs,
+	Name:       "mermaid",
+	Aliases:    []string{"mmd"},
+	Extensions: []string{"mermaid", "mmd"},
+	Pool:       &poolDocs,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 13, Words: "graph flowchart sequenceDiagram classDiagram stateDiagram stateDiagram-v2 erDiagram gantt pie gitGraph journey mindmap timeline quadrantChart xychart-beta block-beta sankey-beta C4Context C4Container C4Component"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "subgraph end direction participant actor activate deactivate note loop alt else opt par and critical break rect state class style classDef linkStyle click title section dateFormat axisFormat accTitle accDescr TB TD BT RL LR over left right of as"}}},
@@ -2285,8 +2399,10 @@ var specMermaid = vm.Spec{
 }
 
 var specMeson = vm.Spec{
-	Name: "meson",
-	Pool: &poolShell,
+	Name:       "meson",
+	Filenames:  []string{"meson.build", "meson.options", "meson_options.txt"},
+	Extensions: []string{"meson"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and break continue elif else endforeach endif foreach if in not or"}, {Kind: 3, Words: "true false"}}},
 	},
@@ -2295,8 +2411,9 @@ var specMeson = vm.Spec{
 }
 
 var specMojo = vm.Spec{
-	Name: "mojo",
-	Pool: &poolScripting,
+	Name:       "mojo",
+	Extensions: []string{"mojo"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "alias and as assert async await borrowed break capturing class comptime continue def del elif else except finally fn for from global if import in inout is lambda let match mut nonlocal not or out owned pass raise raises read ref return struct trait try var while with yield"}, {Kind: 2, Words: "Bool Int Int8 Int16 Int32 Int64 UInt UInt8 UInt16 UInt32 UInt64 Float16 Float32 Float64 SIMD DType String StringLiteral List Dict Set Tuple Optional Variant Pointer UnsafePointer OwnedPointer Arc AnyType Copyable Movable"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "True False None"}}},
@@ -2310,9 +2427,10 @@ var specMojo = vm.Spec{
 }
 
 var specMoonbit = vm.Spec{
-	Name:    "moonbit",
-	Aliases: []string{"mbt"},
-	Pool:    &poolFunctional,
+	Name:       "moonbit",
+	Aliases:    []string{"mbt"},
+	Extensions: []string{"mbt", "mbti"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "all and extenum first fnalias letrec lexmatch lexscan longest nobreak nocancel not open or proof_assert proof_let readonly traitalias typealias using"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as async break catch const continue declare defer else enum errdefer extend extern fn for guard if impl import in is let loop match noraise package priv pub raise return struct suberror test trait try type where while with"}, {Kind: 2, Words: "Array BigInt Bool Byte Bytes BytesView Char Compare Debug Default Double Eq Error FixedArray Float Hash Int Int32 Int64 Iter Json Map Option Ref Result Self Show String StringView UInt UInt32 UInt64 Unit"}}},
@@ -2331,8 +2449,9 @@ var specMoonbit = vm.Spec{
 }
 
 var specMove = vm.Spec{
-	Name: "move",
-	Pool: &poolApp,
+	Name:       "move",
+	Extensions: []string{"move"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abort acquires as break const continue copy drop else entry enum friend fun has if in key let loop match module move native package phantom public return script spec store struct use while"}, {Kind: 2, Words: "bool u8 u16 u32 u64 u128 u256 address signer vector String Option"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "mut"}, {Kind: 3, Words: "true false"}}},
@@ -2346,9 +2465,11 @@ var specMove = vm.Spec{
 }
 
 var specNginx = vm.Spec{
-	Name:    "nginx",
-	Aliases: []string{"nginxconf"},
-	Pool:    &poolData,
+	Name:       "nginx",
+	Aliases:    []string{"nginxconf"},
+	Filenames:  []string{"nginx.conf"},
+	Extensions: []string{"nginx"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "access_log add_header alias auth_basic autoindex client_max_body_size default_type deny error_log error_page events expires fastcgi_pass fastcgi_param gzip gzip_types http if include index keepalive_timeout limit_req limit_req_zone listen location log_format map pid proxy_buffering proxy_cache proxy_http_version proxy_pass proxy_read_timeout proxy_redirect proxy_set_header return rewrite root sendfile server server_name set ssl_certificate ssl_certificate_key ssl_ciphers ssl_protocols tcp_nodelay tcp_nopush try_files types upstream user worker_connections worker_processes"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "on off permanent redirect last break"}}},
@@ -2358,8 +2479,9 @@ var specNginx = vm.Spec{
 }
 
 var specNim = vm.Spec{
-	Name: "nim",
-	Pool: &poolSystems,
+	Name:       "nim",
+	Extensions: []string{"nim", "nims", "nimble"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 2, Words: "int int8 int16 int32 int64 uint uint8 uint16 uint32 uint64 float float32 float64 bool char string cstring seq array openArray varargs set range pointer void auto any untyped typed Natural Positive Ordinal byte BiggestInt BiggestFloat Rune RootObj RootRef Exception Defect ValueError IOError KeyError IndexDefect RangeDefect Option Result Table"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "addr and as asm bind block break case cast concept const continue converter defer discard distinct div do elif else end enum except export finally for from func if import in include interface is isnot iterator let macro method mixin mod not notin object of or out proc ptr raise ref return shl shr static template try tuple type using var when while xor yield"}}},
@@ -2377,8 +2499,9 @@ var specNim = vm.Spec{
 }
 
 var specNix = vm.Spec{
-	Name: "nix",
-	Pool: &poolScripting,
+	Name:       "nix",
+	Extensions: []string{"nix"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "assert else if import in inherit let or rec then with"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -2388,9 +2511,10 @@ var specNix = vm.Spec{
 }
 
 var specNu = vm.Spec{
-	Name:    "nu",
-	Aliases: []string{"nushell"},
-	Pool:    &poolShell,
+	Name:       "nu",
+	Aliases:    []string{"nushell"},
+	Extensions: []string{"nu"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "alias and as break catch const continue def do else error export export-env extern for has hide hide-env if in let like loop match module mut not not-has not-in not-like or overlay return source source-env try use where while xor"}, {Kind: 2, Words: "any binary bool cell-path closure datetime directory duration filepath filesize float glob int list nothing number oneof path range record string table"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -2401,9 +2525,10 @@ var specNu = vm.Spec{
 }
 
 var specNunjucks = vm.Spec{
-	Name:    "nunjucks",
-	Aliases: []string{"njk"},
-	Pool:    &poolWeb,
+	Name:       "nunjucks",
+	Aliases:    []string{"njk"},
+	Extensions: []string{"njk", "nunjucks"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and as asyncAll asyncEach block call context defined elif else endall endblock endcall endeach endfilter endfor endif endmacro endraw endset endverbatim extends filter for from if ignore import in is loop macro missing not or raw set super undefined verbatim with without"}, {Kind: 3, Words: "true false null none"}}},
 	},
@@ -2419,9 +2544,10 @@ var specNunjucks = vm.Spec{
 }
 
 var specObjc = vm.Spec{
-	Name:    "objc",
-	Aliases: []string{"objective-c", "obj-c"},
-	Pool:    &poolSystems,
+	Name:       "objc",
+	Aliases:    []string{"objective-c", "obj-c"},
+	Extensions: []string{"objc"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "alignas alignof auto break case const constexpr continue default do else enum extern for goto if inline register restrict return sizeof static static_assert struct switch thread_local typedef typeof union volatile while self super inout bycopy byref oneway atomic nonatomic readonly readwrite unsafe_unretained nullable nonnull null_unspecified null_resettable _Nullable _Nonnull _Null_unspecified __strong __weak __unsafe_unretained __autoreleasing __block __kindof __covariant __contravariant"}, {Kind: 2, Words: "bool char double float int long short signed unsigned void size_t ssize_t ptrdiff_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t FILE id Class SEL IMP BOOL instancetype NSInteger NSUInteger CGFloat NSString NSMutableString NSArray NSMutableArray NSDictionary NSMutableDictionary NSSet NSNumber NSData NSDate NSError NSObject NSValue NSURL NSRange CGRect CGPoint CGSize"}, {Kind: 3, Words: "true false NULL nullptr nil Nil YES NO TRUE FALSE"}}},
 	},
@@ -2434,9 +2560,10 @@ var specObjc = vm.Spec{
 }
 
 var specObjcpp = vm.Spec{
-	Name:    "objcpp",
-	Aliases: []string{"objective-c++", "objective-cpp", "obj-c++", "mm"},
-	Pool:    &poolSystems,
+	Name:       "objcpp",
+	Aliases:    []string{"objective-c++", "objective-cpp", "obj-c++", "mm"},
+	Extensions: []string{"mm"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "final import module override"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "alignas alignof and and_eq asm auto bitand bitor break case catch class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do dynamic_cast else enum explicit export extern for friend goto if inline mutable namespace new noexcept not not_eq operator or or_eq private protected public register reinterpret_cast requires return sizeof static static_assert static_cast struct switch template this thread_local throw try typedef typeid typename union using virtual volatile while xor xor_eq self super inout bycopy byref oneway atomic nonatomic readonly readwrite unsafe_unretained nullable nonnull null_unspecified null_resettable _Nullable _Nonnull _Null_unspecified __strong __weak __unsafe_unretained __autoreleasing __block __kindof __covariant __contravariant"}, {Kind: 2, Words: "bool char char8_t char16_t char32_t double float int long short signed unsigned void wchar_t size_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t std string string_view vector map unordered_map optional variant span unique_ptr shared_ptr id Class SEL IMP BOOL instancetype NSInteger NSUInteger CGFloat NSString NSMutableString NSArray NSMutableArray NSDictionary NSMutableDictionary NSSet NSNumber NSData NSDate NSError NSObject NSValue NSURL NSRange CGRect CGPoint CGSize"}, {Kind: 3, Words: "true false NULL nullptr nil Nil YES NO TRUE FALSE"}}},
@@ -2451,9 +2578,10 @@ var specObjcpp = vm.Spec{
 }
 
 var specOcaml = vm.Spec{
-	Name:    "ocaml",
-	Aliases: []string{"ml", "mli"},
-	Pool:    &poolFunctional,
+	Name:       "ocaml",
+	Aliases:    []string{"ml", "mli"},
+	Extensions: []string{"ml", "mli"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and as assert asr begin class constraint do done downto else end exception external for fun function functor if in include inherit initializer land lazy let lor lsl lsr lxor match method mod module mutable new nonrec object of open or private rec sig struct then to try type val virtual when while with"}, {Kind: 2, Words: "int float bool char string bytes unit list array option result exn ref seq format"}, {Kind: 3, Words: "true false None Some Ok Error"}}},
 	},
@@ -2463,8 +2591,9 @@ var specOcaml = vm.Spec{
 }
 
 var specOdin = vm.Spec{
-	Name: "odin",
-	Pool: &poolSystems,
+	Name:       "odin",
+	Extensions: []string{"odin"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "asm auto_cast bit_field bit_set break case cast context continue defer distinct do dynamic else enum fallthrough for foreign if import in map matrix not_in or_break or_continue or_else or_return package proc return struct switch transmute union using when where size_of align_of offset_of type_of type_info_of"}, {Kind: 2, Words: "any b8 b16 b32 b64 bool byte complex32 complex64 complex128 cstring f16 f16be f16le f32 f32be f32le f64 f64be f64le i8 i16 i16be i16le i32 i32be i32le i64 i64be i64le i128 i128be i128le int quaternion64 quaternion128 quaternion256 rawptr rune string typeid u8 u16 u16be u16le u32 u32be u32le u64 u64be u64le u128 u128be u128le uint uintptr"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false nil"}}},
@@ -2477,9 +2606,10 @@ var specOdin = vm.Spec{
 }
 
 var specOpenscad = vm.Spec{
-	Name:    "openscad",
-	Aliases: []string{"scad"},
-	Pool:    &poolSystems,
+	Name:       "openscad",
+	Aliases:    []string{"scad"},
+	Extensions: []string{"scad"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "assert each echo else for function if include intersection_for let module use"}, {Kind: 3, Words: "true false undef PI"}}},
 	},
@@ -2488,8 +2618,9 @@ var specOpenscad = vm.Spec{
 }
 
 var specOrg = vm.Spec{
-	Name: "org",
-	Pool: &poolDocs,
+	Name:       "org",
+	Extensions: []string{"org"},
+	Pool:       &poolDocs,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "TODO DONE NEXT WAITING CANCELLED STARTED HOLD"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "SCHEDULED DEADLINE CLOSED"}}},
@@ -2501,9 +2632,10 @@ var specOrg = vm.Spec{
 }
 
 var specPascal = vm.Spec{
-	Name:    "pascal",
-	Aliases: []string{"pas", "delphi", "dpr"},
-	Pool:    &poolSystems,
+	Name:       "pascal",
+	Aliases:    []string{"pas", "delphi", "dpr"},
+	Extensions: []string{"pas", "pp", "dpr", "inc"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and array as asm begin case class const constructor destructor dispinterface div do downto else end except exports file finalization finally for function goto if implementation in inherited initialization inline interface is label library mod not object of on or out packed procedure program property raise record repeat resourcestring set shl shr then threadvar to try type unit until uses var while with xor private protected public published override virtual abstract static overload reintroduce external forward"}, {Kind: 2, Words: "boolean byte shortint smallint integer longint int64 word cardinal uint64 single double extended currency char ansichar widechar string shortstring ansistring widestring pointer variant"}, {Kind: 3, Words: "true false nil self result"}}},
 	},
@@ -2513,9 +2645,10 @@ var specPascal = vm.Spec{
 }
 
 var specPerl = vm.Spec{
-	Name:    "perl",
-	Aliases: []string{"pl", "pm"},
-	Pool:    &poolScripting,
+	Name:       "perl",
+	Aliases:    []string{"pl", "pm"},
+	Extensions: []string{"pl", "pm", "t"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "sql graphql gql kql surrealql sparql cypher json json5 jsonc yaml yml toml xml svg csv tsv ini kdl jsonnet dotenv hcl terraform prisma proto protobuf jq hurl html htm css scss sass less erb haml jinja jinja2 liquid twig blade handlebars hbs mustache js javascript jsx ts typescript tsx vue svelte sh bash zsh fish powershell ps1 pwsh awk nix docker dockerfile cmake makefile nginx caddy http regex md markdown mdx rst tex latex bibtex mermaid typst asciidoc gherkin lineform rb ruby py python php perl lua cpp csharp objc java kotlin scala golang rust zig swift fsharp solidity elixir haskell ocaml clojure erlang glsl hlsl wgsl wat wasm"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "BEGIN CHECK END INIT UNITCHECK and cmp continue default do else elsif eq eval for foreach given goto grep gt ge if last le local lt map my ne next no not or our package print redo ref require return say split state sub unless until use wantarray when while xor die warn defined undef bless tie untie shift unshift push pop splice keys values each delete exists"}, {Kind: 3, Words: "__FILE__ __LINE__ __PACKAGE__ __SUB__ __END__ __DATA__ ARGV STDIN STDOUT STDERR"}}},
@@ -2530,8 +2663,9 @@ var specPerl = vm.Spec{
 }
 
 var specPhp = vm.Spec{
-	Name: "php",
-	Pool: &poolApp,
+	Name:       "php",
+	Extensions: []string{"php"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "sql graphql gql kql surrealql sparql cypher json json5 jsonc yaml yml toml xml svg csv tsv ini kdl jsonnet dotenv hcl terraform prisma proto protobuf jq hurl html htm css scss sass less erb haml jinja jinja2 liquid twig blade handlebars hbs mustache js javascript jsx ts typescript tsx vue svelte sh bash zsh fish powershell ps1 pwsh awk nix docker dockerfile cmake makefile nginx caddy http regex md markdown mdx rst tex latex bibtex mermaid typst asciidoc gherkin lineform rb ruby py python php perl lua cpp csharp objc java kotlin scala golang rust zig swift fsharp solidity elixir haskell ocaml clojure erlang glsl hlsl wgsl wat wasm"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract and array as break callable case catch class clone const continue declare default die do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile enum eval exit extends final finally fn for foreach function global goto if implements include include_once instanceof insteadof interface isset list match namespace new or print private protected public readonly require require_once return static switch throw trait try unset use var while xor yield"}, {Kind: 2, Words: "bool float int iterable mixed never object string void self parent"}, {Kind: 3, Words: "true false null TRUE FALSE NULL"}}},
@@ -2547,8 +2681,9 @@ var specPhp = vm.Spec{
 }
 
 var specPkl = vm.Spec{
-	Name: "pkl",
-	Pool: &poolData,
+	Name:       "pkl",
+	Extensions: []string{"pkl"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract amends as class const else extends external fixed for function hidden if import in is let local module new open out outer read super this throw trace typealias when"}, {Kind: 2, Words: "Any Boolean Bytes Duration DataSize Float Int Int8 Int16 Int32 IntSeq List Listing Mapping Mixin Number Pair Regex Set String Typed Dynamic"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -2563,16 +2698,18 @@ var specPkl = vm.Spec{
 }
 
 var specPlain = vm.Spec{
-	Name:    "plain",
-	Aliases: []string{"text", "txt", "plaintext"},
-	Pool:    &poolShell,
-	Code:    "\x00\x01\x00\x00",
+	Name:       "plain",
+	Aliases:    []string{"text", "txt", "plaintext"},
+	Extensions: []string{"txt"},
+	Pool:       &poolShell,
+	Code:       "\x00\x01\x00\x00",
 }
 
 var specPo = vm.Spec{
-	Name:    "po",
-	Aliases: []string{"pot", "gettext"},
-	Pool:    &poolData,
+	Name:       "po",
+	Aliases:    []string{"pot", "gettext"},
+	Extensions: []string{"po", "pot"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "msgctxt msgid msgid_plural msgstr"}}},
 	},
@@ -2580,9 +2717,10 @@ var specPo = vm.Spec{
 }
 
 var specPowershell = vm.Spec{
-	Name:    "powershell",
-	Aliases: []string{"ps1", "pwsh"},
-	Pool:    &poolShell,
+	Name:       "powershell",
+	Aliases:    []string{"ps1", "pwsh"},
+	Extensions: []string{"ps1", "pwsh"},
+	Pool:       &poolShell,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false null"}}},
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 11, Words: "eq ne gt lt ge le like notlike match notmatch contains notcontains in notin and or not xor band bor bxor bnot is isnot as f replace split join shl shr"}}},
@@ -2600,8 +2738,9 @@ var specPowershell = vm.Spec{
 }
 
 var specPrisma = vm.Spec{
-	Name: "prisma",
-	Pool: &poolData,
+	Name:       "prisma",
+	Extensions: []string{"prisma"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "datasource enum generator model type view"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 2, Words: "BigInt Boolean Bytes DateTime Decimal Float Int Json String Unsupported"}, {Kind: 3, Words: "true false null"}}},
@@ -2612,9 +2751,10 @@ var specPrisma = vm.Spec{
 }
 
 var specProlog = vm.Spec{
-	Name:    "prolog",
-	Aliases: []string{"plg", "pro"},
-	Pool:    &poolFunctional,
+	Name:       "prolog",
+	Aliases:    []string{"plg", "pro"},
+	Extensions: []string{"plg", "pro", "prolog"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "is mod rem div rdiv xor not dynamic multifile discontiguous module use_module ensure_loaded meta_predicate initialization op"}, {Kind: 3, Words: "true false fail repeat nl"}}},
 	},
@@ -2623,9 +2763,10 @@ var specProlog = vm.Spec{
 }
 
 var specProto = vm.Spec{
-	Name:    "proto",
-	Aliases: []string{"protobuf"},
-	Pool:    &poolData,
+	Name:       "proto",
+	Aliases:    []string{"protobuf"},
+	Extensions: []string{"proto"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "edition enum export extend extensions import map message oneof option optional package public repeated required reserved rpc service syntax to weak"}, {Kind: 2, Words: "bool bytes double fixed32 fixed64 float int32 int64 sfixed32 sfixed64 sint32 sint64 string uint32 uint64"}, {Kind: 3, Words: "true false"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "stream returns"}}},
@@ -2636,9 +2777,10 @@ var specProto = vm.Spec{
 }
 
 var specPug = vm.Spec{
-	Name:    "pug",
-	Aliases: []string{"jade"},
-	Pool:    &poolWeb,
+	Name:       "pug",
+	Aliases:    []string{"jade"},
+	Extensions: []string{"pug", "jade"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "if unless case when while each for"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "block append prepend"}}},
@@ -2650,8 +2792,9 @@ var specPug = vm.Spec{
 }
 
 var specPuppet = vm.Spec{
-	Name: "puppet",
-	Pool: &poolData,
+	Name:       "puppet",
+	Extensions: []string{"epp"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and application attr case class consumes default define else elsif function if import in inherits node or plan private produces site type unless"}, {Kind: 2, Words: "Any Array Boolean Callable CatalogEntry Class Collection Data Default Enum Float Hash Integer Iterable Iterator NotUndef Numeric Optional Pattern Regexp Resource Runtime Scalar Sensitive String Struct Tuple Type Undef Variant"}, {Kind: 3, Words: "true false undef"}}},
 	},
@@ -2662,9 +2805,10 @@ var specPuppet = vm.Spec{
 }
 
 var specPurescript = vm.Spec{
-	Name:    "purescript",
-	Aliases: []string{"purs"},
-	Pool:    &poolFunctional,
+	Name:       "purescript",
+	Aliases:    []string{"purs"},
+	Extensions: []string{"purs"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "ado as case class data derive do else forall foreign hiding if import in infix infixl infixr instance let module newtype nominal of phantom representational role then type where"}, {Kind: 2, Words: "Int Number String Char Boolean Unit Array Effect Maybe Either Tuple Record Ordering Void Functor Applicative Monad Semigroup Monoid Foldable Traversable Eq Ord Show"}, {Kind: 3, Words: "true false Nothing Just Left Right LT EQ GT unit"}}},
 	},
@@ -2673,9 +2817,11 @@ var specPurescript = vm.Spec{
 }
 
 var specPy = vm.Spec{
-	Name:    "py",
-	Aliases: []string{"python", "python3", "py3", "starlark", "bzl", "bazel"},
-	Pool:    &poolScripting,
+	Name:       "py",
+	Aliases:    []string{"python", "python3", "py3", "starlark", "bzl", "bazel"},
+	Filenames:  []string{"build", "build.bazel", "workspace", "workspace.bazel", "sconstruct", "sconscript"},
+	Extensions: []string{"py", "bzl", "bazel"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "match case"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield"}, {Kind: 2, Words: "bool bytearray bytes complex dict float frozenset int list memoryview object range set slice str tuple type"}, {Kind: 3, Words: "True False None Ellipsis NotImplemented"}}},
@@ -2695,8 +2841,9 @@ var specPy = vm.Spec{
 }
 
 var specQml = vm.Spec{
-	Name: "qml",
-	Pool: &poolApp,
+	Name:       "qml",
+	Extensions: []string{"qml"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "import pragma property readonly required default alias signal enum component function var let const if else for while do switch case break continue return try catch finally throw new typeof instanceof in of async await as on"}, {Kind: 2, Words: "bool color date double enumeration font int list matrix4x4 point quaternion real rect size string url variant vector2d vector3d vector4d"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false null undefined"}}},
@@ -2710,8 +2857,9 @@ var specQml = vm.Spec{
 }
 
 var specR = vm.Spec{
-	Name: "r",
-	Pool: &poolScripting,
+	Name:       "r",
+	Extensions: []string{"r"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "break else for function if in next repeat return while library require source stop warning message"}, {Kind: 2, Words: "character complex factor integer list logical matrix numeric vector"}, {Kind: 3, Words: "TRUE FALSE NULL NA NaN Inf NA_integer_ NA_real_ NA_complex_ NA_character_"}}},
 	},
@@ -2720,9 +2868,10 @@ var specR = vm.Spec{
 }
 
 var specRaku = vm.Spec{
-	Name:    "raku",
-	Aliases: []string{"perl6", "p6"},
-	Pool:    &poolScripting,
+	Name:       "raku",
+	Aliases:    []string{"perl6", "p6"},
+	Extensions: []string{"raku", "rakumod", "rakutest", "p6", "pm6", "pl6"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "BEGIN CATCH CHECK CLASS CONTROL END ENTER FIRST INIT KEEP LAST LEAVE NEXT POST PRE QUIT UNDO as atomic augmenting class constant continue default defer die do else elsif enum fail for gather given grammar has if import is last let loop method module multi my need next orwith our proto race redo regex require return role rule self state sub submethod subset supply take temp token try unit unless until use when whenever while with without"}, {Kind: 2, Words: "Any Array Bool Buf Callable Complex Cool Date DateTime Hash Int IO Junction List Map Match Mu Num Pair Promise Rat Regex Seq Set Slip Str Sub Supply UInt Version"}, {Kind: 3, Words: "True False Nil Inf NaN Empty"}}},
 	},
@@ -2733,9 +2882,10 @@ var specRaku = vm.Spec{
 }
 
 var specRazor = vm.Spec{
-	Name:    "razor",
-	Aliases: []string{"cshtml"},
-	Pool:    &poolWeb,
+	Name:       "razor",
+	Aliases:    []string{"cshtml"},
+	Extensions: []string{"razor", "cshtml"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "addTagHelper attribute implements inherits inject layout model namespace page preservewhitespace removeTagHelper rendermode tagHelperPrefix typeparam using"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "do for foreach if lock switch try"}}},
@@ -2753,9 +2903,11 @@ var specRazor = vm.Spec{
 }
 
 var specRb = vm.Spec{
-	Name:    "rb",
-	Aliases: []string{"ruby"},
-	Pool:    &poolScripting,
+	Name:       "rb",
+	Aliases:    []string{"ruby"},
+	Filenames:  []string{"gemfile", "rakefile", "brewfile", "vagrantfile", "podfile", "fastfile", "guardfile", "capfile"},
+	Extensions: []string{"rb", "gemspec", "rake", "ru"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "sql graphql gql kql surrealql sparql cypher json json5 jsonc yaml yml toml xml svg csv tsv ini kdl jsonnet dotenv hcl terraform prisma proto protobuf jq hurl html htm css scss sass less erb haml jinja jinja2 liquid twig blade handlebars hbs mustache js javascript jsx ts typescript tsx vue svelte sh bash zsh fish powershell ps1 pwsh awk nix docker dockerfile cmake makefile nginx caddy http regex md markdown mdx rst tex latex bibtex mermaid typst asciidoc gherkin lineform rb ruby py python php perl lua cpp csharp objc java kotlin scala golang rust zig swift fsharp solidity elixir haskell ocaml clojure erlang glsl hlsl wgsl wat wasm"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "BEGIN END alias and begin break case class def defined? do else elsif end ensure for if in module next not or redo rescue retry return super then undef unless until when while yield require require_relative attr_reader attr_writer attr_accessor include extend prepend raise"}, {Kind: 3, Words: "true false nil self __FILE__ __LINE__ __ENCODING__"}}},
@@ -2787,8 +2939,9 @@ var specRegex = vm.Spec{
 }
 
 var specRon = vm.Spec{
-	Name: "ron",
-	Pool: &poolData,
+	Name:       "ron",
+	Extensions: []string{"ron"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "Some None true false inf NaN"}}},
 	},
@@ -2797,9 +2950,10 @@ var specRon = vm.Spec{
 }
 
 var specRs = vm.Spec{
-	Name:    "rs",
-	Aliases: []string{"rust"},
-	Pool:    &poolSystems,
+	Name:       "rs",
+	Aliases:    []string{"rust"},
+	Extensions: []string{"rs"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "static"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "union"}}},
@@ -2823,16 +2977,18 @@ var specRs = vm.Spec{
 }
 
 var specRst = vm.Spec{
-	Name:    "rst",
-	Aliases: []string{"restructuredtext"},
-	Pool:    &poolDocs,
+	Name:       "rst",
+	Aliases:    []string{"restructuredtext"},
+	Extensions: []string{"rst", "rest"},
+	Pool:       &poolDocs,
 	Code: "\x0e\x02\x05\x01\x1aA\x19\x05\x09\x01\x01\x1a\x87\x19\x05\x01\x93\xae\x19\x05\x09\x01\x01u4\x1a\x05\x01\x1aH\x1a\x05\x01\x1ai\x1a\x00\x08\x01\x01\x0b\x0c\x03-*+9\x05\x00\x1c\x83\x03\x05\x00'\xc8\x04\x05\x00\x0du\x1a\x05\x06\x1d\x06\x98\x1a\x05\x06\x1d\x06\xc1\x1a\x05\x00'\xde\x1a\x05\x00s\xf0\x1a\x0c\x01\x00\x07\x01\x07\x00\x01\x02\x03\x04\x05" +
 		"\x06\x04\x01\x00\x07\x07\x08\x09\x0a\x0b\x0c\x0d",
 }
 
 var specSass = vm.Spec{
-	Name: "sass",
-	Pool: &poolWeb,
+	Name:       "sass",
+	Extensions: []string{"sass"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and or not from through to in as with show hide"}, {Kind: 3, Words: "inherit initial unset none auto true false null"}}},
 	},
@@ -2844,9 +3000,10 @@ var specSass = vm.Spec{
 }
 
 var specScala = vm.Spec{
-	Name:    "scala",
-	Aliases: []string{"sc"},
-	Pool:    &poolApp,
+	Name:       "scala",
+	Aliases:    []string{"sc"},
+	Extensions: []string{"scala", "sc"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "enum export given using"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract case catch class def do else extends final finally for forSome if implicit import lazy match new object override package private protected return sealed super then this throw trait try type val var while with yield"}, {Kind: 2, Words: "Any AnyRef AnyVal Boolean Byte Char Double Float Int Long Nothing Null Short String Unit Option Some None Either Left Right List Seq Set Map Vector Future Try"}}},
@@ -2866,9 +3023,10 @@ var specScala = vm.Spec{
 }
 
 var specScheme = vm.Spec{
-	Name:    "scheme",
-	Aliases: []string{"scm", "racket", "rkt"},
-	Pool:    &poolFunctional,
+	Name:       "scheme",
+	Aliases:    []string{"scm", "racket", "rkt"},
+	Extensions: []string{"scm", "ss", "rkt"},
+	Pool:       &poolFunctional,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "define define-syntax define-values define-record-type define-library struct lambda let let* letrec letrec* let-values if when unless cond case match begin do set! quote quasiquote unquote unquote-splicing syntax-rules syntax-case import export library require provide module and or not delay force call-with-current-continuation call/cc values apply"}, {Kind: 3, Words: "else"}}},
 	},
@@ -2877,9 +3035,10 @@ var specScheme = vm.Spec{
 }
 
 var specScss = vm.Spec{
-	Name:    "scss",
-	Aliases: []string{"less", "postcss"},
-	Pool:    &poolWeb,
+	Name:       "scss",
+	Aliases:    []string{"less", "postcss"},
+	Extensions: []string{"scss", "less"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "inherit initial unset none auto"}}},
 	},
@@ -2892,9 +3051,10 @@ var specScss = vm.Spec{
 }
 
 var specShaderlab = vm.Spec{
-	Name:    "shaderlab",
-	Aliases: []string{"shader"},
-	Pool:    &poolSystems,
+	Name:       "shaderlab",
+	Aliases:    []string{"shader"},
+	Extensions: []string{"shader"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "Shader Properties SubShader Pass GrabPass UsePass Category Fallback CustomEditor Dependency Tags LOD Name PackageRequirements Cull ZWrite ZTest Offset Blend BlendOp AlphaToMask ColorMask Stencil Ref ReadMask WriteMask Comp Fail ZFail Conservative Lighting Material Fog SeparateSpecular Diffuse Ambient Specular Shininess Emission BindChannels Bind SetTexture Combine ConstantColor Matrix"}, {Kind: 2, Words: "Int Integer Float Range Color Vector Cube CubeArray"}, {Kind: 3, Words: "On Off Back Front True False"}}},
 	},
@@ -2903,8 +3063,9 @@ var specShaderlab = vm.Spec{
 }
 
 var specSmithy = vm.Spec{
-	Name: "smithy",
-	Pool: &poolData,
+	Name:       "smithy",
+	Extensions: []string{"smithy"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "apply blob boolean byte document double enum float for intEnum integer list long map metadata mixin mixins namespace operation resource service set short string structure timestamp union use with"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -2914,9 +3075,10 @@ var specSmithy = vm.Spec{
 }
 
 var specSolidity = vm.Spec{
-	Name:    "solidity",
-	Aliases: []string{"sol"},
-	Pool:    &poolApp,
+	Name:       "solidity",
+	Aliases:    []string{"sol"},
+	Extensions: []string{"sol"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract anonymous as assembly break calldata catch constant constructor continue contract delete do else emit enum error event external fallback for function if immutable import indexed interface internal is library mapping memory modifier new override payable pragma private public pure receive return returns revert storage struct super this throw try type unchecked using view virtual while"}, {Kind: 2, Words: "address bool byte bytes int string uint fixed ufixed uint8 uint16 uint24 uint32 uint40 uint48 uint56 uint64 uint72 uint80 uint88 uint96 uint104 uint112 uint120 uint128 uint136 uint144 uint152 uint160 uint168 uint176 uint184 uint192 uint200 uint208 uint216 uint224 uint232 uint240 uint248 uint256 int8 int16 int24 int32 int40 int48 int56 int64 int72 int80 int88 int96 int104 int112 int120 int128 int136 int144 int152 int160 int168 int176 int184 int192 int200 int208 int216 int224 int232 int240 int248 int256 bytes1 bytes2 bytes3 bytes4 bytes5 bytes6 bytes7 bytes8 bytes9 bytes10 bytes11 bytes12 bytes13 bytes14 bytes15 bytes16 bytes17 bytes18 bytes19 bytes20 bytes21 bytes22 bytes23 bytes24 bytes25 bytes26 bytes27 bytes28 bytes29 bytes30 bytes31 bytes32"}, {Kind: 3, Words: "true false wei gwei ether seconds minutes hours days weeks"}}},
 	},
@@ -2925,9 +3087,10 @@ var specSolidity = vm.Spec{
 }
 
 var specSparql = vm.Spec{
-	Name:    "sparql",
-	Aliases: []string{"rq"},
-	Pool:    &poolData,
+	Name:       "sparql",
+	Aliases:    []string{"rq"},
+	Extensions: []string{"rq", "sparql"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "add all as asc ask base bind by clear construct copy count create data default delete desc describe distinct drop exists filter from graph group having in insert limit load minus move named not offset optional order prefix reduced select service silent to undef union using values where with abs avg bound ceil coalesce concat contains datatype day encode_for_uri floor group_concat hours if isblank isiri isliteral isnumeric isuri lang langmatches lcase max md5 min minutes month now rand regex replace round sameTerm sample seconds sha1 sha256 sha384 sha512 str strafter strbefore strdt strends strlang strlen strstarts struuid substr sum timezone tz ucase uri uuid year"}, {Kind: 3, Words: "true false a"}}},
 	},
@@ -2936,9 +3099,10 @@ var specSparql = vm.Spec{
 }
 
 var specSql = vm.Spec{
-	Name:    "sql",
-	Aliases: []string{"postgres", "postgresql", "pgsql", "psql", "plsql", "tsql", "sqlite", "mysql"},
-	Pool:    &poolData,
+	Name:       "sql",
+	Aliases:    []string{"postgres", "postgresql", "pgsql", "psql", "plsql", "tsql", "sqlite", "mysql"},
+	Extensions: []string{"sql"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "column domain enum extension filter first key language next partition range replace rows schema temp temporary trigger type window"}}},
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "add all alter always analyze and any array as asc begin between by cascade case cast check commit concurrently conflict constraint copy create cross database declare default deferred delete desc distinct do drop else end except exists explain fetch foreign from full function generated grant group having if ilike immediate in index inner insert intersect interval into is join lateral left like limit materialized not nothing nullif offset on only or order outer over primary procedure recursive references refresh restrict return returning returns revoke right rollback select set similar table then to transaction truncate union unique unlogged update using vacuum values view when where with"}, {Kind: 2, Words: "bigint bigserial binary bit blob bool boolean bytea char cidr citext clob date datetime decimal double float float4 float8 inet int int2 int4 int8 integer json jsonb macaddr money nchar numeric nvarchar real serial smallint smallserial text time timestamp timestamptz timetz tsquery tsvector uuid varbinary varchar void xml"}, {Kind: 3, Words: "true false null"}}},
@@ -2948,9 +3112,10 @@ var specSql = vm.Spec{
 }
 
 var specSshConfig = vm.Spec{
-	Name:    "ssh-config",
-	Aliases: []string{"ssh_config", "sshd_config"},
-	Pool:    &poolData,
+	Name:      "ssh-config",
+	Aliases:   []string{"ssh_config", "sshd_config"},
+	Filenames: []string{"ssh_config", "sshd_config"},
+	Pool:      &poolData,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "host match include"}}},
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "all canonical final exec host originalhost user localuser localnetwork tagged address group rdomain"}}},
@@ -2961,9 +3126,10 @@ var specSshConfig = vm.Spec{
 }
 
 var specStylus = vm.Spec{
-	Name:    "stylus",
-	Aliases: []string{"styl"},
-	Pool:    &poolWeb,
+	Name:       "stylus",
+	Aliases:    []string{"styl"},
+	Extensions: []string{"styl", "stylus"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "if else unless for in return and or not is isnt defined from to"}, {Kind: 3, Words: "true false null inherit initial unset none auto transparent currentColor"}}},
 	},
@@ -2974,9 +3140,10 @@ var specStylus = vm.Spec{
 }
 
 var specSurrealql = vm.Spec{
-	Name:    "surrealql",
-	Aliases: []string{"surql"},
-	Pool:    &poolData,
+	Name:       "surrealql",
+	Aliases:    []string{"surql"},
+	Extensions: []string{"surql"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "access after all alter analyzer and api as asc assert at authenticate auto backup batch bearer before begin break by cancel cascade changefeed columns comment commit computed concurrently config content continue create database db default define delete desc diff drop duplicate else end event exists explain extend_candidates fetch field fields flexible for from full function grant group if ignore in include index info insert into is jwks jwt key kill let limit live merge middleware model mtree namespace ns not omit on only or order out overwrite parallel param pass patch permissions post put range readonly rebuild reference refresh relate remove return revoked root schemafull schemaless scope search select session set show since split start strict table tables tb tempfile then throw timeout to token transaction type unique unset update upsert use user value values version when where with"}, {Kind: 2, Words: "any array bool bytes datetime decimal duration float int number object option record string uuid"}, {Kind: 3, Words: "true false null none"}}},
 	},
@@ -2987,8 +3154,9 @@ var specSurrealql = vm.Spec{
 }
 
 var specSvelte = vm.Spec{
-	Name: "svelte",
-	Pool: &poolWeb,
+	Name:       "svelte",
+	Extensions: []string{"svelte"},
+	Pool:       &poolWeb,
 	Code: ">\x18\x05\x00\x06\x83\x14\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x00\x08\x01\x07\x01" +
 		"\x05\x02\x1b\x1c\x17\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x05\x00\x06\xad\x14\x05\x08\x02\x08)\xca\x14\x05\x08\x02\x08|\xd4\x14\x05\x08" +
 		"\x02\x08}\xde\x14\x05\x08\x02\x08-\xe8\x14\x01\x08\x02\x08\x08!!\xff\x0a\x00\x08\x01\x09\x0b\x08\x01=\x00\x08\x01\x0c\x05\x08\x01\x22\x00\x08\x01\x0d\x05\x08\x01'\x05\x08\x03\x00\x06\xad\x14\x01\x08\x03\x00\x08$$\xff\x05\x05\x08\x03\x00%F\x06\x00\x08\x01\x0e\x0a\x05\x02!\x22&\x05\x08\x03\x00%\xec\x02\x00\x08\x01\x14\x0a\x05\x01!&\x00\x08" +
@@ -3000,8 +3168,9 @@ var specSvelte = vm.Spec{
 }
 
 var specSvg = vm.Spec{
-	Name: "svg",
-	Pool: &poolWeb,
+	Name:       "svg",
+	Extensions: []string{"svg"},
+	Pool:       &poolWeb,
 	Code: "5\x16\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x00\x08\x01\x07\x01\x05\x02\x1b\x1c\x17" +
 		"\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x01\x08\x02\x08\x08!!\xff\x0a\x00\x08\x01\x09\x0b\x08\x01=\x03\x08\x03\x00\x22\x05\x04\x03\x08" +
 		"\x03\x00'\x05\x04\x01\x08\x03\x00\x08$$\xff\x05\x05\x08\x03\x00%\xf2\x14\x00\x08\x01\x0c\x0a\x05\x02!\x22&\x05\x08\x03\x00%0\x15\x00\x08\x01\x12\x0a\x05\x01!&\x00\x08\x01\x0d\x0b\x08\x01=\x00\x08\x01\x0e\x05\x01\x029:\x00\x08\x01\x0e\x05\x05\x01;\x1b\x00\x08\x01\x0f\x05\x01\x02<=\x00\x08\x01\x0f\x05\x05\x01>\x1b\x00\x08\x01\x10\x05" +
@@ -3012,8 +3181,9 @@ var specSvg = vm.Spec{
 }
 
 var specSwift = vm.Spec{
-	Name: "swift",
-	Pool: &poolApp,
+	Name:       "swift",
+	Extensions: []string{"swift"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "actor any async await final isolated lazy mutating nonisolated nonmutating open optional override required some unowned weak"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as associatedtype break case catch class continue default defer do else enum extension fallthrough fileprivate for func guard if import in init inout internal is let operator private protocol public repeat rethrows return self Self static struct subscript super switch throw throws try typealias var where while"}, {Kind: 2, Words: "Any AnyObject Bool Character Double Float Int Int8 Int16 Int32 Int64 UInt String Void Array Dictionary Set Optional Result Never"}}},
@@ -3032,8 +3202,9 @@ var specSwift = vm.Spec{
 }
 
 var specTcl = vm.Spec{
-	Name: "tcl",
-	Pool: &poolScripting,
+	Name:       "tcl",
+	Extensions: []string{"tcl", "tk"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "after append apply array auto_execok binary break catch cd chan clock close concat continue coroutine dict encoding eof error eval exec exit expr fblocked fconfigure fcopy file fileevent flush for foreach format gets glob global if elseif else incr info interp join lappend lassign lindex linsert list llength lmap load lrange lrepeat lreplace lreverse lsearch lset lsort namespace open package pid proc puts pwd read regexp regsub rename return scan seek set socket source split string subst switch tailcall tell throw time trace try unload unset update uplevel upvar variable vwait while yield"}, {Kind: 3, Words: "true false yes no on off"}}},
 	},
@@ -3043,8 +3214,9 @@ var specTcl = vm.Spec{
 }
 
 var specTempl = vm.Spec{
-	Name: "templ",
-	Pool: &poolWeb,
+	Name:       "templ",
+	Extensions: []string{"templ"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "break case chan const continue default defer else fallthrough func go goto import interface map package range return select struct type var templ css script"}, {Kind: 2, Words: "any bool byte comparable complex64 complex128 error float32 float64 int int8 int16 int32 int64 rune string uint uint8 uint16 uint32 uint64 uintptr"}, {Kind: 3, Words: "true false nil iota"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "if for switch"}}},
@@ -3058,9 +3230,10 @@ var specTempl = vm.Spec{
 }
 
 var specTex = vm.Spec{
-	Name:    "tex",
-	Aliases: []string{"latex"},
-	Pool:    &poolDocs,
+	Name:       "tex",
+	Aliases:    []string{"latex"},
+	Extensions: []string{"tex", "latex"},
+	Pool:       &poolDocs,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "documentclass documentstyle usepackage begin end newcommand renewcommand providecommand def let input include if else fi item label ref eqref pageref cite footnote caption author date maketitle"}, {Kind: 13, Words: "part chapter section subsection subsubsection paragraph subparagraph title"}}},
 	},
@@ -3070,8 +3243,9 @@ var specTex = vm.Spec{
 }
 
 var specThrift = vm.Spec{
-	Name: "thrift",
-	Pool: &poolData,
+	Name:       "thrift",
+	Extensions: []string{"thrift"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "async const cpp_include enum exception extends include namespace oneway optional required senum service struct throws typedef union void"}, {Kind: 2, Words: "binary bool byte double i8 i16 i32 i64 list map set string uuid"}, {Kind: 3, Words: "true false"}}},
 	},
@@ -3080,8 +3254,10 @@ var specThrift = vm.Spec{
 }
 
 var specToml = vm.Spec{
-	Name: "toml",
-	Pool: &poolData,
+	Name:       "toml",
+	Filenames:  []string{"cargo.lock", "poetry.lock", "uv.lock", "pipfile"},
+	Extensions: []string{"toml"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false"}, {Kind: 4, Words: "inf nan"}}},
 	},
@@ -3092,14 +3268,16 @@ var specToml = vm.Spec{
 }
 
 var specTsv = vm.Spec{
-	Name: "tsv",
-	Pool: &poolData,
-	Code: "\x06\x01\x00\x00\x0c\x08\x01\x09\x05\x00\x92\x94\x17\x03\x00\x22\x05\x07\x05\x00E\x97\x17\x05\x00F\xd1\x17\x05\x00\x93\xf3\x17\x00\x06\x00\x01\x02\x03\x04\x05",
+	Name:       "tsv",
+	Extensions: []string{"tsv"},
+	Pool:       &poolData,
+	Code:       "\x06\x01\x00\x00\x0c\x08\x01\x09\x05\x00\x92\x94\x17\x03\x00\x22\x05\x07\x05\x00E\x97\x17\x05\x00F\xd1\x17\x05\x00\x93\xf3\x17\x00\x06\x00\x01\x02\x03\x04\x05",
 }
 
 var specTsx = vm.Spec{
-	Name: "tsx",
-	Pool: &poolJs,
+	Name:       "tsx",
+	Extensions: []string{"tsx"},
+	Pool:       &poolJs,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "from get of set abstract accessor declare module namespace override type using"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as async asserts infer is keyof readonly satisfies"}}},
@@ -3145,9 +3323,10 @@ var specTsx = vm.Spec{
 }
 
 var specTurtle = vm.Spec{
-	Name:    "turtle",
-	Aliases: []string{"ttl"},
-	Pool:    &poolData,
+	Name:       "turtle",
+	Aliases:    []string{"ttl"},
+	Extensions: []string{"ttl"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "a"}, {Kind: 3, Words: "true false"}}},
 	},
@@ -3156,8 +3335,9 @@ var specTurtle = vm.Spec{
 }
 
 var specTwig = vm.Spec{
-	Name: "twig",
-	Pool: &poolWeb,
+	Name:       "twig",
+	Extensions: []string{"twig"},
+	Pool:       &poolWeb,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and apply as autoescape block cache deprecated do else elseif embed endapply endautoescape endblock endcache endembed endfilter endfor endif endmacro endsandbox endset endverbatim endwith extends filter flush for from if ignore import in include is macro missing not only or sandbox set use verbatim with"}, {Kind: 3, Words: "true false null none"}}},
 	},
@@ -3174,9 +3354,10 @@ var specTwig = vm.Spec{
 }
 
 var specTypespec = vm.Spec{
-	Name:    "typespec",
-	Aliases: []string{"tsp"},
-	Pool:    &poolData,
+	Name:       "typespec",
+	Aliases:    []string{"tsp"},
+	Extensions: []string{"tsp"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "alias dec else enum extends extern fn if import init interface is model namespace op return scalar typeof union using valueof void"}, {Kind: 2, Words: "boolean bytes decimal decimal128 duration float float32 float64 int8 int16 int32 int64 integer numeric offsetDateTime plainDate plainTime safeint string uint8 uint16 uint32 uint64 unixTimestamp32 unknown url utcDateTime Array Record"}, {Kind: 3, Words: "true false null"}}},
 	},
@@ -3190,9 +3371,10 @@ var specTypespec = vm.Spec{
 }
 
 var specTypst = vm.Spec{
-	Name:    "typst",
-	Aliases: []string{"typ"},
-	Pool:    &poolDocs,
+	Name:       "typst",
+	Aliases:    []string{"typ"},
+	Extensions: []string{"typ", "typst"},
+	Pool:       &poolDocs,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "let set show import include if else for in while break continue return and or not as context"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false none auto"}}},
@@ -3206,9 +3388,10 @@ var specTypst = vm.Spec{
 }
 
 var specV = vm.Spec{
-	Name:    "v",
-	Aliases: []string{"vlang"},
-	Pool:    &poolSystems,
+	Name:       "v",
+	Aliases:    []string{"vlang"},
+	Extensions: []string{"vsh"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as asm assert atomic break const continue defer else enum fn for go goto if import in interface is isreftype lock match module mut or pub return rlock select shared sizeof spawn static struct type typeof union unsafe volatile __global __offsetof"}, {Kind: 2, Words: "bool byte char f32 f64 i8 i16 i32 i64 int isize rune string u8 u16 u32 u64 usize voidptr byteptr charptr any"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false nil none"}}},
@@ -3223,9 +3406,10 @@ var specV = vm.Spec{
 }
 
 var specVala = vm.Spec{
-	Name:    "vala",
-	Aliases: []string{"vapi"},
-	Pool:    &poolApp,
+	Name:       "vala",
+	Aliases:    []string{"vapi"},
+	Extensions: []string{"vala", "vapi"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "get set"}}},
 		{Base: 3, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abstract as async base break case catch class const construct continue default delegate delete do dynamic else ensures enum errordomain extern finally for foreach if in inline interface internal is lock namespace new out override owned params private protected public ref requires return sealed signal sizeof static struct switch this throw throws try typeof unowned using var virtual volatile weak while with yield"}, {Kind: 2, Words: "bool char double float int int8 int16 int32 int64 long short size_t ssize_t string uchar uint uint8 uint16 uint32 uint64 ulong unichar ushort void"}}},
@@ -3242,9 +3426,10 @@ var specVala = vm.Spec{
 }
 
 var specVb = vm.Spec{
-	Name:    "vb",
-	Aliases: []string{"vbnet", "vba", "vbs"},
-	Pool:    &poolApp,
+	Name:       "vb",
+	Aliases:    []string{"vbnet", "vba", "vbs"},
+	Extensions: []string{"vb", "vbs", "bas", "cls"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "addhandler addressof alias and andalso as async await byref byval call case catch class const continue declare default delegate dim directcast do each else elseif end endif enum erase error event exit finally for friend function get gettype getxmlnamespace global gosub goto handles if implements imports in inherits interface is isnot let lib like loop mod module mustinherit mustoverride mybase myclass namespace narrowing new next not notinheritable notoverridable of on operator option optional or orelse out overloads overridable overrides paramarray partial private property protected public raiseevent readonly redim rem removehandler resume return select set shadows shared static step stop structure sub synclock then throw to try trycast typeof using variant wend when while widening with withevents writeonly xor yield"}, {Kind: 2, Words: "boolean byte char date decimal double integer long object sbyte short single string uinteger ulong ushort"}, {Kind: 3, Words: "true false nothing me"}}},
 	},
@@ -3255,9 +3440,10 @@ var specVb = vm.Spec{
 }
 
 var specVerilog = vm.Spec{
-	Name:    "verilog",
-	Aliases: []string{"sv", "systemverilog", "system-verilog"},
-	Pool:    &poolSystems,
+	Name:       "verilog",
+	Aliases:    []string{"sv", "systemverilog", "system-verilog"},
+	Extensions: []string{"v", "sv", "vh", "svh"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "`begin_keywords `celldefine `default_nettype `define `else `elsif `end_keywords `endcelldefine `endprotect `endif `ifdef `ifndef `include `line `nounconnected_drive `pragma `protect `resetall `timescale `unconnected_drive `undef `undefineall"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "accept_on alias always always_comb always_ff always_latch and assert assign assume automatic before begin bind bins binsof break buf bufif0 bufif1 case casex casez cell checker class clocking cmos config const constraint context continue cover covergroup coverpoint cross deassign default defparam design disable dist do edge else end endcase endchecker endclass endclocking endconfig endfunction endgenerate endgroup endinterface endmodule endpackage endprimitive endprogram endproperty endsequence endspecify endtable endtask enum event eventually expect export extends extern final first_match for force foreach forever fork forkjoin function generate genvar global highz0 highz1 if iff ifnone ignore_bins illegal_bins implements implies import incdir include initial inout input inside instance interface intersect join join_any join_none large let liblist library local localparam macromodule matches medium modport module nand negedge nettype new nexttime nmos nor noshowcancelled not notif0 notif1 or output package packed parameter pmos posedge primitive priority program property protected pull0 pull1 pulldown pullup pulsestyle_ondetect pulsestyle_onevent pure rand randc randcase randsequence rcmos ref release repeat restrict return rnmos rpmos rtran rtranif0 rtranif1 s_always s_eventually s_nexttime s_until s_until_with scalared sequence showcancelled signed small soft solve specify specparam static strong strong0 strong1 struct super supply0 supply1 sync_accept_on sync_reject_on table tagged task this throughout timeprecision timeunit tran tranif0 tranif1 tri tri0 tri1 triand trior trireg type typedef union unique unique0 unsigned until until_with untyped use uwire var vectored virtual wait wait_order wand weak weak0 weak1 while wildcard with within wor xnor xor"}, {Kind: 2, Words: "bit byte chandle int integer logic longint real realtime reg shortint shortreal string time void wire"}, {Kind: 3, Words: "null"}}},
@@ -3268,9 +3454,10 @@ var specVerilog = vm.Spec{
 }
 
 var specVhdl = vm.Spec{
-	Name:    "vhdl",
-	Aliases: []string{"vhd"},
-	Pool:    &poolSystems,
+	Name:       "vhdl",
+	Aliases:    []string{"vhd"},
+	Extensions: []string{"vhd", "vhdl"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "abs access after alias and architecture array assert attribute begin block body buffer bus case component configuration constant context disconnect downto else elsif end entity exit file for function generate generic group guarded if impure in inertial inout is label library linkage literal loop map mod nand new next nor not of on open or others out package port postponed procedure process pure range record register reject rem report return rol ror select severity shared signal sla sll sra srl subtype then to transport type unaffected units until use variable wait when while with xnor xor"}, {Kind: 2, Words: "bit bit_vector boolean character integer natural positive real std_logic std_logic_vector std_ulogic std_ulogic_vector signed unsigned string time"}, {Kind: 3, Words: "true false null"}}},
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "all"}}},
@@ -3281,9 +3468,11 @@ var specVhdl = vm.Spec{
 }
 
 var specVim = vm.Spec{
-	Name:    "vim",
-	Aliases: []string{"viml", "vimscript", "vimrc"},
-	Pool:    &poolScripting,
+	Name:       "vim",
+	Aliases:    []string{"viml", "vimscript", "vimrc"},
+	Filenames:  []string{".vimrc", "_vimrc", "vimrc", ".gvimrc"},
+	Extensions: []string{"vim"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{FoldCase: true, Groups: []vm.WordGroupSpec{{Kind: 3, Words: "cr return enter esc tab space bs backspace del delete insert ins home end pageup pagedown up down left right bar bslash nl nop lt leader localleader silent buffer expr nowait script unique special cmd sid snr plug f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 kenter kplus kminus kmultiply kdivide kpoint k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 leftmouse rightmouse middlemouse scrollwheelup scrollwheeldown"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false null none"}}},
@@ -3298,9 +3487,10 @@ var specVim = vm.Spec{
 }
 
 var specVue = vm.Spec{
-	Name:    "vue",
-	Aliases: []string{"vue-html"},
-	Pool:    &poolWeb,
+	Name:       "vue",
+	Aliases:    []string{"vue-html"},
+	Extensions: []string{"vue"},
+	Pool:       &poolWeb,
 	Code: ":\x16\x05\x00\x06\x83\x19\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x00\x08\x01\x07\x01" +
 		"\x05\x02\x1b\x1c\x17\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x05\x08\x02\x08\x8c\x05\x1a\x05\x08\x02\x085(\x06\x05\x08\x02\x08\x09\xcd\x02" +
 		"\x05\x08\x02\x08#\xc3\x02\x01\x08\x02\x08\x08!!\xff\x0a\x00\x08\x01\x09\x0b\x08\x01=\x03\x08\x03\x00\x22\x05\x04\x03\x08\x03\x00'\x05\x04\x01\x08\x03\x00\x08$$\xff\x05\x05\x08\x03\x00%F\x06\x00\x08\x01\x0c\x0a\x05\x02!\x22&\x05\x08\x03\x00%\xec\x02\x00\x08\x01\x12\x0a\x05\x01!&\x00\x08\x01\x0d\x0b\x08\x01=\x00\x08\x01\x0e\x05\x01\x029" +
@@ -3311,9 +3501,10 @@ var specVue = vm.Spec{
 }
 
 var specVyper = vm.Spec{
-	Name:    "vyper",
-	Aliases: []string{"vy"},
-	Pool:    &poolApp,
+	Name:       "vyper",
+	Aliases:    []string{"vy"},
+	Extensions: []string{"vy"},
+	Pool:       &poolApp,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "and as assert break continue def elif else enum event exports extcall flag for from if implements import in indexed interface immutable constant is log not or pass public raise raw_revert return self staticcall struct uses"}, {Kind: 2, Words: "bool int8 int16 int32 int64 int128 int256 uint8 uint16 uint32 uint64 uint128 uint256 decimal address bytes32 Bytes String DynArray HashMap"}, {Kind: 3, Words: "True False empty zero_address wei gwei ether"}}},
 	},
@@ -3325,9 +3516,10 @@ var specVyper = vm.Spec{
 }
 
 var specWat = vm.Spec{
-	Name:    "wat",
-	Aliases: []string{"wast", "wasm"},
-	Pool:    &poolSystems,
+	Name:       "wat",
+	Aliases:    []string{"wast", "wasm"},
+	Extensions: []string{"wat", "wast"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "module func param result local global table memory type elem data start import export mut block loop if then else end br br_if br_table return call call_indirect return_call return_call_indirect select drop nop unreachable try try_table catch catch_all delegate throw throw_ref rethrow tag rec sub final field item offset declare shared assert_return assert_trap assert_invalid assert_malformed assert_unlinkable assert_exhaustion invoke register"}, {Kind: 2, Words: "i32 i64 f32 f64 v128 funcref externref anyref eqref i31ref structref arrayref nullref nullfuncref nullexternref exnref struct array i8 i16"}, {Kind: 3, Words: "null"}}},
 	},
@@ -3336,8 +3528,9 @@ var specWat = vm.Spec{
 }
 
 var specWgsl = vm.Spec{
-	Name: "wgsl",
-	Pool: &poolSystems,
+	Name:       "wgsl",
+	Extensions: []string{"wgsl"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "alias break case const const_assert continue continuing default diagnostic discard else enable fallthrough fn for if let loop override requires return struct switch var while"}, {Kind: 2, Words: "bool f16 f32 i32 u32 vec2 vec3 vec4 vec2f vec3f vec4f vec2h vec3h vec4h vec2i vec3i vec4i vec2u vec3u vec4u mat2x2 mat2x3 mat2x4 mat3x2 mat3x3 mat3x4 mat4x2 mat4x3 mat4x4 mat2x2f mat2x2h mat2x3f mat2x3h mat2x4f mat2x4h mat3x2f mat3x2h mat3x3f mat3x3h mat3x4f mat3x4h mat4x2f mat4x2h mat4x3f mat4x3h mat4x4f mat4x4h array atomic ptr sampler sampler_comparison texture_1d texture_2d texture_2d_array texture_3d texture_cube texture_cube_array texture_multisampled_2d texture_depth_2d texture_depth_2d_array texture_depth_cube texture_depth_cube_array texture_depth_multisampled_2d texture_storage_1d texture_storage_2d texture_storage_2d_array texture_storage_3d texture_external"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false"}}},
@@ -3350,17 +3543,19 @@ var specWgsl = vm.Spec{
 }
 
 var specWikitext = vm.Spec{
-	Name:    "wikitext",
-	Aliases: []string{"mediawiki", "wiki"},
-	Pool:    &poolDocs,
+	Name:       "wikitext",
+	Aliases:    []string{"mediawiki", "wiki"},
+	Extensions: []string{"wiki", "mediawiki"},
+	Pool:       &poolDocs,
 	Code: "\x19\x05\x04\x00\x01O2\x05\x01\x05^\x1d\x05\x01\x02j\x1d\x00\x09\x01\x01\x0c\x00\x06\xd1\xd2\xd3\xd4e\xd5\x00\x09\x01\x01\x0c\x08\x02|!\x05\x09\x01\x01\x97x\x1d\x05\x00\x17\x80\x1d\x05\x00\x17\xb5\x1d\x05\x00\x17\xcf\x1d\x05\x00$2\x1e\x00\x08\x02\x02\x0c\x00\x01\xda\x05\x00\x11Z\x1e\x05\x00\x11\x82\x1e\x05\x006\xb3\x1e\x05\x006+\x1f\x05\x00" +
 		"6s\x1f\x05\x00\x07\xa3\x1f\x05\x00P7\x0d\x00\x00\x0c\x00\x06\xd1\xd2\xd3\xd4e\xd5\x00\x08\x03\x00\x0c\x00\x01\xde\x00\x08\x01\x03\x0c\x08\x01|\x05\x08\x01\x03,\xb1\x1f\x05\x08\x01\x03\x9c\xc2\x1f\x00\x08\x02\x04\x0c\x08\x01|\x05\x08\x03\x00\x9d\xca\x1f\x0c\x01\x00\x07\x01\x06\x00\x01\x02\x03\x04\x05\x04\x01\x00\x0e\x00\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f" +
 		"\x10\x11\x12\x09\x07\x03\x05\x00\x13\x14\x15\x16\x00\x0f\x00\x09\x13\x0a\x17\x06\x07\x08\x0b\x0c\x0d\x0e\x0f\x10\x11\x0d\x03\x00\x05\x01\x18",
 }
 
 var specWit = vm.Spec{
-	Name: "wit",
-	Pool: &poolData,
+	Name:       "wit",
+	Extensions: []string{"wit"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "as borrow constructor enum export flags from func future import include interface list option own package record resource result static stream tuple type use variant with world"}, {Kind: 2, Words: "bool char f32 f64 s8 s16 s32 s64 string u8 u16 u32 u64"}}},
 	},
@@ -3371,9 +3566,10 @@ var specWit = vm.Spec{
 }
 
 var specWolfram = vm.Spec{
-	Name:    "wolfram",
-	Aliases: []string{"wl", "mathematica"},
-	Pool:    &poolScripting,
+	Name:       "wolfram",
+	Aliases:    []string{"wl", "mathematica"},
+	Extensions: []string{"wl", "wls"},
+	Pool:       &poolScripting,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 1, Words: "Module Block With Function If Which Switch Do For While Table Map Apply Select Cases ReplaceAll ReplaceRepeated Rule RuleDelayed Set SetDelayed Clear ClearAll BeginPackage EndPackage Begin End Needs Get Put Return Break Continue Throw Catch Quiet Check Association Dataset Grid Plot ListPlot Integrate Solve DSolve Simplify FullSimplify Expand Factor Limit Sum Product"}, {Kind: 3, Words: "True False Null None Automatic All Pi E I Infinity Indeterminate"}}},
 	},
@@ -3382,8 +3578,9 @@ var specWolfram = vm.Spec{
 }
 
 var specWxml = vm.Spec{
-	Name: "wxml",
-	Pool: &poolWeb,
+	Name:       "wxml",
+	Extensions: []string{"wxml"},
+	Pool:       &poolWeb,
 	Code: "%\x0d\x05\x00\x06\x83\x19\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x01\x08\x01\x07\x08" +
 		"\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\xd7\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x05\x08\x02\x086\x0f\x1a\x05\x08\x02\x08|\x19\x1a\x05\x08\x02\x08-#\x1a\x05\x08\x02\x08j-\x1a\x05\x08\x02\x08-7\x1a\x05\x08\x02\x08-" +
 		"A\x1a\x05\x08\x02\x08jK\x1a\x05\x08\x02\x08jU\x1a\x01\x08\x02\x08\x08!!\xff\x0a\x00\x08\x01\x09\x0b\x08\x01=\x00\x08\x01\x0b\x05\x08\x01\x22\x00\x08\x01\x0c\x05\x08\x01'\x01\x08\x03\x00\x08$$\xff\x05\x05\x08\x03\x00%_\x1a\x00\x08\x03\x00\x05\x08\x01\x22\x05\x00\x06t\x1a\x00\x08\x03\x00\x05\x08\x01'\x05\x00\x06\xa3\x1a\x00\x08\x00\x01\x02" +
@@ -3391,18 +3588,20 @@ var specWxml = vm.Spec{
 }
 
 var specXml = vm.Spec{
-	Name:    "xml",
-	Aliases: []string{"plist", "xaml", "csproj", "xsl", "xslt"},
-	Pool:    &poolWeb,
+	Name:       "xml",
+	Aliases:    []string{"plist", "xaml", "csproj", "xsl", "xslt"},
+	Extensions: []string{"xml", "xaml", "csproj", "xsl", "xslt"},
+	Pool:       &poolWeb,
 	Code: "\x16\x0a\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01" +
 		"\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x01\x08\x02\x08\x08!!\xff\x0a\x00\x08\x01\x09\x0b\x08\x01=\x03\x08\x03\x00\x22\x05\x04\x03\x08\x03\x00'\x05\x04\x01\x08\x03\x00\x08$$\xff\x05\x00\x07\x00\x01\x02\x03\x04\x05\x06\x00\x01\x07\x02\x0d" +
 		"\x02\x08\x09\x02\x0d\x02\x08\x0a\x02\x0d\x01\x09\x08\x05\x02\x0b\x0c\x08\x05\x02\x0b\x0c\x01\x05\x0d\x0e\x0f\x10\x11\x09\x05\x01\x12\x09\x05\x03\x13\x14\x15",
 }
 
 var specYaml = vm.Spec{
-	Name:    "yaml",
-	Aliases: []string{"yml"},
-	Pool:    &poolData,
+	Name:       "yaml",
+	Aliases:    []string{"yml"},
+	Extensions: []string{"yaml", "yml"},
+	Pool:       &poolData,
 	Tables: []vm.WordTableSpec{
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false yes no on off null ~ True False Null TRUE FALSE NULL"}}},
 	},
@@ -3412,8 +3611,9 @@ var specYaml = vm.Spec{
 }
 
 var specZig = vm.Spec{
-	Name: "zig",
-	Pool: &poolSystems,
+	Name:       "zig",
+	Extensions: []string{"zig"},
+	Pool:       &poolSystems,
 	Tables: []vm.WordTableSpec{
 		{Base: 2, Groups: []vm.WordGroupSpec{{Kind: 1, Words: "addrspace align allowzero and anyframe anytype asm async await break callconv catch comptime const continue defer else enum errdefer error export extern fn for if inline linksection noalias noinline nosuspend or orelse packed pub resume return struct suspend switch test threadlocal try union unreachable usingnamespace var volatile while"}, {Kind: 2, Words: "bool comptime_float comptime_int f16 f32 f64 f80 f128 i8 i16 i32 i64 i128 isize noreturn type u8 u16 u32 u64 u128 usize void anyerror"}}},
 		{Groups: []vm.WordGroupSpec{{Kind: 3, Words: "true false null undefined"}}},
@@ -3496,6 +3696,8 @@ func Arkts() *limn.Grammar {
 		s := specTs
 		s.Name = "arkts"
 		s.Aliases = []string{"ets"}
+		s.Filenames = nil
+		s.Extensions = []string{"ets"}
 		s.Tables = tablesArkts
 		s.Embeds = []func() *limn.Grammar{docComment, Regex}
 		return vm.BuildGrammar(s)
@@ -3551,6 +3753,8 @@ func bashArgs() *limn.Grammar {
 		s := specBash
 		s.Name = "bash-args"
 		s.Aliases = nil
+		s.Filenames = nil
+		s.Extensions = nil
 		s.StartMode = 2
 		return vm.BuildGrammar(s)
 	})
@@ -3770,6 +3974,8 @@ func docDoxygen() *limn.Grammar {
 		s := specDocComment
 		s.Name = "doc-doxygen"
 		s.Aliases = nil
+		s.Filenames = nil
+		s.Extensions = nil
 		s.StartMode = 3
 		return vm.BuildGrammar(s)
 	})
@@ -3780,6 +3986,8 @@ func docJavadoc() *limn.Grammar {
 		s := specDocComment
 		s.Name = "doc-javadoc"
 		s.Aliases = nil
+		s.Filenames = nil
+		s.Extensions = nil
 		s.StartMode = 1
 		return vm.BuildGrammar(s)
 	})
@@ -3790,6 +3998,8 @@ func docPhpdoc() *limn.Grammar {
 		s := specDocComment
 		s.Name = "doc-phpdoc"
 		s.Aliases = nil
+		s.Filenames = nil
+		s.Extensions = nil
 		s.StartMode = 2
 		return vm.BuildGrammar(s)
 	})

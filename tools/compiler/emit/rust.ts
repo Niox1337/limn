@@ -201,6 +201,8 @@ function renderRustGrammars(bundle: EncodedBundle): string {
         `static ${id}: vm::VMSpec = vm::VMSpec {`,
         `    name: ${JSON.stringify(spec.name)},`,
         `    aliases: &[${(spec.aliases ?? []).map((a) => JSON.stringify(a)).join(", ")}],`,
+        `    filenames: &[${(spec.filenames ?? []).map((f) => JSON.stringify(f)).join(", ")}],`,
+        `    extensions: &[${(spec.extensions ?? []).map((e) => JSON.stringify(e)).join(", ")}],`,
         `    start_mode: ${startMode},`,
         `    pool: ${baseId}.pool,`,
       );
@@ -221,6 +223,8 @@ function renderRustGrammars(bundle: EncodedBundle): string {
         `static ${id}: vm::VMSpec = vm::VMSpec {`,
         `    name: ${JSON.stringify(spec.name)},`,
         `    aliases: &[${(spec.aliases ?? []).map((a) => JSON.stringify(a)).join(", ")}],`,
+        `    filenames: &[${(spec.filenames ?? []).map((f) => JSON.stringify(f)).join(", ")}],`,
+        `    extensions: &[${(spec.extensions ?? []).map((e) => JSON.stringify(e)).join(", ")}],`,
         `    start_mode: ${startMode},`,
         `    pool: &POOL_${screamingSnake(poolId)},`,
       );

@@ -16,7 +16,17 @@ export default regexCodeLang({
   name: "rb",
   aliases: ["ruby"],
   group: "scripting",
-  extensions: ["rb"],
+  filenames: [
+    "gemfile",
+    "rakefile",
+    "brewfile",
+    "vagrantfile",
+    "podfile",
+    "fastfile",
+    "guardfile",
+    "capfile",
+  ],
+  extensions: ["rb", "gemspec", "rake", "ru"],
   words: {
     keywords:
       "BEGIN END alias and begin break case class def defined? do else elsif end ensure for if in module next not or redo rescue retry return super then undef unless until when while yield require require_relative attr_reader attr_writer attr_accessor include extend prepend raise",

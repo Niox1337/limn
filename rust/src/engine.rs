@@ -1,20 +1,23 @@
 use std::collections::HashMap;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 use crate::{Token, TokenKind};
 
 const MAX_EMBED_DEPTH: usize = 16;
 const SINK_BUF_SIZE: usize = 256;
 
-type ScanFn = Box<dyn Fn(&str, &mut Emitter<'_>) + Send + Sync>;
+type ScanFn = Arc<dyn Fn(&str, &mut Emitter<'_>) + Send + Sync>;
 
 struct GrammarInner {
     name: String,
     aliases: Vec<String>,
+    filenames: Vec<String>,
+    extensions: Vec<String>,
     scan: ScanFn,
 }
 
-/// Language grammar pairing a canonical name, aliases, and scanner function.
+/// Language grammar pairing a canonical name, aliases, path matchers, and
+/// scanner function.
 #[derive(Clone)]
 pub struct Grammar(Arc<GrammarInner>);
 
@@ -29,7 +32,35 @@ impl Grammar {
         Self(Arc::new(GrammarInner {
             name: name.to_ascii_lowercase(),
             aliases: aliases.iter().map(|s| (*s).to_owned()).collect(),
-            scan: Box::new(scan),
+            filenames: Vec::new(),
+            extensions: Vec::new(),
+            scan: Arc::new(scan),
+        }))
+    }
+
+    /// Returns a new grammar with its filename matchers set (exact names or
+    /// `"prefix.*"`).
+    #[must_use]
+    pub fn with_filenames(self, filenames: &[&str]) -> Self {
+        Self(Arc::new(GrammarInner {
+            name: self.0.name.clone(),
+            aliases: self.0.aliases.clone(),
+            filenames: filenames.iter().map(|s| (*s).to_owned()).collect(),
+            extensions: self.0.extensions.clone(),
+            scan: Arc::clone(&self.0.scan),
+        }))
+    }
+
+    /// Returns a new grammar with its extension matchers set (single or
+    /// compound, without leading dot).
+    #[must_use]
+    pub fn with_extensions(self, extensions: &[&str]) -> Self {
+        Self(Arc::new(GrammarInner {
+            name: self.0.name.clone(),
+            aliases: self.0.aliases.clone(),
+            filenames: self.0.filenames.clone(),
+            extensions: extensions.iter().map(|s| (*s).to_owned()).collect(),
+            scan: Arc::clone(&self.0.scan),
         }))
     }
 
@@ -45,22 +76,42 @@ impl Grammar {
         &self.0.aliases
     }
 
+    /// Returns the registered filename matchers (exact names or `"prefix.*"`).
+    #[must_use]
+    pub fn filenames(&self) -> &[String] {
+        &self.0.filenames
+    }
+
+    /// Returns the registered extension matchers (single or compound, without
+    /// leading dot).
+    #[must_use]
+    pub fn extensions(&self) -> &[String] {
+        &self.0.extensions
+    }
+
     pub(crate) fn scan_into(&self, src: &str, e: &mut Emitter<'_>) {
         (self.0.scan)(src, e);
     }
 }
 
-/// Immutable, thread-safe lookup table of [`Grammar`]s by canonical name and
-/// alias.
+struct PathIndex {
+    by_filename: HashMap<String, usize>,
+    by_ext: HashMap<String, usize>,
+}
+
+/// Immutable, thread-safe lookup table of [`Grammar`]s by canonical name,
+/// alias, and file path.
 #[derive(Clone, Default)]
 pub struct Registry {
     by_name: HashMap<String, usize>,
     grammars: Vec<Grammar>,
+    path_index: Arc<OnceLock<PathIndex>>,
 }
 
 impl Registry {
     /// Builds an immutable registry from `grammars`.
-    /// Later grammars override earlier ones when names or aliases collide.
+    /// Later grammars override earlier ones when names, aliases, or path
+    /// matchers collide.
     #[must_use]
     pub fn new<I>(grammars: I) -> Self
     where
@@ -95,7 +146,38 @@ impl Registry {
         Self {
             by_name,
             grammars: list,
+            path_index: Arc::new(OnceLock::new()),
         }
+    }
+
+    fn path_index(&self) -> &PathIndex {
+        self.path_index.get_or_init(|| {
+            let mut by_filename = HashMap::new();
+            let mut by_ext = HashMap::new();
+            for (idx, g) in self.grammars.iter().enumerate() {
+                for f in g.filenames() {
+                    if f.is_empty() {
+                        continue;
+                    }
+                    let low = f.to_ascii_lowercase();
+                    if low.len() > 2 && low.ends_with(".*") {
+                        by_filename.insert(low[..low.len() - 1].to_owned(), idx);
+                    } else if !low.ends_with('.') {
+                        by_filename.insert(low, idx);
+                    }
+                }
+                for raw in g.extensions() {
+                    let ext = raw.strip_prefix('.').unwrap_or(raw);
+                    if !ext.is_empty() {
+                        by_ext.insert(ext.to_ascii_lowercase(), idx);
+                    }
+                }
+            }
+            PathIndex {
+                by_filename,
+                by_ext,
+            }
+        })
     }
 
     /// Returns a new registry containing all grammars from `self` plus `extra`
@@ -138,6 +220,79 @@ impl Registry {
         }
         let lower = name.to_ascii_lowercase();
         self.by_name.get(&lower).map(|&idx| &self.grammars[idx])
+    }
+
+    /// Looks up a grammar for a file path or filename (pure string matching,
+    /// zero I/O).
+    ///
+    /// Resolution order (ASCII case-insensitive):
+    /// 1. Exact filename (e.g. `"Dockerfile"`, `"CMakeLists.txt"`, `".env"`,
+    ///    `"nginx.conf"`)
+    /// 2. Extension from longest compound suffix to shortest (e.g.
+    ///    `"blade.php"` before `"php"`)
+    /// 3. Filename prefix pattern `"name.*"` (e.g. `"Dockerfile.prod"`,
+    ///    `".env.local"`)
+    #[must_use]
+    pub fn lookup_by_path(&self, path: &str) -> Option<&Grammar> {
+        if path.is_empty() {
+            return None;
+        }
+        let bytes = path.as_bytes();
+        let mut start = 0;
+        let mut i = bytes.len();
+        while i > 0 {
+            i -= 1;
+            if bytes[i] == b'/' || bytes[i] == b'\\' {
+                start = i + 1;
+                break;
+            }
+        }
+        let base = &path[start..];
+        if base.is_empty() {
+            return None;
+        }
+        let pi = self.path_index();
+        if pi.by_filename.is_empty() && pi.by_ext.is_empty() {
+            return None;
+        }
+        let b = base.as_bytes();
+        let has_upper = b.iter().any(u8::is_ascii_uppercase);
+        let mut stack_buf = [0u8; 128];
+        let heap_low;
+        let low: &str = if !has_upper {
+            base
+        } else if b.len() <= stack_buf.len() {
+            for (dst, &src) in stack_buf[..b.len()].iter_mut().zip(b) {
+                *dst = src.to_ascii_lowercase();
+            }
+            core::str::from_utf8(&stack_buf[..b.len()]).unwrap()
+        } else {
+            heap_low = base.to_ascii_lowercase();
+            &heap_low
+        };
+        let lb = low.as_bytes();
+        if lb[lb.len() - 1] != b'.'
+            && let Some(&idx) = pi.by_filename.get(low)
+        {
+            return Some(&self.grammars[idx]);
+        }
+        let mut first_dot: Option<usize> = None;
+        for pos in 1..lb.len().saturating_sub(1) {
+            if lb[pos] == b'.' {
+                if first_dot.is_none() {
+                    first_dot = Some(pos);
+                }
+                if let Some(&idx) = pi.by_ext.get(&low[pos + 1..]) {
+                    return Some(&self.grammars[idx]);
+                }
+            }
+        }
+        if let Some(dot) = first_dot
+            && let Some(&idx) = pi.by_filename.get(&low[..=dot])
+        {
+            return Some(&self.grammars[idx]);
+        }
+        None
     }
 
     /// Returns sorted canonical grammar names in the registry.

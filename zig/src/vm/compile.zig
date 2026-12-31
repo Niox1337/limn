@@ -707,9 +707,15 @@ fn compileVMCore(
 pub fn makeVMGrammar(comptime spec: VMSpec) Grammar {
     const compiled = comptime compileVMCore(spec.pool, spec.tables, spec.embeds, spec.code);
     const start_mode = spec.start_mode;
-    return Grammar.init(spec.name, struct {
-        fn scanFn(src: []const u8, e: *fmt.Emitter) void {
-            scan.scanVMMode(src, &compiled, start_mode, e);
-        }
-    }.scanFn, spec.aliases);
+    return .{
+        .name = spec.name,
+        .aliases = spec.aliases,
+        .filenames = spec.filenames,
+        .extensions = spec.extensions,
+        .scan = struct {
+            fn scanFn(src: []const u8, e: *fmt.Emitter) void {
+                scan.scanVMMode(src, &compiled, start_mode, e);
+            }
+        }.scanFn,
+    };
 }

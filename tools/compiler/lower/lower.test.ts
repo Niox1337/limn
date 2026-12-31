@@ -592,10 +592,10 @@ describe("compiler structural validation and codegen invariants", () => {
     expect(grammarsRs).toContain('#[cfg(any(feature = "lang-js", feature = "lang-shell"))]');
   });
 
-  test("emitters normalize hyphenated public language names and map CLI extensions to canonical names", () => {
+  test("emitters normalize hyphenated public language names and emit path metadata per target", () => {
     const lang = lowerLang(
       defineLang(
-        { name: "my-lang", group: "data", extensions: ["mlg"] },
+        { name: "my-lang", group: "data", filenames: ["myrc", "myrc.*"], extensions: ["mlg", "foo.mlg"] },
         (g) => {
           g.mode("root").rules(lit("x", "kwd"));
         },
@@ -608,21 +608,35 @@ describe("compiler structural validation and codegen invariants", () => {
       detect: { maxBytes: 64, langs: [], bias: [], shebangs: [], prefixes: [], feats: [], entries: [] },
     };
 
-    const tsLang = generateTS(input).find(([path]) => path === "js/src/generated/lang.ts")![1];
+    const tsFiles = generateTS(input);
+    const tsLang = tsFiles.find(([path]) => path === "js/src/generated/lang.ts")![1];
     expect(tsLang).toContain("myLang,");
     expect(tsLang).toContain("myLang(),");
     expect(tsLang).not.toContain("my-lang");
+    const tsGram = tsFiles.find(([path]) => path === "js/src/generated/grammars.ts")![1];
+    expect(tsGram).toContain('"mlg foo.mlg","myrc myrc.*"');
 
-    const rustLang = generateRust(input).find(([path]) => path === "rust/src/generated/lang.rs")![1];
+    const rustFiles = generateRust(input);
+    const rustLang = rustFiles.find(([path]) => path === "rust/src/generated/lang.rs")![1];
     expect(rustLang).toContain("pub use super::grammars::{my_lang};");
     expect(rustLang).toContain("grammars.push(my_lang().clone());");
+    const rustGram = rustFiles.find(([path]) => path === "rust/src/generated/grammars.rs")![1];
+    expect(rustGram).toContain('filenames: &["myrc", "myrc.*"]');
+    expect(rustGram).toContain('extensions: &["mlg", "foo.mlg"]');
 
-    const zigLang = generateZig(input).find(([path]) => path === "zig/src/generated/lang.zig")![1];
+    const zigFiles = generateZig(input);
+    const zigLang = zigFiles.find(([path]) => path === "zig/src/generated/lang.zig")![1];
     expect(zigLang).toContain("pub const my_lang = grammars.my_lang;");
     expect(zigLang).toContain("my_lang().*,");
+    const zigGram = zigFiles.find(([path]) => path === "zig/src/generated/grammars.zig")![1];
+    expect(zigGram).toContain('.filenames = &.{ "myrc", "myrc.*" }');
+    expect(zigGram).toContain('.extensions = &.{ "mlg", "foo.mlg" }');
 
-    const goExt = generateGo(input).find(([path]) => path === "cmd/limn/ext_gen.go")![1];
-    expect(goExt).toContain('case "mlg":\n\t\treturn "my-lang"');
+    const goFiles = generateGo(input);
+    expect(goFiles.some(([path]) => path === "cmd/limn/ext_gen.go")).toBe(false);
+    const goGram = goFiles.find(([path]) => path === "lang/grammars_gen.go")![1];
+    expect(goGram).toContain('Filenames:  []string{"myrc", "myrc.*"}');
+    expect(goGram).toContain('Extensions: []string{"mlg", "foo.mlg"}');
   });
 
   test("string literal escapers handle raw masks and non-ASCII UTF-8 safely per target", () => {

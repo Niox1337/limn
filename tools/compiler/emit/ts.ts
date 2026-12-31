@@ -204,6 +204,12 @@ function renderTSGrammars(bundle: EncodedBundle): string {
     const aliasesLit = spec.aliases?.length
       ? JSON.stringify(spec.aliases.join(" "))
       : undefined;
+    const extsLit = spec.extensions?.length
+      ? JSON.stringify(spec.extensions.join(" "))
+      : undefined;
+    const filesLit = spec.filenames?.length
+      ? JSON.stringify(spec.filenames.join(" "))
+      : undefined;
     if (baseLang) {
       const info = baseInfo.get(baseLang)!;
       const args: Array<string | undefined> = [
@@ -212,6 +218,8 @@ function renderTSGrammars(bundle: EncodedBundle): string {
         info.codeVar,
         hasOwnTables ? formatTablesLit(tables) : info.tablesVar,
         aliasesLit,
+        extsLit,
+        filesLit,
         info.embedsVar,
         startMode ? String(startMode) : undefined,
       ];
@@ -252,6 +260,8 @@ function renderTSGrammars(bundle: EncodedBundle): string {
       codeArg,
       tablesArg,
       aliasesLit,
+      extsLit,
+      filesLit,
       embedsArg,
     ];
     while (args.length > 3 && args[args.length - 1] === undefined) args.pop();

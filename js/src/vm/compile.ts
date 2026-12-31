@@ -587,6 +587,8 @@ export function defineVMGrammar(
   code: string,
   tables?: string | readonly string[],
   aliases?: string,
+  extensions?: string,
+  filenames?: string,
   embeds?: () => ReadonlyArray<() => Grammar>,
   startMode?: number,
 ): () => Grammar {
@@ -595,7 +597,10 @@ export function defineVMGrammar(
     if (cached === undefined) {
       const cm = compileVM(pool, code, tables, embeds, startMode);
       const aliasList = aliases ? aliases.split(" ") : [];
-      cached = new Grammar(name, (src, e) => scanVM(src, cm, e), ...aliasList);
+      let g = new Grammar(name, (src, e) => scanVM(src, cm, e), ...aliasList);
+      if (filenames) g = g.withFilenames(...filenames.split(" "));
+      if (extensions) g = g.withExtensions(...extensions.split(" "));
+      cached = g;
     }
     return cached;
   };

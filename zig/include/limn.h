@@ -107,6 +107,15 @@ const char *limn_lang_name(size_t index);
 /** Reports whether name matches any built-in language or alias (case-insensitive). */
 bool limn_has_lang(const char *name, size_t name_len);
 
+/**
+ * Resolves a file path or filename to a built-in canonical language name
+ * (pure string matching: exact filenames, compound/single extensions, and
+ * prefix patterns such as Dockerfile.* or .env.*).
+ * Returns a static NUL-terminated canonical language name, or NULL if unknown,
+ * and writes its byte length to *out_len when out_len is non-NULL.
+ */
+const char *limn_lang_for_path(const char *path, size_t path_len, size_t *out_len);
+
 /** Returns the number of built-in themes. */
 size_t limn_theme_count(void);
 

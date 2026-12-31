@@ -703,4 +703,58 @@ describe("core runtime", () => {
     reg2.scanFrom("const c = 3\n", 24, hostCps[0]!.cp, "hostembed", () => {});
     expect(preserved).toBe(true);
   });
+
+  test("lookupByPath resolves filenames, compound extensions, and prefix patterns", () => {
+    const reg = all();
+    const cases: ReadonlyArray<readonly [string, string | undefined]> = [
+      ["Dockerfile", "docker"],
+      ["/srv/app/Dockerfile.prod", "docker"],
+      ["Containerfile.dev.alpine", "docker"],
+      ["app.dockerfile", "docker"],
+      ["C:\\repo\\CMakeLists.txt", "cmake"],
+      ["cmake/FooConfig.cmake.in", "cmake"],
+      ["/etc/nginx/nginx.conf", "nginx"],
+      [".env", "dotenv"],
+      [".env.local", "dotenv"],
+      [".env.development.local", "dotenv"],
+      [".env.ts", "ts"],
+      ["Makefile", "make"],
+      ["Makefile.am", "make"],
+      ["rules.mk", "make"],
+      ["Makefile.toml", "toml"],
+      ["Cargo.lock", "toml"],
+      ["Jenkinsfile", "groovy"],
+      ["ci/Jenkinsfile.prod", "groovy"],
+      ["Caddyfile.prod", "caddy"],
+      ["Justfile.local", "just"],
+      ["resources/views/home.blade.php", "blade"],
+      ["src/app.component.html", "angular"],
+      ["src/lib.d.ts", "ts"],
+      ["src/main.RS", "rs"],
+      ["Gemfile", "rb"],
+      [".bashrc", "bash"],
+      [".gitignore", "gitignore"],
+      ["notes.txt", "plain"],
+      ["", undefined],
+      ["/", undefined],
+      ["src/", undefined],
+      ["Dockerfile.", undefined],
+      [".rs", undefined],
+      [".unknown", undefined],
+      ["README", undefined],
+      ["foo.unknown", undefined],
+    ];
+    for (const [path, want] of cases) {
+      expect(reg.lookupByPath(path)?.name).toBe(want);
+    }
+
+    const custom = new Grammar("demo", () => {})
+      .withFilenames("Demofile", "demofile.*")
+      .withExtensions(".demo.txt", "dmo");
+    const part = new Registry([reg.lookup("go")!, custom]);
+    expect(part.lookupByPath("main.go")?.name).toBe("go");
+    expect(part.lookupByPath("main.rs")).toBeUndefined();
+    expect(part.lookupByPath("dir/Demofile.prod")?.name).toBe("demo");
+    expect(part.lookupByPath("a.demo.txt")?.name).toBe("demo");
+  });
 });

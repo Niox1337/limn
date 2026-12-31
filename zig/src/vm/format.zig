@@ -32,6 +32,8 @@ pub const CompiledPool = struct {
 pub const VMSpec = struct {
     name: []const u8,
     aliases: []const []const u8 = &.{},
+    filenames: []const []const u8 = &.{},
+    extensions: []const []const u8 = &.{},
     start_mode: u8 = 0,
     pool: *const CompiledPool,
     tables: []const WordTableSpec = &.{},

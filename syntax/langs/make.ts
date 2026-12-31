@@ -27,7 +27,8 @@ export default defineLang(
     name: "make",
     aliases: ["makefile", "mk"],
     group: "shell",
-    filenames: ["makefile", "gnumakefile"],
+    filenames: ["makefile", "makefile.*", "gnumakefile", "gnumakefile.*"],
+    extensions: ["mk", "mak"],
   },
   (g) => {
     const lineStart = g.mode("lineStart");

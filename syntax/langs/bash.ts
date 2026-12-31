@@ -117,14 +117,15 @@ function bashDollarRules(
 function buildBashSpec(opts: {
   name: string;
   aliases?: readonly string[];
+  filenames?: readonly string[];
   extensions?: readonly string[];
   internal?: boolean;
   makeMode: boolean;
 }): SyntaxLang {
-  const { name, aliases, extensions, internal, makeMode } = opts;
+  const { name, aliases, filenames, extensions, internal, makeMode } = opts;
 
   return defineLang(
-    { name, aliases, extensions, internal, group: "shell" },
+    { name, aliases, filenames, extensions, internal, group: "shell" },
     (g) => {
       const cmd = g.mode("cmd");
       const assign = g.mode("assign");
@@ -415,6 +416,20 @@ export default [
   buildBashSpec({
     name: "bash",
     aliases: ["sh", "shell", "zsh", "console"],
+    filenames: [
+      ".bashrc",
+      ".bash_profile",
+      ".bash_login",
+      ".bash_logout",
+      ".profile",
+      ".zshrc",
+      ".zshenv",
+      ".zprofile",
+      ".zlogin",
+      ".zlogout",
+      "pkgbuild",
+      "apkbuild",
+    ],
     extensions: ["sh", "bash", "zsh"],
     makeMode: false,
   }),

@@ -21,6 +21,7 @@ export default defineLang(
     name: "nginx",
     aliases: ["nginxconf"],
     group: "data",
+    filenames: ["nginx.conf"],
     extensions: ["nginx"],
   },
   (g) => {

@@ -13,11 +13,13 @@ const maxEmbedDepth = 16
 // Unemitted gaps are automatically filled with the active default TokenKind.
 type ScanFunc func(src string, e *Emitter)
 
-// Grammar defines a language's name, aliases, and scanner function.
+// Grammar defines a language's name, aliases, path matchers, and scanner function.
 type Grammar struct {
-	name    string
-	aliases []string
-	scan    ScanFunc
+	name       string
+	aliases    []string
+	filenames  []string
+	extensions []string
+	scan       ScanFunc
 }
 
 // NewGrammar constructs an immutable Grammar with a canonical name, scanner, and optional aliases.
@@ -39,14 +41,41 @@ func (g *Grammar) Aliases() []string {
 	return slices.Clone(g.aliases)
 }
 
-// Registry is an immutable, goroutine-safe lookup table of Grammars by name and alias.
+// Filenames returns a copy of the registered filename patterns (exact names or "prefix.*").
+func (g *Grammar) Filenames() []string {
+	return slices.Clone(g.filenames)
+}
+
+// Extensions returns a copy of the registered lowercase extensions (single or compound, without leading dot).
+func (g *Grammar) Extensions() []string {
+	return slices.Clone(g.extensions)
+}
+
+// WithFilenames returns an immutable copy of g with its filename matchers set to filenames.
+func (g *Grammar) WithFilenames(filenames ...string) *Grammar {
+	cp := *g
+	cp.filenames = slices.Clone(filenames)
+	return &cp
+}
+
+// WithExtensions returns an immutable copy of g with its extension matchers set to extensions.
+func (g *Grammar) WithExtensions(extensions ...string) *Grammar {
+	cp := *g
+	cp.extensions = slices.Clone(extensions)
+	return &cp
+}
+
+// Registry is an immutable, goroutine-safe lookup table of Grammars by name, alias, and file path.
 type Registry struct {
-	byName   map[string]*Grammar
-	grammars []*Grammar
+	byName     map[string]*Grammar
+	grammars   []*Grammar
+	pathOnce   sync.Once
+	byFilename map[string]*Grammar
+	byExt      map[string]*Grammar
 }
 
 // NewRegistry builds an immutable Registry from the provided grammars.
-// Later grammars override earlier ones when names or aliases collide.
+// Later grammars override earlier ones when names, aliases, or path matchers collide.
 func NewRegistry(grammars ...*Grammar) *Registry {
 	byName := make(map[string]*Grammar, len(grammars)*2)
 	list := make([]*Grammar, 0, len(grammars))
@@ -75,6 +104,36 @@ func NewRegistry(grammars ...*Grammar) *Registry {
 		byName:   byName,
 		grammars: list,
 	}
+}
+
+func (r *Registry) initPathIndex() {
+	r.pathOnce.Do(func() {
+		byFilename := make(map[string]*Grammar)
+		byExt := make(map[string]*Grammar)
+		for _, g := range r.grammars {
+			for _, f := range g.filenames {
+				if f == "" {
+					continue
+				}
+				low := asciiToLowerString(f)
+				if len(low) > 2 && low[len(low)-2] == '.' && low[len(low)-1] == '*' {
+					byFilename[low[:len(low)-1]] = g
+				} else if low[len(low)-1] != '.' {
+					byFilename[low] = g
+				}
+			}
+			for _, ext := range g.extensions {
+				if len(ext) > 0 && ext[0] == '.' {
+					ext = ext[1:]
+				}
+				if ext != "" {
+					byExt[asciiToLowerString(ext)] = g
+				}
+			}
+		}
+		r.byFilename = byFilename
+		r.byExt = byExt
+	})
 }
 
 // With returns a new Registry containing all grammars from r plus grammars (overriding on conflict).
@@ -113,6 +172,75 @@ func (r *Registry) Lookup(name string) *Grammar {
 		return r.byName[string(buf[:len(name)])]
 	}
 	return r.byName[asciiToLowerString(name)]
+}
+
+// LookupByPath finds a Grammar for a file path or filename (pure string matching, zero I/O).
+// Resolution order (ASCII case-insensitive):
+//  1. Exact filename (e.g. "Dockerfile", "CMakeLists.txt", ".env", "nginx.conf")
+//  2. Extension from longest compound suffix to shortest (e.g. "blade.php" before "php")
+//  3. Filename prefix pattern "name.*" (e.g. "Dockerfile.prod", ".env.local")
+func (r *Registry) LookupByPath(path string) *Grammar {
+	if r == nil || path == "" {
+		return nil
+	}
+	start := 0
+	for i := len(path) - 1; i >= 0; i-- {
+		if path[i] == '/' || path[i] == '\\' {
+			start = i + 1
+			break
+		}
+	}
+	base := path[start:]
+	if base == "" {
+		return nil
+	}
+	r.initPathIndex()
+	if len(r.byFilename) == 0 && len(r.byExt) == 0 {
+		return nil
+	}
+	var stackBuf [128]byte
+	low := base
+	hasUpper := false
+	for i := 0; i < len(base); i++ {
+		if base[i] >= 'A' && base[i] <= 'Z' {
+			hasUpper = true
+			break
+		}
+	}
+	if hasUpper {
+		if len(base) <= len(stackBuf) {
+			for i := 0; i < len(base); i++ {
+				c := base[i]
+				if c >= 'A' && c <= 'Z' {
+					c += 'a' - 'A'
+				}
+				stackBuf[i] = c
+			}
+			low = string(stackBuf[:len(base)])
+		} else {
+			low = asciiToLowerString(base)
+		}
+	}
+	if low[len(low)-1] != '.' {
+		if g := r.byFilename[low]; g != nil {
+			return g
+		}
+	}
+	firstDot := -1
+	for i := 1; i+1 < len(low); i++ {
+		if low[i] == '.' {
+			if firstDot < 0 {
+				firstDot = i
+			}
+			if g := r.byExt[low[i+1:]]; g != nil {
+				return g
+			}
+		}
+	}
+	if firstDot > 0 {
+		return r.byFilename[low[:firstDot+1]]
+	}
+	return nil
 }
 
 // Names returns a sorted slice of canonical grammar names in the Registry.

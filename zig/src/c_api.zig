@@ -104,6 +104,18 @@ export fn limn_has_lang(name: ?[*]const u8, name_len: usize) callconv(.c) bool {
     return limn.lang.all().lookup(sliceFromC(name, name_len)) != null;
 }
 
+export fn limn_lang_for_path(path: ?[*]const u8, path_len: usize, out_len: ?*usize) callconv(.c) ?[*:0]const u8 {
+    const g = limn.lang.all().lookupByPath(sliceFromC(path, path_len)) orelse {
+        if (out_len) |p| p.* = 0;
+        return null;
+    };
+    if (out_len) |p| p.* = g.name.len;
+    for (limn.lang.names) |n| {
+        if (std.mem.eql(u8, n, g.name)) return n.ptr;
+    }
+    return null;
+}
+
 export fn limn_theme_count() callconv(.c) usize {
     return limn.theme.names.len;
 }

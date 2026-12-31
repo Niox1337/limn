@@ -565,6 +565,79 @@ func TestCodeEdgeCases(t *testing.T) {
 	}
 }
 
+func TestLookupByPath(t *testing.T) {
+	reg := lang.All()
+	cases := []struct {
+		path string
+		want string
+	}{
+		{"Dockerfile", "docker"},
+		{"/srv/app/Dockerfile.prod", "docker"},
+		{"Containerfile.dev.alpine", "docker"},
+		{"app.dockerfile", "docker"},
+		{`C:\repo\CMakeLists.txt`, "cmake"},
+		{"cmake/FooConfig.cmake.in", "cmake"},
+		{"/etc/nginx/nginx.conf", "nginx"},
+		{".env", "dotenv"},
+		{".env.local", "dotenv"},
+		{".env.development.local", "dotenv"},
+		{".env.ts", "ts"},
+		{"Makefile", "make"},
+		{"Makefile.am", "make"},
+		{"rules.mk", "make"},
+		{"Makefile.toml", "toml"},
+		{"Cargo.lock", "toml"},
+		{"Jenkinsfile", "groovy"},
+		{"ci/Jenkinsfile.prod", "groovy"},
+		{"Caddyfile.prod", "caddy"},
+		{"Justfile.local", "just"},
+		{"resources/views/home.blade.php", "blade"},
+		{"src/app.component.html", "angular"},
+		{"src/lib.d.ts", "ts"},
+		{"src/main.RS", "rs"},
+		{"Gemfile", "rb"},
+		{".bashrc", "bash"},
+		{".gitignore", "gitignore"},
+		{"notes.txt", "plain"},
+		{"", ""},
+		{"/", ""},
+		{"src/", ""},
+		{"Dockerfile.", ""},
+		{".rs", ""},
+		{".unknown", ""},
+		{"README", ""},
+		{"foo.unknown", ""},
+	}
+	for _, tc := range cases {
+		g := reg.LookupByPath(tc.path)
+		got := ""
+		if g != nil {
+			got = g.Name()
+		}
+		if got != tc.want {
+			t.Errorf("LookupByPath(%q) = %q, want %q", tc.path, got, tc.want)
+		}
+	}
+
+	// Custom grammar & partial registry isolation.
+	custom := limn.NewGrammar("demo", func(string, *limn.Emitter) {}).
+		WithFilenames("Demofile", "demofile.*").
+		WithExtensions(".demo.txt", "dmo")
+	part := limn.NewRegistry(lang.Go(), custom)
+	if g := part.LookupByPath("main.go"); g == nil || g.Name() != "go" {
+		t.Fatalf("partial LookupByPath(main.go) = %v, want go", g)
+	}
+	if g := part.LookupByPath("main.rs"); g != nil {
+		t.Fatalf("partial LookupByPath(main.rs) = %v, want nil", g.Name())
+	}
+	if g := part.LookupByPath("dir/Demofile.prod"); g == nil || g.Name() != "demo" {
+		t.Fatalf("partial LookupByPath(Demofile.prod) = %v, want demo", g)
+	}
+	if g := part.LookupByPath("a.demo.txt"); g == nil || g.Name() != "demo" {
+		t.Fatalf("partial LookupByPath(a.demo.txt) = %v, want demo", g)
+	}
+}
+
 func FuzzAllLanguages(f *testing.F) {
 	reg := lang.All()
 	names := reg.Names()

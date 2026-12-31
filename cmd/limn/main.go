@@ -63,7 +63,9 @@ func main() {
 
 	language := *langFlag
 	if language == "" && filename != "" {
-		language = langFromFilename(filename)
+		if g := reg.LookupByPath(filename); g != nil {
+			language = g.Name()
+		}
 	}
 	if language == "" {
 		language = limn.Detect(src)

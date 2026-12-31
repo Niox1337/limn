@@ -131,6 +131,7 @@ const bladeDirectiveRule: SyntaxRule = rule(
 export default markupLang({
   name: "blade",
   aliases: ["laravel-blade"],
+  extensions: ["blade.php"],
   embedTags: true,
   directives: [":", "wire:", "x-"],
   extend: (g) => {

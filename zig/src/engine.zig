@@ -144,10 +144,12 @@ pub const Checkpoint = struct {
 
 pub const ScanFn = *const fn (src: []const u8, e: *Emitter) void;
 
-/// Immutable language grammar pairing a canonical name, aliases, and scanner function.
+/// Immutable language grammar pairing a canonical name, aliases, path matchers, and scanner function.
 pub const Grammar = struct {
     name: []const u8,
     aliases: []const []const u8 = &.{},
+    filenames: []const []const u8 = &.{},
+    extensions: []const []const u8 = &.{},
     scan: ScanFn,
 
     pub fn init(name: []const u8, scan: ScanFn, aliases: []const []const u8) Grammar {
@@ -178,7 +180,53 @@ fn sortNames(items: [][]const u8) void {
     }.lt);
 }
 
-/// Immutable lookup table of Grammars by canonical name and alias.
+fn lookupSlot(slots: []const Registry.Slot, key: []const u8) ?u16 {
+    if (key.len == 0 or slots.len == 0) return null;
+    const mask = slots.len - 1;
+    var idx = @as(usize, hashNameLower(key)) & mask;
+    while (true) {
+        const slot = slots[idx];
+        if (slot.grammar_idx == 0xffff) return null;
+        if (std.ascii.eqlIgnoreCase(slot.key, key)) return slot.grammar_idx;
+        idx = (idx + 1) & mask;
+    }
+}
+
+fn buildComptimeSlots(comptime Entry: type, comptime entries: []const Entry) []const Registry.Slot {
+    if (entries.len == 0) return &.{};
+    const size = tableSizeFor(entries.len);
+    const mask = size - 1;
+    var slots_arr: [size]Registry.Slot = @splat(Registry.Slot{});
+    for (entries) |entry| {
+        var idx = @as(usize, hashNameLower(entry.key)) & mask;
+        while (slots_arr[idx].grammar_idx != 0xffff) {
+            if (std.ascii.eqlIgnoreCase(slots_arr[idx].key, entry.key)) break;
+            idx = (idx + 1) & mask;
+        }
+        slots_arr[idx] = .{ .key = entry.key, .grammar_idx = entry.idx };
+    }
+    const frozen = slots_arr;
+    return &frozen;
+}
+
+fn buildRuntimeSlots(allocator: std.mem.Allocator, comptime Entry: type, entries: []const Entry) ![]Registry.Slot {
+    if (entries.len == 0) return &.{};
+    const size = tableSizeFor(entries.len);
+    const mask = size - 1;
+    const slots = try allocator.alloc(Registry.Slot, size);
+    @memset(slots, Registry.Slot{});
+    for (entries) |entry| {
+        var idx = @as(usize, hashNameLower(entry.key)) & mask;
+        while (slots[idx].grammar_idx != 0xffff) {
+            if (std.mem.eql(u8, slots[idx].key, entry.key)) break;
+            idx = (idx + 1) & mask;
+        }
+        slots[idx] = .{ .key = entry.key, .grammar_idx = entry.idx };
+    }
+    return slots;
+}
+
+/// Immutable lookup table of Grammars by canonical name, alias, and file path.
 pub const Registry = struct {
     pub const Slot = struct {
         key: []const u8 = "",
@@ -187,6 +235,8 @@ pub const Registry = struct {
 
     grammars: []const Grammar,
     slots: []const Slot,
+    filename_slots: []const Slot = &.{},
+    ext_slots: []const Slot = &.{},
     canon_names: []const []const u8,
     allocator: ?std.mem.Allocator = null,
     owned_strings: []const []const u8 = &.{},
@@ -197,13 +247,15 @@ pub const Registry = struct {
             if (self.owned_strings.len > 0) alloc.free(self.owned_strings);
             if (self.grammars.len > 0) alloc.free(self.grammars);
             if (self.slots.len > 0) alloc.free(self.slots);
+            if (self.filename_slots.len > 0) alloc.free(self.filename_slots);
+            if (self.ext_slots.len > 0) alloc.free(self.ext_slots);
             if (self.canon_names.len > 0) alloc.free(self.canon_names);
         }
     }
 
     /// Builds an immutable Registry in comptime .rodata with zero runtime init.
     pub fn initComptime(comptime input_grammars: []const Grammar) Registry {
-        @setEvalBranchQuota(500_000);
+        @setEvalBranchQuota(2_000_000);
 
         var deduped: []const Grammar = &.{};
         for (input_grammars) |g| {
@@ -229,6 +281,8 @@ pub const Registry = struct {
 
         const Entry = struct { key: []const u8, idx: u16 };
         var entries: []const Entry = &.{};
+        var file_entries: []const Entry = &.{};
+        var ext_entries: []const Entry = &.{};
         for (deduped, 0..) |g, gi| {
             entries = entries ++ &[_]Entry{.{ .key = g.name, .idx = @intCast(gi) }};
             for (g.aliases) |a| {
@@ -236,29 +290,32 @@ pub const Registry = struct {
                     entries = entries ++ &[_]Entry{.{ .key = a, .idx = @intCast(gi) }};
                 }
             }
-        }
-
-        const size = tableSizeFor(entries.len);
-        const mask = size - 1;
-        var slots_arr: [size]Slot = @splat(Slot{});
-        for (entries) |entry| {
-            var idx = @as(usize, hashNameLower(entry.key)) & mask;
-            while (slots_arr[idx].grammar_idx != 0xffff) {
-                if (std.ascii.eqlIgnoreCase(slots_arr[idx].key, entry.key)) break;
-                idx = (idx + 1) & mask;
+            for (g.filenames) |f| {
+                if (f.len == 0) continue;
+                if (f.len > 2 and f[f.len - 2] == '.' and f[f.len - 1] == '*') {
+                    file_entries = file_entries ++ &[_]Entry{.{ .key = f[0 .. f.len - 1], .idx = @intCast(gi) }};
+                } else if (f[f.len - 1] != '.') {
+                    file_entries = file_entries ++ &[_]Entry{.{ .key = f, .idx = @intCast(gi) }};
+                }
             }
-            slots_arr[idx] = .{ .key = entry.key, .grammar_idx = entry.idx };
+            for (g.extensions) |raw| {
+                const ext = if (raw.len > 0 and raw[0] == '.') raw[1..] else raw;
+                if (ext.len > 0) {
+                    ext_entries = ext_entries ++ &[_]Entry{.{ .key = ext, .idx = @intCast(gi) }};
+                }
+            }
         }
 
         var names_arr: [deduped.len][]const u8 = undefined;
         for (deduped, 0..) |g, i| names_arr[i] = g.name;
         sortNames(&names_arr);
 
-        const frozen_slots = slots_arr;
         const frozen_names = names_arr;
         return .{
             .grammars = deduped,
-            .slots = &frozen_slots,
+            .slots = buildComptimeSlots(Entry, entries),
+            .filename_slots = buildComptimeSlots(Entry, file_entries),
+            .ext_slots = buildComptimeSlots(Entry, ext_entries),
             .canon_names = &frozen_names,
             .allocator = null,
         };
@@ -298,6 +355,10 @@ pub const Registry = struct {
         const Entry = struct { key: []const u8, idx: u16 };
         var entries: std.ArrayList(Entry) = .empty;
         defer entries.deinit(allocator);
+        var file_entries: std.ArrayList(Entry) = .empty;
+        defer file_entries.deinit(allocator);
+        var ext_entries: std.ArrayList(Entry) = .empty;
+        defer ext_entries.deinit(allocator);
 
         for (list.items, 0..) |g, gi| {
             try entries.append(allocator, .{ .key = g.name, .idx = @intCast(gi) });
@@ -307,22 +368,31 @@ pub const Registry = struct {
                 try owned_strs.append(allocator, low);
                 try entries.append(allocator, .{ .key = low, .idx = @intCast(gi) });
             }
-        }
-
-        const size = tableSizeFor(entries.items.len);
-        const mask = size - 1;
-        const slots = try allocator.alloc(Slot, size);
-        errdefer allocator.free(slots);
-        @memset(slots, Slot{});
-
-        for (entries.items) |entry| {
-            var idx = @as(usize, hashNameLower(entry.key)) & mask;
-            while (slots[idx].grammar_idx != 0xffff) {
-                if (std.mem.eql(u8, slots[idx].key, entry.key)) break;
-                idx = (idx + 1) & mask;
+            for (g.filenames) |f| {
+                if (f.len == 0) continue;
+                const low = try std.ascii.allocLowerString(allocator, f);
+                try owned_strs.append(allocator, low);
+                if (low.len > 2 and low[low.len - 2] == '.' and low[low.len - 1] == '*') {
+                    try file_entries.append(allocator, .{ .key = low[0 .. low.len - 1], .idx = @intCast(gi) });
+                } else if (low[low.len - 1] != '.') {
+                    try file_entries.append(allocator, .{ .key = low, .idx = @intCast(gi) });
+                }
             }
-            slots[idx] = .{ .key = entry.key, .grammar_idx = entry.idx };
+            for (g.extensions) |raw| {
+                const ext = if (raw.len > 0 and raw[0] == '.') raw[1..] else raw;
+                if (ext.len == 0) continue;
+                const low = try std.ascii.allocLowerString(allocator, ext);
+                try owned_strs.append(allocator, low);
+                try ext_entries.append(allocator, .{ .key = low, .idx = @intCast(gi) });
+            }
         }
+
+        const slots = try buildRuntimeSlots(allocator, Entry, entries.items);
+        errdefer if (slots.len > 0) allocator.free(slots);
+        const filename_slots = try buildRuntimeSlots(allocator, Entry, file_entries.items);
+        errdefer if (filename_slots.len > 0) allocator.free(filename_slots);
+        const ext_slots = try buildRuntimeSlots(allocator, Entry, ext_entries.items);
+        errdefer if (ext_slots.len > 0) allocator.free(ext_slots);
 
         const cnames = try allocator.alloc([]const u8, list.items.len);
         errdefer allocator.free(cnames);
@@ -336,6 +406,8 @@ pub const Registry = struct {
         return .{
             .grammars = grams_slice,
             .slots = slots,
+            .filename_slots = filename_slots,
+            .ext_slots = ext_slots,
             .canon_names = cnames,
             .allocator = allocator,
             .owned_strings = strs_slice,
@@ -353,17 +425,50 @@ pub const Registry = struct {
 
     /// Looks up a Grammar by canonical name or alias (ASCII case-insensitive, zero-alloc).
     pub fn lookup(self: *const Registry, name: []const u8) ?*const Grammar {
-        if (name.len == 0 or self.slots.len == 0) return null;
-        const mask = self.slots.len - 1;
-        var idx = @as(usize, hashNameLower(name)) & mask;
-        while (true) {
-            const slot = self.slots[idx];
-            if (slot.grammar_idx == 0xffff) return null;
-            if (std.ascii.eqlIgnoreCase(slot.key, name)) {
-                return &self.grammars[slot.grammar_idx];
+        const idx = lookupSlot(self.slots, name) orelse return null;
+        return &self.grammars[idx];
+    }
+
+    /// Looks up a Grammar for a file path or filename (pure string matching, zero I/O, zero-alloc).
+    /// Resolution order (ASCII case-insensitive):
+    /// 1. Exact filename (e.g. "Dockerfile", "CMakeLists.txt", ".env", "nginx.conf")
+    /// 2. Extension from longest compound suffix to shortest (e.g. "blade.php" before "php")
+    /// 3. Filename prefix pattern "name.*" (e.g. "Dockerfile.prod", ".env.local")
+    pub fn lookupByPath(self: *const Registry, path: []const u8) ?*const Grammar {
+        if (path.len == 0) return null;
+        var start: usize = 0;
+        var i: usize = path.len;
+        while (i > 0) {
+            i -= 1;
+            if (path[i] == '/' or path[i] == '\\') {
+                start = i + 1;
+                break;
             }
-            idx = (idx + 1) & mask;
         }
+        const base = path[start..];
+        if (base.len == 0) return null;
+        if (base[base.len - 1] != '.') {
+            if (lookupSlot(self.filename_slots, base)) |idx| {
+                return &self.grammars[idx];
+            }
+        }
+        var first_dot: ?usize = null;
+        if (base.len >= 3) {
+            for (1..base.len - 1) |pos| {
+                if (base[pos] == '.') {
+                    if (first_dot == null) first_dot = pos;
+                    if (lookupSlot(self.ext_slots, base[pos + 1 ..])) |idx| {
+                        return &self.grammars[idx];
+                    }
+                }
+            }
+        }
+        if (first_dot) |dot| {
+            if (lookupSlot(self.filename_slots, base[0 .. dot + 1])) |idx| {
+                return &self.grammars[idx];
+            }
+        }
+        return null;
     }
 
     pub fn names(self: *const Registry) []const []const u8 {

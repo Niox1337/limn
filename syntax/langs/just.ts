@@ -43,7 +43,7 @@ export default defineLang(
     name: "just",
     aliases: ["justfile"],
     group: "shell",
-    filenames: ["justfile", ".justfile"],
+    filenames: ["justfile", ".justfile", "justfile.*"],
     extensions: ["just"],
   },
   (g) => {

@@ -37,6 +37,7 @@ const DURATION_SUFFIX = p.seq(p.choice("ms", "s"), p.notLook(p.char(JS_CONT)));
 export default markupLang({
   name: "angular",
   aliases: ["angular-html", "ng-html", "ng"],
+  extensions: ["component.html"],
   embedTags: true,
   defaultScriptLang: "ts",
   directives: ["*", "#", "@"],

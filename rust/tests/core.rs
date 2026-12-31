@@ -978,3 +978,70 @@ fn custom_checkpoint_isolation_and_http_embed_resume() {
 fn checkpoint_size_is_16_bytes() {
     assert_eq!(std::mem::size_of::<limn::Checkpoint>(), 16);
 }
+
+#[test]
+#[cfg(feature = "all-langs")]
+fn lookup_by_path_matches_filenames_extensions_and_prefixes() {
+    let reg = limn::lang::all();
+    let cases = [
+        ("Dockerfile", Some("docker")),
+        ("/srv/app/Dockerfile.prod", Some("docker")),
+        ("Containerfile.dev.alpine", Some("docker")),
+        ("app.dockerfile", Some("docker")),
+        (r"C:\repo\CMakeLists.txt", Some("cmake")),
+        ("cmake/FooConfig.cmake.in", Some("cmake")),
+        ("/etc/nginx/nginx.conf", Some("nginx")),
+        (".env", Some("dotenv")),
+        (".env.local", Some("dotenv")),
+        (".env.development.local", Some("dotenv")),
+        (".env.ts", Some("ts")),
+        ("Makefile", Some("make")),
+        ("Makefile.am", Some("make")),
+        ("rules.mk", Some("make")),
+        ("Makefile.toml", Some("toml")),
+        ("Cargo.lock", Some("toml")),
+        ("Jenkinsfile", Some("groovy")),
+        ("ci/Jenkinsfile.prod", Some("groovy")),
+        ("Caddyfile.prod", Some("caddy")),
+        ("Justfile.local", Some("just")),
+        ("resources/views/home.blade.php", Some("blade")),
+        ("src/app.component.html", Some("angular")),
+        ("src/lib.d.ts", Some("ts")),
+        ("src/main.RS", Some("rs")),
+        ("Gemfile", Some("rb")),
+        (".bashrc", Some("bash")),
+        (".gitignore", Some("gitignore")),
+        ("notes.txt", Some("plain")),
+        ("", None),
+        ("/", None),
+        ("src/", None),
+        ("Dockerfile.", None),
+        (".rs", None),
+        (".unknown", None),
+        ("README", None),
+        ("foo.unknown", None),
+    ];
+    for (path, want) in cases {
+        let got = reg.lookup_by_path(path).map(Grammar::name);
+        assert_eq!(got, want, "lookup_by_path({path:?})");
+    }
+
+    // Custom grammar & partial registry isolation.
+    let custom = Grammar::new("demo", &[], |_, _| {})
+        .with_filenames(&["Demofile", "demofile.*"])
+        .with_extensions(&[".demo.txt", "dmo"]);
+    let part = Registry::new([limn::lang::go().clone(), custom]);
+    assert_eq!(
+        part.lookup_by_path("main.go").map(Grammar::name),
+        Some("go")
+    );
+    assert_eq!(part.lookup_by_path("main.rs").map(Grammar::name), None);
+    assert_eq!(
+        part.lookup_by_path("dir/Demofile.prod").map(Grammar::name),
+        Some("demo")
+    );
+    assert_eq!(
+        part.lookup_by_path("a.demo.txt").map(Grammar::name),
+        Some("demo")
+    );
+}

@@ -34,7 +34,7 @@ export default codeLang({
   name: "groovy",
   aliases: ["gradle", "jenkinsfile"],
   group: "app",
-  filenames: ["jenkinsfile"],
+  filenames: ["jenkinsfile", "jenkinsfile.*"],
   extensions: ["groovy", "gradle"],
   rules: (g, ctx) => {
     const slashyStr = g.interpString("slashyStr", {

@@ -26,7 +26,7 @@ export default codeLang({
   name: "py",
   aliases: ["python", "python3", "py3", "starlark", "bzl", "bazel"],
   group: "scripting",
-  filenames: ["build", "build.bazel", "workspace", "workspace.bazel"],
+  filenames: ["build", "build.bazel", "workspace", "workspace.bazel", "sconstruct", "sconscript"],
   extensions: ["py", "bzl", "bazel"],
   afterDot: "noSpace",
   rules: (g, ctx) => {

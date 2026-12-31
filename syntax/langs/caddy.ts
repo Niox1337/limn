@@ -52,7 +52,7 @@ export default defineLang(
     name: "caddy",
     aliases: ["caddyfile"],
     group: "data",
-    filenames: ["caddyfile"],
+    filenames: ["caddyfile", "caddyfile.*"],
     extensions: ["caddy", "caddyfile"],
   },
   (g) => {

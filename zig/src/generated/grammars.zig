@@ -615,6 +615,7 @@ const pool_regex: vm.CompiledPool = vm.compilePoolComptime(.{
 const abap_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "abap",
     .pool = &pool_app,
+    .extensions = &.{ "abap" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "ABSTRACT ADD ALIASES ALL AND APPEND AS ASCENDING ASSIGN ASSIGNING AT AUTHORITY-CHECK BEGIN BETWEEN BY CALL CASE CATCH CHANGING CHECK CLASS CLASS-DATA CLASS-METHODS CLEAR CLOSE COLLECT COMMIT CONCATENATE CONDENSE CONSTANTS CONTINUE CONTROLS CONVERT CORRESPONDING COUNT CREATE DATA DEFAULT DEFERRED DEFINITION DELETE DESCENDING DESCRIBE DISTINCT DO ELSE ELSEIF END ENDAT ENDCASE ENDCATCH ENDCLASS ENDDO ENDFORM ENDFUNCTION ENDIF ENDINTERFACE ENDLOOP ENDMETHOD ENDMODULE ENDPROVIDE ENDSELECT ENDTRY ENDWHILE ENHANCEMENT EVENTS EXCEPTIONS EXCLUDING EXIT EXPORT EXPORTING EXTENDS FIELD-GROUPS FIELD-SYMBOLS FINAL FIND FOR FORM FORMAT FREE FROM FUNCTION FUNCTION-POOL GENERATE GET GROUP GROUPS HAVING HEADER HIDE IF IMPLEMENTATION IMPORT IMPORTING IN INCLUDE INDEX INITIAL INITIALIZATION INNER INSERT INTERFACE INTERFACES INTO IS JOIN KEY LAST LEAVING LEFT LENGTH LIKE LINE LINE-COUNT LINES LOAD LOCAL LOOP MAP MATCH MAXIMUM MESSAGE METHOD METHODS MINIMUM MODIFY MODULE MOVE MOVE-CORRESPONDING MULTIPLY NEW NEXT NO NOT NUMBER OCCURS OF OFFSET ON OPEN OR ORDER OTHERS OUT OUTPUT OVERLAY PACK PARAMETERS PERFORM POSITION PRIVATE PROTECTED PUBLIC PUT RAISE RAISING RANGES READ RECEIVE RECEIVING REDEFINITION REDUCE REF REFRESH REJECT REPLACE REPORT RESERVE RESET RETURN RETURNING RIGHT ROLLBACK ROWS SCAN SEARCH SECTION SELECT SELECTION-SCREEN SEND SEPARATED SET SHIFT SINGLE SKIP SORT SPLIT STANDARD START-OF-SELECTION STATICS STEP-LOOP STOP STRUCTURE SUBMIT SUBTRACT SUM SUMMARY SUPPRESS SWITCH SY-SUBRC SY-TABIX SY-INDEX TABLES TABLE TESTING THEN TIME TIMES TITLE TO TOP-OF-PAGE TRANSFER TRANSLATE TRANSPORTING TRY TYPE TYPES ULINE UNASSIGN UNPACK UNTIL UP UPDATE USING VALUE VALUES VARYING WHEN WHERE WHILE WINDOW WITH WORK WRITE" }, .{ .kind = @enumFromInt(2), .words = "I F P C N D T X STRING XSTRING DECFLOAT16 DECFLOAT34 INT8 ABAP_BOOL" }, .{ .kind = @enumFromInt(3), .words = "ABAP_TRUE ABAP_FALSE SPACE SY-DATUM SY-UZEIT" } } },
     },
@@ -633,6 +634,7 @@ const ada_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "ada",
     .pool = &pool_systems,
     .aliases = &.{ "adb", "ads" },
+    .extensions = &.{ "adb", "ads", "ada" },
     .tables = &.{
         .{ .fold_case = true, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abort abs abstract accept access aliased and array at begin body case constant declare delay delta digits do else elsif end entry exception exit for function generic goto if in interface is limited loop mod new not of or others out overriding package pragma private procedure protected raise range record rem renames requeue return reverse select separate some subtype synchronized tagged task terminate then type until use when while with xor" }, .{ .kind = @enumFromInt(2), .words = "boolean character wide_character integer natural positive float long_float duration string" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "all" } } },
@@ -652,6 +654,7 @@ const ahk_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "ahk",
     .pool = &pool_scripting,
     .aliases = &.{ "autohotkey", "ahk1", "ahk2" },
+    .extensions = &.{ "ahk", "ah2" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and as break byref case catch class contains continue default else extends finally for global goto if in is local loop new not or return static super switch this throw try until while" }, .{ .kind = @enumFromInt(3), .words = "true false unset" } } },
     },
@@ -670,6 +673,7 @@ const angular_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "angular",
     .pool = &pool_web,
     .aliases = &.{ "angular-html", "ng-html", "ng" },
+    .extensions = &.{ "component.html" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as of track let in instanceof typeof new void delete await" }, .{ .kind = @enumFromInt(3), .words = "true false null undefined NaN Infinity" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "on when prefetch hydrate never after minimum in instanceof typeof new void delete await" }, .{ .kind = @enumFromInt(3), .words = "true false null undefined NaN Infinity" } } },
@@ -697,6 +701,7 @@ const antlr_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "antlr",
     .pool = &pool_data,
     .aliases = &.{ "g4" },
+    .extensions = &.{ "g4" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "catch channels finally fragment grammar import lexer locals mode options parser private protected public returns throws tokens" }, .{ .kind = @enumFromInt(3), .words = "EOF skip more popMode pushMode type channel" } } },
     },
@@ -714,6 +719,8 @@ const apache_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "apache",
     .pool = &pool_data,
     .aliases = &.{ "htaccess", "apacheconf", "httpd" },
+    .filenames = &.{ ".htaccess", "httpd.conf", "apache2.conf" },
+    .extensions = &.{ "htaccess" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "AccessFileName Action AddAlt AddCharset AddDefaultCharset AddDescription AddEncoding AddHandler AddIcon AddLanguage AddOutputFilter AddOutputFilterByType AddType Alias AliasMatch Allow AllowEncodedSlashes AllowOverride AllowOverrideList AuthBasicProvider AuthGroupFile AuthName AuthType AuthUserFile BalancerMember BrowserMatch BrowserMatchNoCase CacheDefaultExpire CacheDisable CacheEnable CacheQuickHandler CacheRoot CGIDScriptTimeout ContentDigest CustomLog DefaultType Define DeflateCompressionLevel Deny DirectoryIndex DirectorySlash DocumentRoot EnableMMAP EnableSendfile ErrorDocument ErrorLog ErrorLogFormat ExpiresActive ExpiresByType ExpiresDefault ExtendedStatus FallbackResource FileETag FilterChain FilterDeclare FilterProvider ForceType Group H2Direct H2Push Header HeaderName HostnameLookups Include IncludeOptional IndexIgnore IndexOptions KeepAlive KeepAliveTimeout LimitRequestBody LimitRequestFieldSize LimitRequestFields LimitRequestLine Listen ListenBacklog LoadFile LoadModule LogFormat LogLevel MaxConnectionsPerChild MaxKeepAliveRequests MaxRequestWorkers MaxSpareServers MaxSpareThreads MinSpareServers MinSpareThreads Mutex Options Order PassEnv PidFile Protocols ProxyErrorOverride ProxyPass ProxyPassMatch ProxyPassReverse ProxyPreserveHost ProxyRequests ProxySet ProxyTimeout ReadmeName Redirect RedirectMatch RedirectPermanent RedirectTemp RemoteIPHeader RemoteIPTrustedProxy RequestHeader Require RewriteBase RewriteCond RewriteEngine RewriteMap RewriteOptions RewriteRule Satisfy ScriptAlias ScriptAliasMatch SendBufferSize ServerAdmin ServerAlias ServerName ServerRoot ServerSignature ServerTokens SetEnv SetEnvIf SetEnvIfNoCase SetHandler SetInputFilter SetOutputFilter SSLCACertificateFile SSLCertificateChainFile SSLCertificateFile SSLCertificateKeyFile SSLCipherSuite SSLEngine SSLHonorCipherOrder SSLOpenSSLConfCmd SSLProtocol SSLProxyEngine SSLProxyVerify SSLSessionTickets SSLStaplingCache SSLUseStapling StartServers ThreadsPerChild TimeOut TraceEnable TransferLog TypesConfig UnDefine UnsetEnv Use UseCanonicalName User VirtualDocumentRoot" } } },
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "on off none all granted denied true false" } } },
@@ -732,6 +739,7 @@ pub fn apache() *const engine.Grammar {
 const apex_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "apex",
     .pool = &pool_app,
+    .extensions = &.{ "trigger" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract after and asc as before break bulk by catch class commit continue convertcurrency delete desc do else enum exception extends final finally for from future get global group having if implements in inherited insert instanceof interface into last like limit merge new not nulls offset on or order outer override package private protected public return rollback savepoint select sharing static super switch system testmethod then this throw trigger try undelete update upsert using virtual webservice when where while with without" }, .{ .kind = @enumFromInt(2), .words = "Blob Boolean Date Datetime Decimal Double Id Integer Long Object String Time List Set Map SObject Database void" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -750,6 +758,7 @@ pub fn apex() *const engine.Grammar {
 const applescript_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "applescript",
     .pool = &pool_scripting,
+    .extensions = &.{ "applescript", "scpt" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "about above after against and apart around as aside at back before beginning behind below beneath beside between but by considering contain contains continue copy div does eighth else end equal equals error every exit fifth first for fourth from front get given global if ignoring in instead into is it its last local me middle mod my ninth not of on onto or out over prop property put ref reference repeat return returning script second set seventh since sixth some start starts tell tenth that the then third through thru timeout times to transaction try until where while whose with without" }, .{ .kind = @enumFromInt(2), .words = "alias boolean class date integer list number real record string text" }, .{ .kind = @enumFromInt(3), .words = "true false null tab space linefeed quote" } } },
     },
@@ -767,6 +776,7 @@ const ts_spec: vm.VMSpec = .{
     .name = "ts",
     .pool = &pool_js,
     .aliases = &.{ "typescript", "mts", "cts" },
+    .extensions = &.{ "ts", "mts", "cts" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "from get of set abstract accessor declare module namespace override type using" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as async asserts infer is keyof readonly satisfies" } } },
@@ -818,6 +828,7 @@ pub fn ts() *const engine.Grammar {
 const arkts_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "arkts",
     .aliases = &.{ "ets" },
+    .extensions = &.{ "ets" },
     .pool = ts_spec.pool,
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "from get of set abstract accessor declare module namespace override type using" } } },
@@ -838,6 +849,7 @@ const asciidoc_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "asciidoc",
     .pool = &pool_docs,
     .aliases = &.{ "adoc", "asciidoctor" },
+    .extensions = &.{ "adoc", "asciidoc", "asc" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "NOTE TIP IMPORTANT WARNING CAUTION source listing literal pass quote verse example sidebar open abstract appendix bibliography colophon dedication glossary index preface discrete float" } } },
     },
@@ -857,6 +869,7 @@ const asl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "asl",
     .pool = &pool_systems,
     .aliases = &.{ "acpi", "dsl" },
+    .extensions = &.{ "asl", "dsl" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "acquire alias bankfield break breakpoint buffer case continue datatableregion default definitionblock device else elseif event external fatal field if include indexfield load loadtable method mutex name noop notify operationregion package powerresource processor release reset resourcetemplate return scope signal sleep stall switch thermalzone unload wait while" }, .{ .kind = @enumFromInt(2), .words = "bufffieldobj buffobj ddbhandleobj debugobj deviceobj eventobj fieldunitobj intobj methodobj mutexobj opregionobj pkgobj powerresobj processorobj strobj thermalzoneobj unknownobj" }, .{ .kind = @enumFromInt(3), .words = "activehigh activelow addressrangeacpi addressrangememory addressrangenvs addressrangereserved anyacc bufferacc byteacc cacheable dwordacc edge embeddedcontrol exclusive false ffixedhw generalpurposeio genericserialbus iorestrictioninputonly iorestrictionnone iorestrictionoutputonly ipmi level lock maxfixed maxnotfixed minfixed minnotfixed nolock noncacheable notserialized one ones pcc pci_config pcibartarget posdecode prefetchable preserve pulldown pullnone pullup pulldefault qwordacc readonly readwrite resourceconsumer resourceproducer revision serialized shared smbus subdecode systemcmos systemio systemmemory true wordacc writeasones writeaszeros writecombining zero" } } },
     },
@@ -875,6 +888,7 @@ const asm_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "asm",
     .pool = &pool_systems,
     .aliases = &.{ "s", "nasm", "assembly", "mipsasm", "mips", "riscv" },
+    .extensions = &.{ "asm", "s", "nasm" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "define idefine xdefine ixdefine undef assign iassign defstr idefstr deftok ideftok include pathsearch depend macro imacro rmacro irmacro endmacro exitmacro local rotate rep endrep exitrep if ifdef ifndef ifidn ifidni ifid ifnum ifstr ifempty ifenv elif elifdef elifndef elifidn elifidni elifid elifnum elifstr elifempty elifenv else endif push pop repl use pragma error warning fatal line strlen substr strcat" } } },
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "mov movq movl movw movb movzx movsx movabs movsd movss movaps movups movdqa movdqu movsb movsw movsq stosb stosw stosd stosq lodsb lodsw lodsd lodsq scasb cmpsb lea leaq push pushq pop popq xchg bswap add addq addl adc sub subq subl sbb mul mulq imul imulq div divq idiv idivq inc dec neg and or xor not shl shr sar sal rol ror bt bts btr btc bsf bsr cmp cmpq cmpl test cmove cmovne cmovg cmovl cmovge cmovle sete setne setg setl setge setle cbw cwde cdqe cdq cqo jmp je jne jz jnz jg jge jl jle ja jae jb jbe jo jno js jns jc jnc jp jnp jcxz jecxz jrcxz loop loope loopne call callq ret retq leave enter nop syscall sysenter int hlt ud2 cpuid rdtsc lfence sfence mfence pause cld std cli sti clc stc in out rep repe repne repz repnz lock ldr str stp ldp adrp adr b bl br blr cbz cbnz beq bne bgt blt svc addi ld sd lw sw jal jalr ecall section segment global extern export import default org align alignb bits use16 use32 use64 cpu common absolute struc endstruc istruc iend times db dw dd dq dt do dy dz resb resw resd resq rest reso resy resz equ incbin" } } },
@@ -894,6 +908,7 @@ pub fn @"asm"() *const engine.Grammar {
 const astro_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "astro",
     .pool = &pool_web,
+    .extensions = &.{ "astro" },
     .code = ""
         ++ ":\x16\x05\x00,\x16\x04\x05\x00\x06R\x04\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]"
         ++ "\x00\x08\x01\x07\x01\x05\x02\x1b\x1c\x17\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x05\x08\x02\x08-o\x04\x05\x08\x02\x08.y\x04\x05\x08"
@@ -913,6 +928,7 @@ const awk_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "awk",
     .pool = &pool_shell,
     .aliases = &.{ "gawk" },
+    .extensions = &.{ "awk", "gawk" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "BEGIN END BEGINFILE ENDFILE break continue delete do else exit for function getline if in next nextfile print printf return switch case default while" }, .{ .kind = @enumFromInt(3), .words = "ARGC ARGIND ARGV CONVFMT ENVIRON ERRNO FILENAME FNR FS IGNORECASE NF NR OFMT OFS ORS RLENGTH RS RSTART SUBSEP" } } },
     },
@@ -932,6 +948,8 @@ const bash_spec: vm.VMSpec = .{
     .name = "bash",
     .pool = &pool_shell,
     .aliases = &.{ "sh", "shell", "zsh", "console" },
+    .filenames = &.{ ".bashrc", ".bash_profile", ".bash_login", ".bash_logout", ".profile", ".zshrc", ".zshenv", ".zprofile", ".zlogin", ".zlogout", "pkgbuild", "apkbuild" },
+    .extensions = &.{ "sh", "bash", "zsh" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "sql graphql gql kql surrealql sparql cypher json json5 jsonc yaml yml toml xml svg csv tsv ini kdl jsonnet dotenv hcl terraform prisma proto protobuf jq hurl html htm css scss sass less erb haml jinja jinja2 liquid twig blade handlebars hbs mustache js javascript jsx ts typescript tsx vue svelte sh bash zsh fish powershell ps1 pwsh awk nix docker dockerfile cmake makefile nginx caddy http regex md markdown mdx rst tex latex bibtex mermaid typst asciidoc gherkin lineform rb ruby py python php perl lua cpp csharp objc java kotlin scala golang rust zig swift fsharp solidity elixir haskell ocaml clojure erlang glsl hlsl wgsl wat wasm" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "break case continue coproc declare do done elif else esac exit export fi for function if in local readonly return select set then time typeset unset until while" }, .{ .kind = @enumFromInt(3), .words = "true false" }, .{ .kind = @enumFromInt(8), .words = "builtin command doas env exec nohup sudo" } } },
@@ -999,6 +1017,7 @@ const bat_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "bat",
     .pool = &pool_shell,
     .aliases = &.{ "cmd", "batch", "dos" },
+    .extensions = &.{ "bat", "cmd" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "echo if for else call start set setlocal endlocal goto exit shift rem" } } },
         .{ .fold_case = true, .base = 1, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "not exist defined errorlevel equ neq lss leq gtr geq" } } },
@@ -1021,6 +1040,7 @@ pub fn bat() *const engine.Grammar {
 const beancount_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "beancount",
     .pool = &pool_data,
+    .extensions = &.{ "beancount", "bean" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "open close commodity pad balance note document price event query custom option include plugin pushtag poptag txn" }, .{ .kind = @enumFromInt(3), .words = "TRUE FALSE NULL" } } },
     },
@@ -1038,6 +1058,7 @@ const bibtex_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "bibtex",
     .pool = &pool_docs,
     .aliases = &.{ "bib" },
+    .extensions = &.{ "bib" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "article book booklet inbook incollection inproceedings conference manual mastersthesis misc phdthesis proceedings techreport unpublished online dataset software mvbook collection mvcollection reference mvreference report thesis patent periodical" } } },
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "jan feb mar apr may jun jul aug sep oct nov dec" } } },
@@ -1055,6 +1076,7 @@ pub fn bibtex() *const engine.Grammar {
 const bicep_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "bicep",
     .pool = &pool_data,
+    .extensions = &.{ "bicep", "bicepparam" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "param var resource module output targetScope type func metadata import using existing for in if with as from extends assert test" }, .{ .kind = @enumFromInt(2), .words = "string int bool object array any" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false null" } } },
@@ -1075,6 +1097,7 @@ const blade_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "blade",
     .pool = &pool_web,
     .aliases = &.{ "laravel-blade" },
+    .extensions = &.{ "blade.php" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "append auth aware break can canany cannot case checked choice class component context continue csrf dd default disabled dump each else elsecan elsecanany elsecannot elseif empty endauth endcan endcanany endcannot endcomponent endcontext endempty endenv enderror endfor endforeach endforelse endfragment endguest endif endisset endonce endphp endprepend endproduction endpush endpushIf endpushOnce endsection endsession endslot endswitch endunless endverbatim endwhile env error extends for foreach forelse fragment guest hasSection if include includeFirst includeIf includeUnless includeWhen inject isset js json lang livewire livewireScripts livewireStyles method once overwrite parent php prepend production props push pushIf pushOnce readonly required section sectionMissing selected session show slot stack stop style switch unless use verbatim vite viteReactRefresh while yield" } } },
     },
@@ -1099,6 +1122,7 @@ const c_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "c",
     .pool = &pool_systems,
     .aliases = &.{ "h" },
+    .extensions = &.{ "c", "h" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "alignas alignof auto break case const constexpr continue default do else enum extern for goto if inline register restrict return sizeof static static_assert struct switch thread_local typedef typeof typeof_unqual union volatile while _Alignas _Alignof _Atomic _Complex _Generic _Imaginary _Noreturn _Static_assert _Thread_local" }, .{ .kind = @enumFromInt(2), .words = "bool _Bool char double float int long short signed unsigned void size_t ssize_t ptrdiff_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t FILE" }, .{ .kind = @enumFromInt(3), .words = "true false NULL nullptr" } } },
     },
@@ -1120,6 +1144,7 @@ pub fn c() *const engine.Grammar {
 const c3_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "c3",
     .pool = &pool_systems,
+    .extensions = &.{ "c3", "c3i", "c3t" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "if for foreach switch case default else endif endfor endswitch assert echo error include exec typeof sizeof alignof defined nameof stringify vaarg vacount vaconst vaexpr vasplat typefrom eval evaltype" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "alias any asm assert attrdef bitstruct break case catch const continue def default defer do else enum extern fault fn for foreach foreach_r if import inline interface local macro module nextcase return static struct switch tlocal try union var while" }, .{ .kind = @enumFromInt(2), .words = "bool char ichar short ushort int uint long ulong int128 uint128 isz usz iptr uptr float double float16 float128 void anyfault typeid String ZString" } } },
@@ -1142,6 +1167,8 @@ const caddy_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "caddy",
     .pool = &pool_data,
     .aliases = &.{ "caddyfile" },
+    .filenames = &.{ "caddyfile", "caddyfile.*" },
+    .extensions = &.{ "caddy", "caddyfile" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abort acme_ca acme_server admin auto_https basic_auth basicauth bind browse debug default_bind default_sni dial_timeout email encode error expression fallback_sni file file_server flush_interval format forward_auth grace_period handle handle_errors handle_path header header_down header_regexp header_up health_interval health_port health_status health_timeout health_uri host http_port https_port import invoke lb_policy lb_retries lb_try_duration local_certs log map max_header_size method ocsp_stapling on_demand order output path path_regexp persist_config php_fastcgi pki protocol push query rate_limit redir remote_ip renew_interval request_body request_header respond reverse_proxy rewrite roll_keep roll_size root route servers skip_install_trust storage templates timeouts tls tracing transport trusted_proxies try_files uri vars" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "on off true false permanent temporary internal" } } },
@@ -1160,6 +1187,7 @@ pub fn caddy() *const engine.Grammar {
 const cairo_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "cairo",
     .pool = &pool_app,
+    .extensions = &.{ "cairo" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as break const continue else enum extern fn for if impl in let loop match mod nopanic of pub return self Self struct trait type unsafe use where while" }, .{ .kind = @enumFromInt(2), .words = "bool felt252 i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 u256 usize ByteArray ContractAddress ClassHash StorageAddress Array Span Option Result Box Snapshot" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "mut ref" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
@@ -1184,6 +1212,7 @@ const cangjie_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "cangjie",
     .pool = &pool_app,
     .aliases = &.{ "cj" },
+    .extensions = &.{ "cj" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract internal open override private protected public redef sealed" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as break case catch class const continue do else enum extend finally for foreign from func if import in init inout interface is let macro main match mut operator package prop quote return spawn static struct super synchronized this throw try type unsafe var where while" }, .{ .kind = @enumFromInt(2), .words = "Bool Float16 Float32 Float64 Int8 Int16 Int32 Int64 IntNative Nothing Rune This UInt8 UInt16 UInt32 UInt64 UIntNative Unit VArray" } } },
@@ -1213,6 +1242,7 @@ const clojure_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "clojure",
     .pool = &pool_functional,
     .aliases = &.{ "clj", "cljs", "cljc", "edn" },
+    .extensions = &.{ "clj", "cljs", "cljc", "edn" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "def defn defn- defmacro defmulti defmethod defprotocol defrecord deftype defonce ns require import use refer fn let letfn loop recur do if if-let if-not when when-let when-not cond condp case try catch finally throw quote var set! new for doseq dotimes while with-open binding declare" }, .{ .kind = @enumFromInt(3), .words = "true false nil" } } },
     },
@@ -1230,6 +1260,8 @@ pub fn clojure() *const engine.Grammar {
 const cmake_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "cmake",
     .pool = &pool_data,
+    .filenames = &.{ "cmakelists.txt" },
+    .extensions = &.{ "cmake", "cmake.in" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "add_compile_definitions add_compile_options add_custom_command add_custom_target add_definitions add_dependencies add_executable add_library add_link_options add_subdirectory add_test block break cmake_minimum_required cmake_policy configure_file continue else elseif endblock endforeach endfunction endif endmacro endwhile execute_process fetchcontent_declare fetchcontent_makeavailable file find_library find_package find_path find_program foreach function get_property if include include_directories install list macro mark_as_advanced math message option project return set set_property set_target_properties string target_compile_definitions target_compile_features target_compile_options target_include_directories target_link_directories target_link_libraries target_link_options target_sources unset while" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "ON OFF TRUE FALSE YES NO NOTFOUND PUBLIC PRIVATE INTERFACE STATIC SHARED MODULE OBJECT IMPORTED REQUIRED QUIET CONFIG" } } },
@@ -1248,6 +1280,7 @@ const cobol_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "cobol",
     .pool = &pool_app,
     .aliases = &.{ "cob" },
+    .extensions = &.{ "cob", "cbl", "cpy" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "ACCEPT ADD AFTER ALL ALSO ALTERNATE AND ANY ARE AREA AS ASCENDING ASSIGN AT AUTHOR BEFORE BEGINNING BY CALL CANCEL CLOSE COBOL COMPUTE CONFIGURATION CONTAINS CONTINUE COPY CORR CORRESPONDING COUNT DATA DATE-WRITTEN DECIMAL-POINT DECLARATIVES DELETE DELIMITED DELIMITER DEPENDING DESCENDING DISPLAY DIVIDE DIVISION DOWN DUPLICATES ELSE END END-ADD END-CALL END-COMPUTE END-DELETE END-DIVIDE END-EVALUATE END-IF END-MULTIPLY END-PERFORM END-READ END-RETURN END-REWRITE END-SEARCH END-START END-STRING END-SUBTRACT END-UNSTRING END-WRITE ENVIRONMENT EQUAL ERROR EVALUATE EVERY EXCEPTION EXIT EXTEND EXTERNAL FD FILE FILE-CONTROL FILLER FIRST FOR FROM FUNCTION GIVING GO GREATER GROUP HEADING IDENTIFICATION IF IN INDEX INDEXED INDICATE INITIAL INITIALIZE INPUT INSPECT INTO INVALID IS JUST JUSTIFIED KEY LAST LEADING LEFT LENGTH LESS LIMIT LINAGE LINE LINES LINKAGE LOCAL-STORAGE LOCK MEMORY MERGE MODE MODULES MOVE MULTIPLE MULTIPLY NATIVE NEGATIVE NEXT NO NOT NUMBER NUMERIC OBJECT-COMPUTER OCCURS OF OFF OMITTED ON OPEN OPTIONAL OR ORDER ORGANIZATION OTHER OUTPUT OVERFLOW PACKED-DECIMAL PADDING PAGE PERFORM PIC PICTURE PLUS POINTER POSITION POSITIVE PROCEDURE PROCEDURES PROCEED PROGRAM PROGRAM-ID RANDOM RD READ RECEIVE RECORD RECORDS REDEFINES REEL REFERENCE RELATIVE RELEASE REMAINDER REMOVAL RENAMES REPLACE REPLACING REPORT REPORTING REPORTS RERUN RESERVE RESET RETURN REVERSED REWIND REWRITE RIGHT ROUNDED RUN SAME SD SEARCH SECTION SECURITY SEGMENT SELECT SEND SENTENCE SEPARATE SEQUENCE SEQUENTIAL SET SIGN SIZE SORT SORT-MERGE SOURCE SOURCE-COMPUTER SPECIAL-NAMES STANDARD START STATUS STOP STRING SUBTRACT SUM SUPPRESS SYMBOLIC SYNC SYNCHRONIZED TABLE TALLYING TAPE TERMINAL TERMINATE TEST TEXT THAN THEN THROUGH THRU TIME TIMES TO TOP TRAILING TYPE UNIT UNSTRING UNTIL UP UPON USAGE USE USING VALUE VALUES VARYING WHEN WITH WORDS WORKING-STORAGE WRITE" }, .{ .kind = @enumFromInt(2), .words = "COMP COMP-1 COMP-2 COMP-3 COMP-4 COMP-5 BINARY DISPLAY-1 NATIONAL" }, .{ .kind = @enumFromInt(3), .words = "TRUE FALSE NULL NULLS SPACE SPACES ZERO ZEROES ZEROS QUOTE QUOTES HIGH-VALUE HIGH-VALUES LOW-VALUE LOW-VALUES" } } },
     },
@@ -1262,6 +1295,7 @@ pub fn cobol() *const engine.Grammar {
 const codeowners_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "codeowners",
     .pool = &pool_data,
+    .filenames = &.{ "codeowners" },
     .code = ""
         ++ "\x0c\x03\x04\x01\x00\x01\x0a\x05\x09\x01\x02<s\x06\x00\x09\x01\x01\x0b\x08\x01!\x05\x08\x01\x02\x05\xb9\x06\x05\x00\x1e\xbc\x06\x05\x00\x08\xcb\x06\x00\x00\x0b\x00\x01+\x00\x00\x0b\x08\x02*?\x00\x00\x0c\x08\x01/\x04\x02\x05\x00\x01\x0a\x05\x00\x04\x07\x07\x05\x00A\x19\x07\x0d\x01\x00\x07\x01\x03\x00\x01\x02\x04\x01\x00\x06\x03\x04\x05\x06\x07\x08\x05\x01\x00"
         ++ "\x03\x09\x0a\x0b",
@@ -1276,6 +1310,7 @@ const codeql_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "codeql",
     .pool = &pool_data,
     .aliases = &.{ "ql" },
+    .extensions = &.{ "ql", "qll" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract and any as asc avg bindingset by class concat count deprecated desc distinct else exists extends final forall forex from if implies import in instanceof max min module newtype none not or order override pragma predicate private rank result select strictconcat strictcount strictsum sum super then this where" }, .{ .kind = @enumFromInt(2), .words = "boolean date float int string" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
     },
@@ -1294,6 +1329,7 @@ const coffee_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "coffee",
     .pool = &pool_js,
     .aliases = &.{ "coffeescript" },
+    .extensions = &.{ "coffee", "cson", "cake" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and async await by catch class continue debugger delete do else export extends finally for from if import in instanceof is isnt loop new no not of off on or own return static super switch then this throw try unless until when while yes yield" }, .{ .kind = @enumFromInt(3), .words = "true false null undefined NaN Infinity" } } },
     },
@@ -1343,6 +1379,7 @@ const cpp_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "cpp",
     .pool = &pool_systems,
     .aliases = &.{ "c++", "cc", "cxx", "hpp", "cu", "cuh", "ino", "hh", "hxx" },
+    .extensions = &.{ "cpp", "cc", "cxx", "hpp", "cu", "cuh", "ino", "hh", "hxx" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "final import module override" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "alignas alignof and and_eq asm auto bitand bitor break case catch class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do dynamic_cast else enum explicit export extern for friend goto if inline mutable namespace new noexcept not not_eq operator or or_eq private protected public register reinterpret_cast requires return sizeof static static_assert static_cast struct switch template this thread_local throw try typedef typeid typename union using virtual volatile while xor xor_eq" }, .{ .kind = @enumFromInt(2), .words = "bool char char8_t char16_t char32_t double float int long short signed unsigned void wchar_t size_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t std string string_view vector map unordered_map optional variant span unique_ptr shared_ptr" }, .{ .kind = @enumFromInt(3), .words = "true false NULL nullptr" } } },
@@ -1366,6 +1403,7 @@ const crystal_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "crystal",
     .pool = &pool_app,
     .aliases = &.{ "cr" },
+    .extensions = &.{ "cr" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract alias annotation as as? asm begin break case class def do else elsif end ensure enum extend for fun if in include instance_sizeof is_a? lib macro module next of offsetof out pointerof private protected require rescue responds_to? return select self sizeof struct super then type typeof uninitialized union unless until verbatim when while with yield" }, .{ .kind = @enumFromInt(2), .words = "Bool Char Float32 Float64 Int8 Int16 Int32 Int64 Int128 UInt8 UInt16 UInt32 UInt64 UInt128 Nil NoReturn Number Object Pointer Proc Range Regex Set Slice StaticArray String Struct Symbol Tuple Union Value Void Array Hash" }, .{ .kind = @enumFromInt(3), .words = "true false nil" } } },
     },
@@ -1387,6 +1425,7 @@ const cs_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "cs",
     .pool = &pool_app,
     .aliases = &.{ "csharp", "c#" },
+    .extensions = &.{ "cs" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and async await get init not or partial record required set var when where yield" } } },
         .{ .fold_case = false, .base = 4, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract as base break case catch checked class const continue default delegate do else enum event explicit extern finally fixed for foreach goto if implicit in interface internal is lock namespace new operator out override params private protected public readonly ref return sealed sizeof stackalloc static struct switch this throw try typeof unchecked unsafe using virtual volatile while" }, .{ .kind = @enumFromInt(2), .words = "bool byte char decimal double float int long nint nuint object sbyte short string uint ulong ushort void dynamic Task List Dictionary" } } },
@@ -1416,6 +1455,7 @@ const css_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "css",
     .pool = &pool_web,
     .aliases = &.{ "wxss", "qss" },
+    .extensions = &.{ "css", "wxss", "qss" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "inherit initial unset none auto" } } },
     },
@@ -1435,6 +1475,7 @@ pub fn css() *const engine.Grammar {
 const csv_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "csv",
     .pool = &pool_data,
+    .extensions = &.{ "csv" },
     .code = "\x05\x01\x00\x00\x0c\x08\x01,\x03\x00\x22\x05\x07\x05\x00EZ\x07\x05\x00F\x94\x07\x05\x00G\xb6\x07\x01\x05\x00\x01\x02\x03\x04",
 });
 
@@ -1446,6 +1487,7 @@ pub fn csv() *const engine.Grammar {
 const cue_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "cue",
     .pool = &pool_data,
+    .extensions = &.{ "cue" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "package import let for in if else div mod quo rem" }, .{ .kind = @enumFromInt(2), .words = "string bytes int float number bool int8 int16 int32 int64 int128 uint uint8 uint16 uint32 uint64 uint128 rune byte float32 float64" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -1467,6 +1509,7 @@ const cypher_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "cypher",
     .pool = &pool_data,
     .aliases = &.{ "cql" },
+    .extensions = &.{ "cypher", "cql" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "all and any as asc ascending by call case constraint contains count create csv delete desc descending detach distinct drop else end ends exists foreach from headers in index is limit load mandatory match merge none not on optional or order remove return set single skip starts then union unique unwind using when where with xor yield" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -1484,6 +1527,7 @@ const d_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "d",
     .pool = &pool_systems,
     .aliases = &.{ "dlang" },
+    .extensions = &.{ "d", "di" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "safe trusted system nogc property disable live" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract alias align asm assert auto body break case cast catch class const continue debug default delegate delete deprecated do else enum export extern final finally for foreach foreach_reverse function goto if immutable import in inout interface invariant is lazy macro mixin module new nothrow out override package pragma private protected public pure ref return scope shared static struct super switch synchronized template this throw try typedef typeid typeof union unittest version while with __gshared __traits __vector __parameters" }, .{ .kind = @enumFromInt(2), .words = "bool byte ubyte short ushort int uint long ulong cent ucent float double real ifloat idouble ireal cfloat cdouble creal char wchar dchar void string wstring dstring size_t ptrdiff_t noreturn Object Throwable Exception Error" }, .{ .kind = @enumFromInt(3), .words = "true false null __FILE__ __FILE_FULL_PATH__ __MODULE__ __LINE__ __FUNCTION__ __PRETTY_FUNCTION__ __DATE__ __TIME__ __TIMESTAMP__ __VENDOR__ __VERSION__" } } },
@@ -1503,6 +1547,7 @@ pub fn d() *const engine.Grammar {
 const dart_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "dart",
     .pool = &pool_app,
+    .extensions = &.{ "dart" },
     .tables = &.{
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(2), .words = "bool double int num String Object List Map Set Future Stream Iterable dynamic Never" } } },
         .{ .fold_case = false, .base = 4, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "assert await break case catch class const continue default do else enum extends final finally for if import in is new rethrow return static super switch this throw try var void while with yield" }, .{ .kind = @enumFromInt(2), .words = "bool double int num String Object List Map Set Future Stream Iterable dynamic Never" } } },
@@ -1528,6 +1573,7 @@ const diff_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "diff",
     .pool = &pool_shell,
     .aliases = &.{ "patch" },
+    .extensions = &.{ "diff", "patch" },
     .code = ""
         ++ "\x1a\x04\x05\x09\x01\x004x\x05\x05\x09\x01\x005\x82\x05\x05\x09\x01\x006\x8c\x05\x05\x09\x01\x004\x96\x05\x05\x09\x01\x007\xa0\x05\x05\x09\x01\x006\xaa\x05\x05\x09\x01\x008\xb4\x05\x05\x09\x01\x008\xbe\x05\x05\x09\x01\x009\xc8\x05\x05\x09\x01\x009\xd2\x05\x05\x09\x01\x00:\xdc\x05\x05\x09\x01\x004\xe6\x05\x05\x09\x01\x00;\xf0\x05\x05\x01\x0a"
         ++ "\xfa\x05\x05\x09\x01\x01\x05\x04\x06\x05\x01\x19\x10\x06\x05\x01<\x1a\x06\x05\x01<$\x06\x05\x01\x19.\x06\x05\x08\x01\x02=8\x06\x05\x09\x01\x00\x19D\x06\x05\x09\x01\x00\x19N\x06\x05\x09\x01\x00<X\x06\x05\x09\x01\x00<b\x06\x05\x01=l\x06\x05\x01=x\x06\x00\x13\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x06"
@@ -1608,6 +1654,8 @@ const docker_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "docker",
     .pool = &pool_shell,
     .aliases = &.{ "dockerfile" },
+    .filenames = &.{ "dockerfile", "dockerfile.*", "containerfile", "containerfile.*" },
+    .extensions = &.{ "dockerfile", "containerfile" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "add arg cmd copy entrypoint env expose from healthcheck label maintainer onbuild run shell stopsignal user volume workdir" } } },
     },
@@ -1627,6 +1675,8 @@ const dotenv_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "dotenv",
     .pool = &pool_data,
     .aliases = &.{ "env" },
+    .filenames = &.{ ".env", ".env.*" },
+    .extensions = &.{ "env" },
     .code = ""
         ++ "\x0f\x05\x04\x00\x00\x01\x0a\x00\x01\x01\x04\x01>\x05\x05\x08\x01\x01\x03\x91\x09\x00\x08\x06\x04\x03\x05\x08\x01\x22\x03\x08\x01\x03'\x05\x04\x03\x08\x01\x03`\x05\x04\x05\x08\x01\x03\x1a\xa4\x09\x05\x08\x01\x03RV\x0a\x00\x00\x00\x08\x01\x0d\x00\x00\x06\x00\x01?\x05\x00\x0et\x0a\x05\x00\x0e\x9c\x05\x05\x00\x05\x83\x0a\x00\x08\x03\x00\x05\x08\x01\x22\x05\x00\x1e"
         ++ "\xfd\x02\x01\x03\x00\x01\x02\x0d\x01\x00\x07\x02\x06\x00\x03\x04\x05\x06\x07\x06\x05\x01\x00\x06\x08\x00\x09\x0a\x0b\x0c\x05\x01\x00\x01\x00\x02\x05\x04\x0a\x0b\x0d\x0e",
@@ -1641,6 +1691,7 @@ const dts_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "dts",
     .pool = &pool_systems,
     .aliases = &.{ "devicetree", "dtsi", "dtso" },
+    .extensions = &.{ "dts", "dtsi", "dtso" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "dts-v1 plugin include memreserve delete-node delete-property omit-if-no-ref bits" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
     },
@@ -1659,6 +1710,7 @@ const elixir_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "elixir",
     .pool = &pool_functional,
     .aliases = &.{ "ex", "exs" },
+    .extensions = &.{ "ex", "exs" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "after alias and bc case catch cond def defdelegate defexception defguard defguardp defimpl defmacro defmacrop defmodule defoverridable defp defprotocol defstruct do else end fn for if import in not or quote raise receive require rescue super throw try unless unquote unquote_splicing use when with" }, .{ .kind = @enumFromInt(3), .words = "true false nil __MODULE__ __DIR__ __ENV__ __CALLER__ __STACKTRACE__" } } },
     },
@@ -1679,6 +1731,7 @@ pub fn elixir() *const engine.Grammar {
 const elm_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "elm",
     .pool = &pool_functional,
+    .extensions = &.{ "elm" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "True False Nothing Just Ok Err LT EQ GT" } } },
         .{ .fold_case = false, .base = 1, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "alias as case else exposing if import in infix infixl infixr let module of port then type where" }, .{ .kind = @enumFromInt(2), .words = "Bool Char Float Int String List Maybe Result Dict Set Array Tuple Order Never Cmd Sub Html Attribute Program" } } },
@@ -1697,6 +1750,7 @@ const erb_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "erb",
     .pool = &pool_web,
     .aliases = &.{ "rhtml" },
+    .extensions = &.{ "erb", "rhtml" },
     .code = ""
         ++ "=\x18\x04\x00\x01uv\x00\x00\x06\x00\x02wx\x05\x00OX\x09\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00"
         ++ "\x08\x03\x00\x0d\x08\x01]\x00\x08\x01\x07\x01\x05\x02\x1b\x1c\x17\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x01\x08\x02\x08\x08!!\xff\x0a"
@@ -1717,6 +1771,7 @@ const erlang_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "erlang",
     .pool = &pool_functional,
     .aliases = &.{ "erl", "hrl" },
+    .extensions = &.{ "erl", "hrl", "escript" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if let maybe not of or orelse receive rem try when xor" }, .{ .kind = @enumFromInt(3), .words = "true false ok error undefined" } } },
     },
@@ -1733,6 +1788,7 @@ pub fn erlang() *const engine.Grammar {
 const fish_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "fish",
     .pool = &pool_shell,
+    .extensions = &.{ "fish" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and begin break case continue else end for function if in not or return set switch time while" }, .{ .kind = @enumFromInt(3), .words = "true false" }, .{ .kind = @enumFromInt(8), .words = "builtin command doas env eval exec nohup sudo" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "in" } } },
@@ -1755,6 +1811,7 @@ const fortran_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "fortran",
     .pool = &pool_systems,
     .aliases = &.{ "f90", "f95", "f03", "f77" },
+    .extensions = &.{ "f90", "f95", "f03", "f08", "f", "for" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract allocatable allocate assign associate asynchronous backspace bind block call case class close common concurrent contains continue cycle data deallocate default deferred dimension do elemental else elseif elsewhere end endassociate endblock enddo endenum endforall endfunction endif endinterface endmodule endprogram endselect endsubroutine endtype endwhere entry enum enumerator equivalence error exit external final flush forall format function generic go goto if implicit import in include inout inquire intent interface intrinsic is module namelist none nopass null nullify only open operator optional out parameter pass pause pointer print private procedure program protected public pure read recursive result return rewind rewrite save select sequence stop submodule subroutine target then to type use value volatile wait where while write" }, .{ .kind = @enumFromInt(2), .words = "integer real double precision complex logical character" } } },
     },
@@ -1772,6 +1829,7 @@ const fsharp_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "fsharp",
     .pool = &pool_functional,
     .aliases = &.{ "fs", "fsx", "fsi" },
+    .extensions = &.{ "fs", "fsx", "fsi" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract and as assert base begin class default delegate do done downcast downto elif else end exception extern finally for fun function global if in inherit inline interface internal lazy let match member module mutable namespace new not of open or override private public rec return select static struct then to try type upcast use val void when while with yield async task" }, .{ .kind = @enumFromInt(2), .words = "bool byte sbyte int int16 int32 int64 uint uint16 uint32 uint64 float float32 decimal char string obj unit list array seq option result Result Option Async Task Map Set" }, .{ .kind = @enumFromInt(3), .words = "true false null None Some Ok Error" } } },
     },
@@ -1793,6 +1851,7 @@ const gdscript_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "gdscript",
     .pool = &pool_scripting,
     .aliases = &.{ "gd" },
+    .extensions = &.{ "gd" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "if elif else for while match when break continue pass return class class_name extends is in as self super signal func static const enum var breakpoint preload await yield assert and or not trait namespace" }, .{ .kind = @enumFromInt(2), .words = "void bool int float String Vector2 Vector2i Rect2 Rect2i Vector3 Vector3i Transform2D Vector4 Vector4i Plane Quaternion AABB Basis Transform3D Projection Color StringName NodePath RID Object Callable Signal Dictionary Array PackedByteArray PackedInt32Array PackedInt64Array PackedFloat32Array PackedFloat64Array PackedStringArray PackedVector2Array PackedVector3Array PackedColorArray Variant Node Node2D Node3D Control Resource RefCounted CharacterBody2D CharacterBody3D RigidBody2D RigidBody3D Area2D Area3D Sprite2D Camera2D Camera3D SceneTree Tween Timer" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false null PI TAU INF NAN" } } },
@@ -1814,6 +1873,7 @@ pub fn gdscript() *const engine.Grammar {
 const gdshader_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "gdshader",
     .pool = &pool_systems,
+    .extensions = &.{ "gdshader", "gdshaderinc" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "break case const continue default discard do else flat for global group_uniforms highp if in inout instance lowp mediump out render_mode return shader_type smooth struct switch uniform varying void while filter_linear filter_linear_mipmap filter_linear_mipmap_anisotropic filter_nearest filter_nearest_mipmap filter_nearest_mipmap_anisotropic hint_anisotropy hint_color hint_default_black hint_default_transparent hint_default_white hint_depth_texture hint_normal hint_normal_roughness_texture hint_range hint_roughness_a hint_roughness_b hint_roughness_g hint_roughness_gray hint_roughness_normal hint_roughness_r hint_screen_texture repeat_disable repeat_enable source_color" }, .{ .kind = @enumFromInt(2), .words = "bool bvec2 bvec3 bvec4 float int isampler2D isampler2DArray isampler3D ivec2 ivec3 ivec4 mat2 mat3 mat4 sampler2D sampler2DArray sampler3D samplerCube samplerCubeArray uint usampler2D usampler2DArray usampler3D uvec2 uvec3 uvec4 vec2 vec3 vec4" }, .{ .kind = @enumFromInt(3), .words = "true false PI TAU E" } } },
     },
@@ -1832,6 +1892,7 @@ const gherkin_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "gherkin",
     .pool = &pool_docs,
     .aliases = &.{ "cucumber" },
+    .extensions = &.{ "feature" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(13), .words = "Feature Rule Background Scenario Examples Scenarios" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "Given When Then And But" } } },
@@ -1850,6 +1911,7 @@ const git_commit_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "git-commit",
     .pool = &pool_data,
     .aliases = &.{ "gitcommit" },
+    .filenames = &.{ "commit_editmsg", "merge_msg", "squash_msg", "tag_editmsg" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "modified renamed copied typechange" }, .{ .kind = @enumFromInt(14), .words = "new" }, .{ .kind = @enumFromInt(15), .words = "deleted" }, .{ .kind = @enumFromInt(16), .words = "both" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "feat fix chore docs refactor test ci build perf style revert" } } },
@@ -1870,6 +1932,7 @@ const git_rebase_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "git-rebase",
     .pool = &pool_data,
     .aliases = &.{ "gitrebase" },
+    .filenames = &.{ "git-rebase-todo" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "pick p reword r edit e squash s fixup f exec x break b drop d label l reset t merge m update-ref u" } } },
     },
@@ -1887,6 +1950,8 @@ const gitattributes_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "gitattributes",
     .pool = &pool_data,
     .aliases = &.{ "git-attributes" },
+    .filenames = &.{ ".gitattributes" },
+    .extensions = &.{ "gitattributes" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false auto lf crlf input" } } },
     },
@@ -1902,6 +1967,8 @@ const gitignore_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "gitignore",
     .pool = &pool_data,
     .aliases = &.{ "ignore", "dockerignore", "npmignore", "prettierignore", "eslintignore", "stylelintignore", "containerignore", "hgignore" },
+    .filenames = &.{ ".gitignore", ".dockerignore", ".npmignore", ".prettierignore", ".eslintignore", ".stylelintignore", ".containerignore", ".hgignore" },
+    .extensions = &.{ "gitignore", "dockerignore", "npmignore", "hgignore" },
     .code = "\x07\x01\x04\x01\x00\x01\x0a\x00\x01\x0b\x08\x01!\x05\x00\x1e\xbc\x06\x05\x00\x08\xcb\x06\x00\x00\x0b\x00\x01+\x00\x00\x0b\x08\x02*?\x00\x00\x0c\x08\x01/\x00\x07\x00\x01\x02\x03\x04\x05\x06",
 });
 
@@ -1913,6 +1980,7 @@ pub fn gitignore() *const engine.Grammar {
 const gleam_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "gleam",
     .pool = &pool_functional,
+    .extensions = &.{ "gleam" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as assert case const echo else fn if import let opaque panic pub todo type use" }, .{ .kind = @enumFromInt(2), .words = "BitArray Bool Float Int List Option Result String UtfCodepoint" }, .{ .kind = @enumFromInt(3), .words = "True False Ok Error Some None Nil" } } },
     },
@@ -1930,6 +1998,7 @@ const glsl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "glsl",
     .pool = &pool_systems,
     .aliases = &.{ "vert", "frag" },
+    .extensions = &.{ "glsl", "vert", "frag" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "attribute break buffer case centroid coherent const continue default discard do else flat for highp if in inout invariant layout lowp mediump noperspective out patch precise readonly restrict return sample shared smooth struct subroutine switch uniform varying volatile while writeonly" }, .{ .kind = @enumFromInt(2), .words = "void bool int uint float double vec2 vec3 vec4 dvec2 dvec3 dvec4 bvec2 bvec3 bvec4 ivec2 ivec3 ivec4 uvec2 uvec3 uvec4 mat2 mat3 mat4 mat2x2 mat2x3 mat2x4 mat3x2 mat3x3 mat3x4 mat4x2 mat4x3 mat4x4 atomic_uint sampler1D sampler2D sampler3D samplerCube sampler1DArray sampler2DArray samplerCubeArray sampler2DMS sampler2DMSArray samplerBuffer sampler2DRect sampler1DShadow sampler2DShadow samplerCubeShadow sampler1DArrayShadow sampler2DArrayShadow samplerCubeArrayShadow sampler2DRectShadow isampler1D isampler2D isampler3D isamplerCube isampler1DArray isampler2DArray isamplerCubeArray isampler2DMS isampler2DMSArray isamplerBuffer isampler2DRect usampler1D usampler2D usampler3D usamplerCube usampler1DArray usampler2DArray usamplerCubeArray usampler2DMS usampler2DMSArray usamplerBuffer usampler2DRect image1D image2D image3D imageCube image1DArray image2DArray imageCubeArray image2DMS image2DMSArray imageBuffer image2DRect iimage1D iimage2D iimage3D iimageCube iimage1DArray iimage2DArray iimageCubeArray iimage2DMS iimage2DMSArray iimageBuffer iimage2DRect uimage1D uimage2D uimage3D uimageCube uimage1DArray uimage2DArray uimageCubeArray uimage2DMS uimage2DMSArray uimageBuffer uimage2DRect" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
     },
@@ -1947,6 +2016,7 @@ pub fn glsl() *const engine.Grammar {
 const gn_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "gn",
     .pool = &pool_shell,
+    .extensions = &.{ "gn", "gni" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(8), .words = "action action_foreach assert bundle_data config copy create_bundle declare_args defined executable filter_exclude filter_include foreach forward_variables_from generated_file get_label_info get_path_info get_target_outputs getenv group import loadable_module not_needed pool print process_file_template read_file rebase_path rust_library rust_proc_macro set_default_toolchain set_defaults shared_library source_set split_list static_library string_join string_replace string_split target template tool toolchain toolchain_args write_file" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "else if" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
@@ -1966,6 +2036,7 @@ const go_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "go",
     .pool = &pool_systems,
     .aliases = &.{ "golang" },
+    .extensions = &.{ "go" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var" }, .{ .kind = @enumFromInt(2), .words = "any bool byte comparable complex64 complex128 error float32 float64 int int8 int16 int32 int64 rune string uint uint8 uint16 uint32 uint64 uintptr" }, .{ .kind = @enumFromInt(3), .words = "true false nil iota" } } },
     },
@@ -1991,6 +2062,7 @@ const graphql_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "graphql",
     .pool = &pool_data,
     .aliases = &.{ "gql" },
+    .extensions = &.{ "graphql", "gql" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "directive enum extend fragment implements input interface mutation on query repeatable scalar schema subscription type union" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(2), .words = "Boolean Float ID Int String" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
@@ -2011,6 +2083,8 @@ const groovy_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "groovy",
     .pool = &pool_app,
     .aliases = &.{ "gradle", "jenkinsfile" },
+    .filenames = &.{ "jenkinsfile", "jenkinsfile.*" },
+    .extensions = &.{ "groovy", "gradle" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "permits record sealed trait yield" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract as assert break case catch class const continue def default do else enum extends final finally for goto if implements import in instanceof interface native new non-sealed package private protected public return static strictfp super switch synchronized this throw throws transient try var volatile while" }, .{ .kind = @enumFromInt(2), .words = "boolean byte char double float int long short void Boolean Byte Character Double Float Integer Long Short String Object List Map Set Closure Range" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
@@ -2034,6 +2108,7 @@ pub fn groovy() *const engine.Grammar {
 const hack_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "hack",
     .pool = &pool_app,
+    .extensions = &.{ "hack", "hhi" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract as async attribute await break case catch category children class clone concurrent const continue ctx default do echo else elseif enum extends final finally for foreach function if implements inout instanceof insteadof interface is list match namespace new newtype parent print private protected public readonly reify require require_once return self shape static super switch this throw trait try tuple type unset use using var while xhp yield" }, .{ .kind = @enumFromInt(2), .words = "arraykey bool classname dict dynamic float int keyset mixed nonnull noreturn nothing num resource string vec void Awaitable Vector Map Set Pair" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -2055,6 +2130,7 @@ pub fn hack() *const engine.Grammar {
 const haml_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "haml",
     .pool = &pool_web,
+    .extensions = &.{ "haml" },
     .code = ""
         ++ "\x1c\x07\x05\x01P\xd7\x09\x05\x01P\xfe\x09\x05\x01Q\x10\x0a\x05\x015\x1a\x0a\x05\x09\x01\x01T&\x0a\x05\x09\x01\x01U2\x0a\x00\x09\x01\x05\x0c\x00\x01(\x05\x01W>\x0a\x00\x09\x01\x05\x06\x08\x01\x5c\x05\x00Df\x0a\x05\x00#\xb3\x0a\x05\x00U2\x0a\x05\x00\x06\xd0\x0a\x00\x08\x02\x02\x0c\x08\x01(\x05\x00\x1d\xed\x0a\x00\x00\x0c\x08\x03<"
         ++ ">/\x00\x08\x01\x05\x0c\x00\x01(\x05\x00Y\x0a\x0b\x05\x08\x01\x05\x0d,\x0b\x00\x08\x03\x00\x0c\x08\x01)\x05\x08\x01\x03\x16/\x0b\x00\x08\x01\x04\x0b\x08\x01=\x00\x08\x06\x06\x02\x05\x08\x01\x22\x03\x08\x01\x02'\x05\x06\x02\x08\x01\x02\x00\x05\x08\x01\x02[9\x0b\x00\x08\x03\x00\x05\x08\x01\x22\x05\x00D\x84\x0b\x01\x0b\x00\x01\x02\x03\x04\x05\x06\x07"
@@ -2070,6 +2146,7 @@ const handlebars_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "handlebars",
     .pool = &pool_web,
     .aliases = &.{ "hbs", "mustache" },
+    .extensions = &.{ "hbs", "handlebars", "mustache" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "if unless each with else lookup log inline" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "if unless each with else as lookup log this" }, .{ .kind = @enumFromInt(3), .words = "true false null undefined" } } },
@@ -2098,6 +2175,7 @@ const haskell_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "haskell",
     .pool = &pool_functional,
     .aliases = &.{ "hs" },
+    .extensions = &.{ "hs", "lhs" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as case class data default deriving do else forall foreign hiding if import in infix infixl infixr instance let mdo module newtype of proc qualified rec then type where" }, .{ .kind = @enumFromInt(2), .words = "Bool Char Double Either Float Int Integer IO Maybe Ordering Rational String Word Void Functor Applicative Monad Semigroup Monoid Foldable Traversable Eq Ord Show Read Enum Bounded Num Integral Fractional Floating" }, .{ .kind = @enumFromInt(3), .words = "True False Nothing Just Left Right LT EQ GT otherwise" } } },
     },
@@ -2115,6 +2193,7 @@ const haxe_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "haxe",
     .pool = &pool_app,
     .aliases = &.{ "hx" },
+    .extensions = &.{ "hx" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract break case cast catch class continue default do dynamic else enum extends extern final for function if implements import in inline interface macro new operator overload override package private public return static switch this throw try typedef untyped using var while" }, .{ .kind = @enumFromInt(2), .words = "Any Array Bool Class Dynamic Enum Float Int Iterable Iterator Map Null Single String UInt Void" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false null" } } },
@@ -2139,6 +2218,7 @@ const hcl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "hcl",
     .pool = &pool_data,
     .aliases = &.{ "terraform", "tf", "tfvars", "tofu" },
+    .extensions = &.{ "hcl", "tf", "tfvars", "tofu" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "check data dynamic else endfor endif for if in import locals module moved output provider removed resource terraform variable" }, .{ .kind = @enumFromInt(2), .words = "any bool list map number object set string tuple" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -2157,6 +2237,7 @@ const hlsl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "hlsl",
     .pool = &pool_systems,
     .aliases = &.{ "fx", "hlsli" },
+    .extensions = &.{ "hlsl", "hlsli", "fx", "fxh" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "binormal blendindices blendweight color depth fog normal position positiont psize tangent tessfactor texcoord vface vpos" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "asm asm_fragment break case cbuffer centroid class column_major compile compile_fragment const continue default discard do else export extern for fxgroup groupshared if in inline inout interface line lineadj linear namespace nointerpolation noperspective out packoffset pass pixelfragment point precise register return row_major sample shared snorm stateblock stateblock_state static struct switch tbuffer technique technique10 technique11 template this triangle triangleadj typedef uniform unorm unsigned vertexfragment volatile while" }, .{ .kind = @enumFromInt(2), .words = "void bool int uint dword half float double min16float min10float min16int min12int min16uint int16_t int32_t int64_t uint16_t uint32_t uint64_t float16_t float32_t float64_t string vector matrix Buffer RWBuffer ByteAddressBuffer RWByteAddressBuffer StructuredBuffer RWStructuredBuffer AppendStructuredBuffer ConsumeStructuredBuffer ConstantBuffer Texture1D Texture1DArray Texture2D Texture2DArray Texture2DMS Texture2DMSArray Texture3D TextureCube TextureCubeArray RWTexture1D RWTexture1DArray RWTexture2D RWTexture2DArray RWTexture3D FeedbackTexture2D FeedbackTexture2DArray SamplerState SamplerComparisonState sampler sampler1D sampler2D sampler3D samplerCUBE InputPatch OutputPatch PointStream LineStream TriangleStream RaytracingAccelerationStructure RayQuery BuiltInTriangleIntersectionAttributes bool1 bool1x1 bool1x2 bool1x3 bool1x4 bool2 bool2x1 bool2x2 bool2x3 bool2x4 bool3 bool3x1 bool3x2 bool3x3 bool3x4 bool4 bool4x1 bool4x2 bool4x3 bool4x4 int1 int1x1 int1x2 int1x3 int1x4 int2 int2x1 int2x2 int2x3 int2x4 int3 int3x1 int3x2 int3x3 int3x4 int4 int4x1 int4x2 int4x3 int4x4 uint1 uint1x1 uint1x2 uint1x3 uint1x4 uint2 uint2x1 uint2x2 uint2x3 uint2x4 uint3 uint3x1 uint3x2 uint3x3 uint3x4 uint4 uint4x1 uint4x2 uint4x3 uint4x4 half1 half1x1 half1x2 half1x3 half1x4 half2 half2x1 half2x2 half2x3 half2x4 half3 half3x1 half3x2 half3x3 half3x4 half4 half4x1 half4x2 half4x3 half4x4 float1 float1x1 float1x2 float1x3 float1x4 float2 float2x1 float2x2 float2x3 float2x4 float3 float3x1 float3x2 float3x3 float3x4 float4 float4x1 float4x2 float4x3 float4x4 double1 double1x1 double1x2 double1x3 double1x4 double2 double2x1 double2x2 double2x3 double2x4 double3 double3x1 double3x2 double3x3 double3x4 double4 double4x1 double4x2 double4x3 double4x4 min16float2 min16float3 min16float4 min10float2 min10float3 min10float4 min16int2 min16int3 min16int4 min12int2 min12int3 min12int4 min16uint2 min16uint3 min16uint4 float16_t2 float16_t3 float16_t4 int16_t2 int16_t3 int16_t4 uint16_t2 uint16_t3 uint16_t4" }, .{ .kind = @enumFromInt(3), .words = "true false NULL" } } },
@@ -2177,6 +2258,7 @@ const html_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "html",
     .pool = &pool_web,
     .aliases = &.{ "htm", "xhtml" },
+    .extensions = &.{ "html", "htm" },
     .code = ""
         ++ "5\x16\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x00\x08\x01\x07\x01\x05\x02\x1b\x1c\x17"
         ++ "\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x01\x08\x02\x08\x08!!\xff\x0a\x00\x08\x01\x09\x0b\x08\x01=\x03\x08\x03\x00\x22\x05\x04\x03\x08"
@@ -2195,6 +2277,7 @@ pub fn html() *const engine.Grammar {
 const http_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "http",
     .pool = &pool_shell,
+    .extensions = &.{ "http" },
     .code = ""
         ++ "\x0e\x07\x00\x00\x00\x08\x03\x0d\x20\x09\x04\x01\x00\x03\x89\x02\x8a\x05\x09\x01\x02\x05>\x0d\x05\x09\x01\x03QU\x0d\x05\x09\x01\x01R}\x0d\x05\x09\x01\x01S\x8b\x0d\x00\x00\x00\x08\x01\x0d\x05\x00U\x95\x0d\x05\x00=\xa1\x0d\x04\x09\x01\x00\x00\x01\x89\x04\x09\x01\x05\x00\x02\x02\x8a\x05\x09\x01\x04V\xad\x0d\x05\x01\x01\xbe\x0d\x05\x00\x01\xc7\x0d\x00\x06\x00"
         ++ "\x01\x02\x03\x04\x05\x06\x05\x01\x03\x03\x06\x07\x08\x06\x05\x01\x00\x02\x06\x07\x04\x01\x06\x05\x06\x09\x0a\x0b\x0c\x06\x05\x01\x03\x02\x06\x07\x04\x01\x03\x01\x06\x00\x03\x06\x09\x0d",
@@ -2208,6 +2291,7 @@ pub fn http() *const engine.Grammar {
 const hurl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "hurl",
     .pool = &pool_shell,
+    .extensions = &.{ "hurl" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(13), .words = "Query QueryStringParams Form FormParams Multipart MultipartFormData Cookies Options BasicAuth" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "GET POST PUT PATCH DELETE HEAD OPTIONS CONNECT TRACE" } } },
@@ -2229,6 +2313,8 @@ const ini_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "ini",
     .pool = &pool_data,
     .aliases = &.{ "conf", "cfg", "properties", "editorconfig", "gitconfig", "gitmodules", "dosini", "systemd", "desktop", "reg" },
+    .filenames = &.{ ".editorconfig", ".gitconfig", ".gitmodules" },
+    .extensions = &.{ "ini", "conf", "cfg", "properties", "service", "timer", "socket", "desktop", "reg" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false yes no on off" } } },
     },
@@ -2243,6 +2329,7 @@ pub fn ini() *const engine.Grammar {
 const jai_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "jai",
     .pool = &pool_systems,
+    .extensions = &.{ "jai" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "if ifx then else case for while break continue remove return defer using cast xx struct union enum enum_flags inline no_inline push_context operator size_of type_of type_info initializer_of code_of is_constant context it it_index interface soa aos" }, .{ .kind = @enumFromInt(2), .words = "void bool int s8 s16 s32 s64 u8 u16 u32 u64 float float32 float64 string Any Type Code Source_Code_Location Context Allocator" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -2261,6 +2348,7 @@ pub fn jai() *const engine.Grammar {
 const java_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "java",
     .pool = &pool_app,
+    .extensions = &.{ "java" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "exports module open opens permits record requires sealed to transitive uses var when with yield" } } },
         .{ .fold_case = false, .base = 4, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract assert break case catch class const continue default do else enum extends final finally for goto if implements import instanceof interface native new non-sealed package private protected public return static strictfp super switch synchronized this throw throws transient try volatile while" }, .{ .kind = @enumFromInt(2), .words = "boolean byte char double float int long short void Boolean Byte Character Double Float Integer Long Short String Object List Map Set Optional" } } },
@@ -2285,6 +2373,7 @@ const jinja_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "jinja",
     .pool = &pool_web,
     .aliases = &.{ "jinja2", "j2" },
+    .extensions = &.{ "j2", "jinja", "jinja2" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and as autoescape block break call context continue defined do elif else endautoescape endblock endcall endfilter endfor endif endmacro endraw endset endtrans endwith extends filter for from if ignore import in include is loop macro missing not or pluralize raw recursive required scoped self set super trans undefined with without" }, .{ .kind = @enumFromInt(3), .words = "True False None true false none" } } },
     },
@@ -2309,6 +2398,7 @@ pub fn jinja() *const engine.Grammar {
 const jq_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "jq",
     .pool = &pool_data,
+    .extensions = &.{ "jq" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "def as if then elif else end try catch reduce foreach import include module label break and or not empty" }, .{ .kind = @enumFromInt(3), .words = "true false null" }, .{ .kind = @enumFromInt(8), .words = "map map_values select keys keys_unsorted values length utf8bytelength has in contains inside to_entries from_entries with_entries group_by sort sort_by unique unique_by reverse flatten join split test match capture scan sub gsub tostring tonumber tojson fromjson type error debug env input inputs range first last nth limit isempty all any add min max min_by max_by floor ceil round sqrt abs ascii_downcase ascii_upcase ltrimstr rtrimstr startswith endswith indices index rindex paths leaf_paths getpath setpath delpaths del pick walk recurse transpose combinations explode implode booleans numbers strings arrays objects iterables scalars nulls normals finites infinite nan isinfinite isnan isfinite isnormal now todate fromdate strftime strptime mktime gmtime localtime builtins format halt halt_error" } } },
     },
@@ -2327,6 +2417,7 @@ const js_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "js",
     .pool = &pool_js,
     .aliases = &.{ "javascript", "mjs", "cjs" },
+    .extensions = &.{ "js", "mjs", "cjs" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "from get of set" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as async" } } },
@@ -2365,6 +2456,8 @@ const json_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "json",
     .pool = &pool_json,
     .aliases = &.{ "jsonc", "json5", "jsonl", "ndjson" },
+    .filenames = &.{ "flake.lock", "composer.lock" },
+    .extensions = &.{ "json", "jsonc", "json5" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false null Infinity NaN" } } },
     },
@@ -2383,6 +2476,7 @@ const jsonnet_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "jsonnet",
     .pool = &pool_data,
     .aliases = &.{ "libsonnet" },
+    .extensions = &.{ "jsonnet", "libsonnet" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "assert else error for function if import importbin importstr in local self super tailstrict then" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -2399,6 +2493,7 @@ pub fn jsonnet() *const engine.Grammar {
 const jsx_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "jsx",
     .pool = &pool_js,
+    .extensions = &.{ "jsx" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "from get of set" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as async" } } },
@@ -2441,6 +2536,7 @@ const julia_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "julia",
     .pool = &pool_scripting,
     .aliases = &.{ "jl" },
+    .extensions = &.{ "jl" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract baremodule begin break catch const continue do else elseif end export finally for function global if import in isa let local macro module mutable outer primitive quote return struct try type using where while" }, .{ .kind = @enumFromInt(2), .words = "Any Bool Char Float16 Float32 Float64 Int Int8 Int16 Int32 Int64 Int128 UInt UInt8 UInt16 UInt32 UInt64 UInt128 BigInt BigFloat Complex Rational String SubString Symbol Regex Vector Matrix Array Dict Set Tuple NamedTuple Pair Nothing Missing Number Real Integer AbstractFloat AbstractString AbstractArray Union Type Function Module" }, .{ .kind = @enumFromInt(3), .words = "true false nothing missing NaN Inf im pi" } } },
     },
@@ -2461,6 +2557,8 @@ const just_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "just",
     .pool = &pool_shell,
     .aliases = &.{ "justfile" },
+    .filenames = &.{ "justfile", ".justfile", "justfile.*" },
+    .extensions = &.{ "just" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "set alias export unexport import mod" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "if else and or" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
@@ -2483,6 +2581,7 @@ pub fn just() *const engine.Grammar {
 const kdl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "kdl",
     .pool = &pool_data,
+    .extensions = &.{ "kdl" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(4), .words = "inf -inf nan" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false null" } } },
@@ -2504,6 +2603,7 @@ const kt_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "kt",
     .pool = &pool_app,
     .aliases = &.{ "kotlin", "kts" },
+    .extensions = &.{ "kt", "kts" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "actual annotation by companion const constructor crossinline data delegate dynamic enum expect external final get import infix init inline inner internal lateinit noinline open operator out override private protected public reified sealed set suspend tailrec vararg where" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract as break catch class continue do else finally for fun if in interface is object package return super this throw try typealias val var when while" }, .{ .kind = @enumFromInt(2), .words = "Any Boolean Byte Char Double Float Int Long Nothing Number Short String Unit Array List MutableList Map MutableMap Set Pair Result" } } },
@@ -2531,6 +2631,7 @@ const kusto_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "kusto",
     .pool = &pool_data,
     .aliases = &.{ "kql" },
+    .extensions = &.{ "kql", "kusto" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(4), .words = "d day days h hr hour hours m min minute minutes s sec second seconds ms millisecond milliseconds us microsecond microseconds ns nanosecond nanoseconds tick ticks" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "make-series mv-apply mv-expand parse-where project-away project-keep project-rename project-reorder sample-distinct top-hitters top-nested" } } },
@@ -2551,6 +2652,7 @@ const lean_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "lean",
     .pool = &pool_functional,
     .aliases = &.{ "lean4" },
+    .extensions = &.{ "lean" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abbrev attribute axiom by calc class coinductive def deriving do else end example extends for fun have if import in inductive infix infixl infixr instance lemma let macro match mutual namespace noncomputable notation open partial postfix prefix private protected rec return section set_option show structure syntax tactic theorem try universe variable where with" }, .{ .kind = @enumFromInt(2), .words = "Bool Char Float Int IO List Nat Option Prop Result Sort String Subtype Type Unit UInt8 UInt16 UInt32 UInt64 USize Fin Array Except StateM" }, .{ .kind = @enumFromInt(3), .words = "true false none some ok error sorry trivial rfl" } } },
     },
@@ -2571,6 +2673,7 @@ const lineform_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "lineform",
     .pool = &pool_docs,
     .aliases = &.{ "lf" },
+    .extensions = &.{ "lf", "lineform" },
     .tables = &.{
         .{ .fold_case = false, .base = 6, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "row col grid group auto manual lanes lane stack sequence dim note mark phase alt else loop opt" }, .{ .kind = @enumFromInt(2), .words = "box plate store bus chip circle start end diamond cards label bar region record packet" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "variant theme accent projection port_labels style layer step" } } },
@@ -2595,6 +2698,7 @@ pub fn lineform() *const engine.Grammar {
 const liquid_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "liquid",
     .pool = &pool_web,
+    .extensions = &.{ "liquid" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and as assign break by capture case cols comment contains continue cycle decrement doc echo else elsif endcapture endcase endcomment enddoc endfor endform endif endjavascript endpaginate endraw endschema endstyle endtablerow endunless for form if in include increment javascript layout limit liquid offset or paginate raw render reversed schema section sections style tablerow unless when with" }, .{ .kind = @enumFromInt(3), .words = "true false nil null empty blank" } } },
     },
@@ -2619,6 +2723,7 @@ const lisp_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "lisp",
     .pool = &pool_functional,
     .aliases = &.{ "common-lisp", "cl", "el", "elisp" },
+    .extensions = &.{ "lisp", "lsp", "cl", "el" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "optional rest key body allow-other-keys aux whole environment" } } },
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "defun defmacro defvar defparameter defconstant defstruct defclass defgeneric defmethod defpackage in-package lambda let let* flet labels macrolet if when unless cond case ecase typecase progn prog1 prog2 block return return-from tagbody go loop do do* dolist dotimes setq setf psetf quote function values multiple-value-bind handler-case unwind-protect eval-when declare require provide" }, .{ .kind = @enumFromInt(3), .words = "t nil" } } },
@@ -2638,6 +2743,7 @@ const llvm_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "llvm",
     .pool = &pool_systems,
     .aliases = &.{ "ll", "llvm-ir" },
+    .extensions = &.{ "ll" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "define declare target datalayout triple source_filename attributes type opaque global constant private internal available_externally linkonce weak common appending extern_weak linkonce_odr weak_odr external dso_local dso_preemptable unnamed_addr local_unnamed_addr comdat module asm section align gc prefix prologue personality alias ifunc addrspace thread_local localdynamic initialexec localexec dllexport dllimport default hidden protected ccc fastcc coldcc tailcc swiftcc swifttailcc ghccc anyregcc preserve_mostcc preserve_allcc win64cc x86_64_sysvcc distinct vscale add fadd sub fsub mul fmul udiv sdiv fdiv urem srem frem fneg shl lshr ashr and or xor alloca load store getelementptr trunc zext sext fptrunc fpext fptoui fptosi uitofp sitofp ptrtoint inttoptr bitcast addrspacecast icmp fcmp phi select freeze call invoke callbr tail musttail notail ret br switch indirectbr resume catchswitch catchret cleanupret unreachable landingpad catchpad cleanuppad extractelement insertelement shufflevector extractvalue insertvalue fence cmpxchg atomicrmw va_arg to nsw nuw exact disjoint inbounds inrange volatile atomic syncscope unordered monotonic acquire release acq_rel seq_cst nounwind readonly readnone writeonly argmemonly inaccessiblememonly inaccessiblemem_or_argmemonly willreturn nosync nofree norecurse nocallback nocapture nonnull noundef dereferenceable zeroext signext inreg byval byref preallocated inalloca sret noalias returned swiftself swifterror immarg dead_on_unwind mustprogress optnone optsize minsize alwaysinline noinline inlinehint cold hot uwtable ssp sspreq sspstrong safestack memory fast nnan ninf nsz arcp contract afn reassoc eq ne ugt uge ult ule sgt sge slt sle oeq ogt oge olt ole one ord ueq une uno cleanup catch filter xchg nand max min umax umin fmax fmin sideeffect alignstack inteldialect any exactmatch largest noduplicates samesize" }, .{ .kind = @enumFromInt(2), .words = "void ptr half bfloat float double fp128 x86_fp80 ppc_fp128 label token metadata x86_mmx x86_amx" }, .{ .kind = @enumFromInt(3), .words = "true false null none undef poison zeroinitializer" }, .{ .kind = @enumFromInt(11), .words = "x" } } },
     },
@@ -2655,6 +2761,7 @@ const log_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "log",
     .pool = &pool_shell,
     .aliases = &.{ "logs" },
+    .extensions = &.{ "log" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "WRN" }, .{ .kind = @enumFromInt(7), .words = "DBG TRC VRB" }, .{ .kind = @enumFromInt(14), .words = "INF" }, .{ .kind = @enumFromInt(16), .words = "FTL PNC" } } },
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "warn warning deprecated true false null nil" }, .{ .kind = @enumFromInt(7), .words = "debug trace verbose" }, .{ .kind = @enumFromInt(14), .words = "info ok success passed" }, .{ .kind = @enumFromInt(16), .words = "error err fatal panic crit critical alert emerg fail failed" } } },
@@ -2672,6 +2779,7 @@ pub fn log() *const engine.Grammar {
 const lua_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "lua",
     .pool = &pool_scripting,
+    .extensions = &.{ "lua" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and break do else elseif end for function goto if in local not or repeat return then until while" }, .{ .kind = @enumFromInt(3), .words = "true false nil" } } },
     },
@@ -2689,6 +2797,7 @@ pub fn lua() *const engine.Grammar {
 const luau_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "luau",
     .pool = &pool_scripting,
+    .extensions = &.{ "luau" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and break continue do else elseif end export for function if in local not or repeat return then type typeof until while" }, .{ .kind = @enumFromInt(2), .words = "any boolean buffer never number string thread unknown userdata vector" }, .{ .kind = @enumFromInt(3), .words = "true false nil" } } },
     },
@@ -2709,6 +2818,8 @@ const make_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "make",
     .pool = &pool_shell,
     .aliases = &.{ "makefile", "mk" },
+    .filenames = &.{ "makefile", "makefile.*", "gnumakefile", "gnumakefile.*" },
+    .extensions = &.{ "mk", "mak" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "endef else endif ifdef ifeq ifndef ifneq include sinclude vpath .PHONY" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "define export override undefine unexport" } } },
@@ -2731,6 +2842,7 @@ const matlab_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "matlab",
     .pool = &pool_scripting,
     .aliases = &.{ "octave" },
+    .extensions = &.{ "m" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "arguments break case catch classdef continue else elseif end enumeration events for function global if methods otherwise parfor persistent properties return spmd switch try while" }, .{ .kind = @enumFromInt(2), .words = "double single int8 int16 int32 int64 uint8 uint16 uint32 uint64 logical char string cell struct table categorical function_handle" }, .{ .kind = @enumFromInt(3), .words = "true false pi inf Inf nan NaN eps i j" } } },
     },
@@ -2748,6 +2860,7 @@ const md_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "md",
     .pool = &pool_docs,
     .aliases = &.{ "markdown" },
+    .extensions = &.{ "md", "markdown" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abbr address area article aside audio base bdi bdo blockquote body br button canvas caption center cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hgroup hr html iframe img input ins kbd label legend li link main map mark math menu meter nav noscript object ol optgroup option output param picture pre progress rp rt ruby samp script search section select slot small source span strong style sub summary sup svg table tbody td template textarea tfoot th thead time title tr track ul var video wbr" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "a b i p q s u" } } },
@@ -2766,6 +2879,7 @@ pub fn md() *const engine.Grammar {
 const mdx_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "mdx",
     .pool = &pool_docs,
+    .extensions = &.{ "mdx" },
     .code = ""
         ++ "/\x09\x05\x00\x02\x0e\x0f\x05\x01<J\x0f\x05\x01>\x94\x0f\x05\x01hy\x10\x00\x08\x01\x01\x00\x00\x02FG\x00\x08\x01\x01\x00\x08\x01\x20\x05\x00,\xc3\x0a\x05\x00H\xd1\x0a\x05\x00I\x09\x0b\x05\x08\x01\x02J\x13\x0b\x00\x08\x01\x02\x0b\x0c\x03-*+9\x05\x08\x01\x02\x164\x0b\x05\x08\x01\x02\x11@\x0b\x04\x00\x01O2\x05\x00\x17\xe8\x11"
         ++ "\x00\x00\x0c\x00\x02gh\x00\x08\x02\x04\x0c\x04\x01Pj\x00\x0e\x1d\x02\x03\x0c\x0c\x01<j\x05\x08\x02\x03\x17\x0c\x12\x05\x00$2\x12\x05\x00P7\x0d\x00\x00\x00\x0c\x01\x5cQ\x05\x00\x1c\x83\x03\x05\x00'E\x0d\x05\x00\x06X\x0d\x05\x00\x06\xa8\x0d\x05\x00=\xd4\x0d\x05\x06\x1d\x07\x00\x0e\x05\x06\x1d\x07N\x0e\x05\x00\x06\x84\x0e\x05\x06\x1d\x06"
@@ -2783,6 +2897,7 @@ const mermaid_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "mermaid",
     .pool = &pool_docs,
     .aliases = &.{ "mmd" },
+    .extensions = &.{ "mermaid", "mmd" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(13), .words = "graph flowchart sequenceDiagram classDiagram stateDiagram stateDiagram-v2 erDiagram gantt pie gitGraph journey mindmap timeline quadrantChart xychart-beta block-beta sankey-beta C4Context C4Container C4Component" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "subgraph end direction participant actor activate deactivate note loop alt else opt par and critical break rect state class style classDef linkStyle click title section dateFormat axisFormat accTitle accDescr TB TD BT RL LR over left right of as" } } },
@@ -2800,6 +2915,8 @@ pub fn mermaid() *const engine.Grammar {
 const meson_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "meson",
     .pool = &pool_shell,
+    .filenames = &.{ "meson.build", "meson.options", "meson_options.txt" },
+    .extensions = &.{ "meson" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and break continue elif else endforeach endif foreach if in not or" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
     },
@@ -2816,6 +2933,7 @@ pub fn meson() *const engine.Grammar {
 const mojo_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "mojo",
     .pool = &pool_scripting,
+    .extensions = &.{ "mojo" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "alias and as assert async await borrowed break capturing class comptime continue def del elif else except finally fn for from global if import in inout is lambda let match mut nonlocal not or out owned pass raise raises read ref return struct trait try var while with yield" }, .{ .kind = @enumFromInt(2), .words = "Bool Int Int8 Int16 Int32 Int64 UInt UInt8 UInt16 UInt32 UInt64 Float16 Float32 Float64 SIMD DType String StringLiteral List Dict Set Tuple Optional Variant Pointer UnsafePointer OwnedPointer Arc AnyType Copyable Movable" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "True False None" } } },
@@ -2838,6 +2956,7 @@ const moonbit_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "moonbit",
     .pool = &pool_functional,
     .aliases = &.{ "mbt" },
+    .extensions = &.{ "mbt", "mbti" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "all and extenum first fnalias letrec lexmatch lexscan longest nobreak nocancel not open or proof_assert proof_let readonly traitalias typealias using" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as async break catch const continue declare defer else enum errdefer extend extern fn for guard if impl import in is let loop match noraise package priv pub raise return struct suberror test trait try type where while with" }, .{ .kind = @enumFromInt(2), .words = "Array BigInt Bool Byte Bytes BytesView Char Compare Debug Default Double Eq Error FixedArray Float Hash Int Int32 Int64 Iter Json Map Option Ref Result Self Show String StringView UInt UInt32 UInt64 Unit" } } },
@@ -2865,6 +2984,7 @@ pub fn moonbit() *const engine.Grammar {
 const move_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "move",
     .pool = &pool_app,
+    .extensions = &.{ "move" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abort acquires as break const continue copy drop else entry enum friend fun has if in key let loop match module move native package phantom public return script spec store struct use while" }, .{ .kind = @enumFromInt(2), .words = "bool u8 u16 u32 u64 u128 u256 address signer vector String Option" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "mut" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
@@ -2887,6 +3007,8 @@ const nginx_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "nginx",
     .pool = &pool_data,
     .aliases = &.{ "nginxconf" },
+    .filenames = &.{ "nginx.conf" },
+    .extensions = &.{ "nginx" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "access_log add_header alias auth_basic autoindex client_max_body_size default_type deny error_log error_page events expires fastcgi_pass fastcgi_param gzip gzip_types http if include index keepalive_timeout limit_req limit_req_zone listen location log_format map pid proxy_buffering proxy_cache proxy_http_version proxy_pass proxy_read_timeout proxy_redirect proxy_set_header return rewrite root sendfile server server_name set ssl_certificate ssl_certificate_key ssl_ciphers ssl_protocols tcp_nodelay tcp_nopush try_files types upstream user worker_connections worker_processes" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "on off permanent redirect last break" } } },
@@ -2904,6 +3026,7 @@ pub fn nginx() *const engine.Grammar {
 const nim_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "nim",
     .pool = &pool_systems,
+    .extensions = &.{ "nim", "nims", "nimble" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(2), .words = "int int8 int16 int32 int64 uint uint8 uint16 uint32 uint64 float float32 float64 bool char string cstring seq array openArray varargs set range pointer void auto any untyped typed Natural Positive Ordinal byte BiggestInt BiggestFloat Rune RootObj RootRef Exception Defect ValueError IOError KeyError IndexDefect RangeDefect Option Result Table" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "addr and as asm bind block break case cast concept const continue converter defer discard distinct div do elif else end enum except export finally for from func if import in include interface is isnot iterator let macro method mixin mod not notin object of or out proc ptr raise ref return shl shr static template try tuple type using var when while xor yield" } } },
@@ -2929,6 +3052,7 @@ pub fn nim() *const engine.Grammar {
 const nix_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "nix",
     .pool = &pool_scripting,
+    .extensions = &.{ "nix" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "assert else if import in inherit let or rec then with" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -2947,6 +3071,7 @@ const nu_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "nu",
     .pool = &pool_shell,
     .aliases = &.{ "nushell" },
+    .extensions = &.{ "nu" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "alias and as break catch const continue def do else error export export-env extern for has hide hide-env if in let like loop match module mut not not-has not-in not-like or overlay return source source-env try use where while xor" }, .{ .kind = @enumFromInt(2), .words = "any binary bool cell-path closure datetime directory duration filepath filesize float glob int list nothing number oneof path range record string table" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -2966,6 +3091,7 @@ const nunjucks_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "nunjucks",
     .pool = &pool_web,
     .aliases = &.{ "njk" },
+    .extensions = &.{ "njk", "nunjucks" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and as asyncAll asyncEach block call context defined elif else endall endblock endcall endeach endfilter endfor endif endmacro endraw endset endverbatim extends filter for from if ignore import in is loop macro missing not or raw set super undefined verbatim with without" }, .{ .kind = @enumFromInt(3), .words = "true false null none" } } },
     },
@@ -2990,6 +3116,7 @@ const objc_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "objc",
     .pool = &pool_systems,
     .aliases = &.{ "objective-c", "obj-c" },
+    .extensions = &.{ "objc" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "alignas alignof auto break case const constexpr continue default do else enum extern for goto if inline register restrict return sizeof static static_assert struct switch thread_local typedef typeof union volatile while self super inout bycopy byref oneway atomic nonatomic readonly readwrite unsafe_unretained nullable nonnull null_unspecified null_resettable _Nullable _Nonnull _Null_unspecified __strong __weak __unsafe_unretained __autoreleasing __block __kindof __covariant __contravariant" }, .{ .kind = @enumFromInt(2), .words = "bool char double float int long short signed unsigned void size_t ssize_t ptrdiff_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t FILE id Class SEL IMP BOOL instancetype NSInteger NSUInteger CGFloat NSString NSMutableString NSArray NSMutableArray NSDictionary NSMutableDictionary NSSet NSNumber NSData NSDate NSError NSObject NSValue NSURL NSRange CGRect CGPoint CGSize" }, .{ .kind = @enumFromInt(3), .words = "true false NULL nullptr nil Nil YES NO TRUE FALSE" } } },
     },
@@ -3011,6 +3138,7 @@ const objcpp_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "objcpp",
     .pool = &pool_systems,
     .aliases = &.{ "objective-c++", "objective-cpp", "obj-c++", "mm" },
+    .extensions = &.{ "mm" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "final import module override" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "alignas alignof and and_eq asm auto bitand bitor break case catch class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do dynamic_cast else enum explicit export extern for friend goto if inline mutable namespace new noexcept not not_eq operator or or_eq private protected public register reinterpret_cast requires return sizeof static static_assert static_cast struct switch template this thread_local throw try typedef typeid typename union using virtual volatile while xor xor_eq self super inout bycopy byref oneway atomic nonatomic readonly readwrite unsafe_unretained nullable nonnull null_unspecified null_resettable _Nullable _Nonnull _Null_unspecified __strong __weak __unsafe_unretained __autoreleasing __block __kindof __covariant __contravariant" }, .{ .kind = @enumFromInt(2), .words = "bool char char8_t char16_t char32_t double float int long short signed unsigned void wchar_t size_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t std string string_view vector map unordered_map optional variant span unique_ptr shared_ptr id Class SEL IMP BOOL instancetype NSInteger NSUInteger CGFloat NSString NSMutableString NSArray NSMutableArray NSDictionary NSMutableDictionary NSSet NSNumber NSData NSDate NSError NSObject NSValue NSURL NSRange CGRect CGPoint CGSize" }, .{ .kind = @enumFromInt(3), .words = "true false NULL nullptr nil Nil YES NO TRUE FALSE" } } },
@@ -3034,6 +3162,7 @@ const ocaml_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "ocaml",
     .pool = &pool_functional,
     .aliases = &.{ "ml", "mli" },
+    .extensions = &.{ "ml", "mli" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and as assert asr begin class constraint do done downto else end exception external for fun function functor if in include inherit initializer land lazy let lor lsl lsr lxor match method mod module mutable new nonrec object of open or private rec sig struct then to try type val virtual when while with" }, .{ .kind = @enumFromInt(2), .words = "int float bool char string bytes unit list array option result exn ref seq format" }, .{ .kind = @enumFromInt(3), .words = "true false None Some Ok Error" } } },
     },
@@ -3051,6 +3180,7 @@ pub fn ocaml() *const engine.Grammar {
 const odin_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "odin",
     .pool = &pool_systems,
+    .extensions = &.{ "odin" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "asm auto_cast bit_field bit_set break case cast context continue defer distinct do dynamic else enum fallthrough for foreign if import in map matrix not_in or_break or_continue or_else or_return package proc return struct switch transmute union using when where size_of align_of offset_of type_of type_info_of" }, .{ .kind = @enumFromInt(2), .words = "any b8 b16 b32 b64 bool byte complex32 complex64 complex128 cstring f16 f16be f16le f32 f32be f32le f64 f64be f64le i8 i16 i16be i16le i32 i32be i32le i64 i64be i64le i128 i128be i128le int quaternion64 quaternion128 quaternion256 rawptr rune string typeid u8 u16 u16be u16le u32 u32be u32le u64 u64be u64le u128 u128be u128le uint uintptr" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false nil" } } },
@@ -3072,6 +3202,7 @@ const openscad_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "openscad",
     .pool = &pool_systems,
     .aliases = &.{ "scad" },
+    .extensions = &.{ "scad" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "assert each echo else for function if include intersection_for let module use" }, .{ .kind = @enumFromInt(3), .words = "true false undef PI" } } },
     },
@@ -3088,6 +3219,7 @@ pub fn openscad() *const engine.Grammar {
 const org_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "org",
     .pool = &pool_docs,
+    .extensions = &.{ "org" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "TODO DONE NEXT WAITING CANCELLED STARTED HOLD" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "SCHEDULED DEADLINE CLOSED" } } },
@@ -3108,6 +3240,7 @@ const pascal_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "pascal",
     .pool = &pool_systems,
     .aliases = &.{ "pas", "delphi", "dpr" },
+    .extensions = &.{ "pas", "pp", "dpr", "inc" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and array as asm begin case class const constructor destructor dispinterface div do downto else end except exports file finalization finally for function goto if implementation in inherited initialization inline interface is label library mod not object of on or out packed procedure program property raise record repeat resourcestring set shl shr then threadvar to try type unit until uses var while with xor private protected public published override virtual abstract static overload reintroduce external forward" }, .{ .kind = @enumFromInt(2), .words = "boolean byte shortint smallint integer longint int64 word cardinal uint64 single double extended currency char ansichar widechar string shortstring ansistring widestring pointer variant" }, .{ .kind = @enumFromInt(3), .words = "true false nil self result" } } },
     },
@@ -3126,6 +3259,7 @@ const perl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "perl",
     .pool = &pool_scripting,
     .aliases = &.{ "pl", "pm" },
+    .extensions = &.{ "pl", "pm", "t" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "sql graphql gql kql surrealql sparql cypher json json5 jsonc yaml yml toml xml svg csv tsv ini kdl jsonnet dotenv hcl terraform prisma proto protobuf jq hurl html htm css scss sass less erb haml jinja jinja2 liquid twig blade handlebars hbs mustache js javascript jsx ts typescript tsx vue svelte sh bash zsh fish powershell ps1 pwsh awk nix docker dockerfile cmake makefile nginx caddy http regex md markdown mdx rst tex latex bibtex mermaid typst asciidoc gherkin lineform rb ruby py python php perl lua cpp csharp objc java kotlin scala golang rust zig swift fsharp solidity elixir haskell ocaml clojure erlang glsl hlsl wgsl wat wasm" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "BEGIN CHECK END INIT UNITCHECK and cmp continue default do else elsif eq eval for foreach given goto grep gt ge if last le local lt map my ne next no not or our package print redo ref require return say split state sub unless until use wantarray when while xor die warn defined undef bless tie untie shift unshift push pop splice keys values each delete exists" }, .{ .kind = @enumFromInt(3), .words = "__FILE__ __LINE__ __PACKAGE__ __SUB__ __END__ __DATA__ ARGV STDIN STDOUT STDERR" } } },
@@ -3149,6 +3283,7 @@ pub fn perl() *const engine.Grammar {
 const php_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "php",
     .pool = &pool_app,
+    .extensions = &.{ "php" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "sql graphql gql kql surrealql sparql cypher json json5 jsonc yaml yml toml xml svg csv tsv ini kdl jsonnet dotenv hcl terraform prisma proto protobuf jq hurl html htm css scss sass less erb haml jinja jinja2 liquid twig blade handlebars hbs mustache js javascript jsx ts typescript tsx vue svelte sh bash zsh fish powershell ps1 pwsh awk nix docker dockerfile cmake makefile nginx caddy http regex md markdown mdx rst tex latex bibtex mermaid typst asciidoc gherkin lineform rb ruby py python php perl lua cpp csharp objc java kotlin scala golang rust zig swift fsharp solidity elixir haskell ocaml clojure erlang glsl hlsl wgsl wat wasm" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract and array as break callable case catch class clone const continue declare default die do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile enum eval exit extends final finally fn for foreach function global goto if implements include include_once instanceof insteadof interface isset list match namespace new or print private protected public readonly require require_once return static switch throw trait try unset use var while xor yield" }, .{ .kind = @enumFromInt(2), .words = "bool float int iterable mixed never object string void self parent" }, .{ .kind = @enumFromInt(3), .words = "true false null TRUE FALSE NULL" } } },
@@ -3173,6 +3308,7 @@ pub fn php() *const engine.Grammar {
 const pkl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "pkl",
     .pool = &pool_data,
+    .extensions = &.{ "pkl" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract amends as class const else extends external fixed for function hidden if import in is let local module new open out outer read super this throw trace typealias when" }, .{ .kind = @enumFromInt(2), .words = "Any Boolean Bytes Duration DataSize Float Int Int8 Int16 Int32 IntSeq List Listing Mapping Mixin Number Pair Regex Set String Typed Dynamic" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -3196,6 +3332,7 @@ const plain_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "plain",
     .pool = &pool_shell,
     .aliases = &.{ "text", "txt", "plaintext" },
+    .extensions = &.{ "txt" },
     .code = "\x00\x01\x00\x00",
 });
 
@@ -3208,6 +3345,7 @@ const po_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "po",
     .pool = &pool_data,
     .aliases = &.{ "pot", "gettext" },
+    .extensions = &.{ "po", "pot" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "msgctxt msgid msgid_plural msgstr" } } },
     },
@@ -3223,6 +3361,7 @@ const powershell_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "powershell",
     .pool = &pool_shell,
     .aliases = &.{ "ps1", "pwsh" },
+    .extensions = &.{ "ps1", "pwsh" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false null" } } },
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(11), .words = "eq ne gt lt ge le like notlike match notmatch contains notcontains in notin and or not xor band bor bxor bnot is isnot as f replace split join shl shr" } } },
@@ -3248,6 +3387,7 @@ pub fn powershell() *const engine.Grammar {
 const prisma_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "prisma",
     .pool = &pool_data,
+    .extensions = &.{ "prisma" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "datasource enum generator model type view" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(2), .words = "BigInt Boolean Bytes DateTime Decimal Float Int Json String Unsupported" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
@@ -3267,6 +3407,7 @@ const prolog_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "prolog",
     .pool = &pool_functional,
     .aliases = &.{ "plg", "pro" },
+    .extensions = &.{ "plg", "pro", "prolog" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "is mod rem div rdiv xor not dynamic multifile discontiguous module use_module ensure_loaded meta_predicate initialization op" }, .{ .kind = @enumFromInt(3), .words = "true false fail repeat nl" } } },
     },
@@ -3284,6 +3425,7 @@ const proto_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "proto",
     .pool = &pool_data,
     .aliases = &.{ "protobuf" },
+    .extensions = &.{ "proto" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "edition enum export extend extensions import map message oneof option optional package public repeated required reserved rpc service syntax to weak" }, .{ .kind = @enumFromInt(2), .words = "bool bytes double fixed32 fixed64 float int32 int64 sfixed32 sfixed64 sint32 sint64 string uint32 uint64" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "stream returns" } } },
@@ -3303,6 +3445,7 @@ const pug_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "pug",
     .pool = &pool_web,
     .aliases = &.{ "jade" },
+    .extensions = &.{ "pug", "jade" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "if unless case when while each for" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "block append prepend" } } },
@@ -3322,6 +3465,7 @@ pub fn pug() *const engine.Grammar {
 const puppet_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "puppet",
     .pool = &pool_data,
+    .extensions = &.{ "epp" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and application attr case class consumes default define else elsif function if import in inherits node or plan private produces site type unless" }, .{ .kind = @enumFromInt(2), .words = "Any Array Boolean Callable CatalogEntry Class Collection Data Default Enum Float Hash Integer Iterable Iterator NotUndef Numeric Optional Pattern Regexp Resource Runtime Scalar Sensitive String Struct Tuple Type Undef Variant" }, .{ .kind = @enumFromInt(3), .words = "true false undef" } } },
     },
@@ -3341,6 +3485,7 @@ const purescript_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "purescript",
     .pool = &pool_functional,
     .aliases = &.{ "purs" },
+    .extensions = &.{ "purs" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "ado as case class data derive do else forall foreign hiding if import in infix infixl infixr instance let module newtype nominal of phantom representational role then type where" }, .{ .kind = @enumFromInt(2), .words = "Int Number String Char Boolean Unit Array Effect Maybe Either Tuple Record Ordering Void Functor Applicative Monad Semigroup Monoid Foldable Traversable Eq Ord Show" }, .{ .kind = @enumFromInt(3), .words = "true false Nothing Just Left Right LT EQ GT unit" } } },
     },
@@ -3358,6 +3503,8 @@ const py_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "py",
     .pool = &pool_scripting,
     .aliases = &.{ "python", "python3", "py3", "starlark", "bzl", "bazel" },
+    .filenames = &.{ "build", "build.bazel", "workspace", "workspace.bazel", "sconstruct", "sconscript" },
+    .extensions = &.{ "py", "bzl", "bazel" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "match case" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield" }, .{ .kind = @enumFromInt(2), .words = "bool bytearray bytes complex dict float frozenset int list memoryview object range set slice str tuple type" }, .{ .kind = @enumFromInt(3), .words = "True False None Ellipsis NotImplemented" } } },
@@ -3385,6 +3532,7 @@ pub fn py() *const engine.Grammar {
 const qml_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "qml",
     .pool = &pool_app,
+    .extensions = &.{ "qml" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "import pragma property readonly required default alias signal enum component function var let const if else for while do switch case break continue return try catch finally throw new typeof instanceof in of async await as on" }, .{ .kind = @enumFromInt(2), .words = "bool color date double enumeration font int list matrix4x4 point quaternion real rect size string url variant vector2d vector3d vector4d" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false null undefined" } } },
@@ -3406,6 +3554,7 @@ pub fn qml() *const engine.Grammar {
 const r_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "r",
     .pool = &pool_scripting,
+    .extensions = &.{ "r" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "break else for function if in next repeat return while library require source stop warning message" }, .{ .kind = @enumFromInt(2), .words = "character complex factor integer list logical matrix numeric vector" }, .{ .kind = @enumFromInt(3), .words = "TRUE FALSE NULL NA NaN Inf NA_integer_ NA_real_ NA_complex_ NA_character_" } } },
     },
@@ -3423,6 +3572,7 @@ const raku_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "raku",
     .pool = &pool_scripting,
     .aliases = &.{ "perl6", "p6" },
+    .extensions = &.{ "raku", "rakumod", "rakutest", "p6", "pm6", "pl6" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "BEGIN CATCH CHECK CLASS CONTROL END ENTER FIRST INIT KEEP LAST LEAVE NEXT POST PRE QUIT UNDO as atomic augmenting class constant continue default defer die do else elsif enum fail for gather given grammar has if import is last let loop method module multi my need next orwith our proto race redo regex require return role rule self state sub submethod subset supply take temp token try unit unless until use when whenever while with without" }, .{ .kind = @enumFromInt(2), .words = "Any Array Bool Buf Callable Complex Cool Date DateTime Hash Int IO Junction List Map Match Mu Num Pair Promise Rat Regex Seq Set Slip Str Sub Supply UInt Version" }, .{ .kind = @enumFromInt(3), .words = "True False Nil Inf NaN Empty" } } },
     },
@@ -3442,6 +3592,7 @@ const razor_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "razor",
     .pool = &pool_web,
     .aliases = &.{ "cshtml" },
+    .extensions = &.{ "razor", "cshtml" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "addTagHelper attribute implements inherits inject layout model namespace page preservewhitespace removeTagHelper rendermode tagHelperPrefix typeparam using" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "do for foreach if lock switch try" } } },
@@ -3468,6 +3619,8 @@ const rb_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "rb",
     .pool = &pool_scripting,
     .aliases = &.{ "ruby" },
+    .filenames = &.{ "gemfile", "rakefile", "brewfile", "vagrantfile", "podfile", "fastfile", "guardfile", "capfile" },
+    .extensions = &.{ "rb", "gemspec", "rake", "ru" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "sql graphql gql kql surrealql sparql cypher json json5 jsonc yaml yml toml xml svg csv tsv ini kdl jsonnet dotenv hcl terraform prisma proto protobuf jq hurl html htm css scss sass less erb haml jinja jinja2 liquid twig blade handlebars hbs mustache js javascript jsx ts typescript tsx vue svelte sh bash zsh fish powershell ps1 pwsh awk nix docker dockerfile cmake makefile nginx caddy http regex md markdown mdx rst tex latex bibtex mermaid typst asciidoc gherkin lineform rb ruby py python php perl lua cpp csharp objc java kotlin scala golang rust zig swift fsharp solidity elixir haskell ocaml clojure erlang glsl hlsl wgsl wat wasm" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "BEGIN END alias and begin break case class def defined? do else elsif end ensure for if in module next not or redo rescue retry return super then undef unless until when while yield require require_relative attr_reader attr_writer attr_accessor include extend prepend raise" }, .{ .kind = @enumFromInt(3), .words = "true false nil self __FILE__ __LINE__ __ENCODING__" } } },
@@ -3513,6 +3666,7 @@ pub fn regex() *const engine.Grammar {
 const ron_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "ron",
     .pool = &pool_data,
+    .extensions = &.{ "ron" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "Some None true false inf NaN" } } },
     },
@@ -3530,6 +3684,7 @@ const rs_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "rs",
     .pool = &pool_systems,
     .aliases = &.{ "rust" },
+    .extensions = &.{ "rs" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "static" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "union" } } },
@@ -3562,6 +3717,7 @@ const rst_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "rst",
     .pool = &pool_docs,
     .aliases = &.{ "restructuredtext" },
+    .extensions = &.{ "rst", "rest" },
     .code = ""
         ++ "\x0e\x02\x05\x01\x1aA\x19\x05\x09\x01\x01\x1a\x87\x19\x05\x01\x93\xae\x19\x05\x09\x01\x01u4\x1a\x05\x01\x1aH\x1a\x05\x01\x1ai\x1a\x00\x08\x01\x01\x0b\x0c\x03-*+9\x05\x00\x1c\x83\x03\x05\x00'\xc8\x04\x05\x00\x0du\x1a\x05\x06\x1d\x06\x98\x1a\x05\x06\x1d\x06\xc1\x1a\x05\x00'\xde\x1a\x05\x00s\xf0\x1a\x0c\x01\x00\x07\x01\x07\x00\x01\x02\x03\x04\x05"
         ++ "\x06\x04\x01\x00\x07\x07\x08\x09\x0a\x0b\x0c\x0d",
@@ -3575,6 +3731,7 @@ pub fn rst() *const engine.Grammar {
 const sass_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "sass",
     .pool = &pool_web,
+    .extensions = &.{ "sass" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and or not from through to in as with show hide" }, .{ .kind = @enumFromInt(3), .words = "inherit initial unset none auto true false null" } } },
     },
@@ -3595,6 +3752,7 @@ const scala_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "scala",
     .pool = &pool_app,
     .aliases = &.{ "sc" },
+    .extensions = &.{ "scala", "sc" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "enum export given using" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract case catch class def do else extends final finally for forSome if implicit import lazy match new object override package private protected return sealed super then this throw trait try type val var while with yield" }, .{ .kind = @enumFromInt(2), .words = "Any AnyRef AnyVal Boolean Byte Char Double Float Int Long Nothing Null Short String Unit Option Some None Either Left Right List Seq Set Map Vector Future Try" } } },
@@ -3624,6 +3782,7 @@ const scheme_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "scheme",
     .pool = &pool_functional,
     .aliases = &.{ "scm", "racket", "rkt" },
+    .extensions = &.{ "scm", "ss", "rkt" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "define define-syntax define-values define-record-type define-library struct lambda let let* letrec letrec* let-values if when unless cond case match begin do set! quote quasiquote unquote unquote-splicing syntax-rules syntax-case import export library require provide module and or not delay force call-with-current-continuation call/cc values apply" }, .{ .kind = @enumFromInt(3), .words = "else" } } },
     },
@@ -3641,6 +3800,7 @@ const scss_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "scss",
     .pool = &pool_web,
     .aliases = &.{ "less", "postcss" },
+    .extensions = &.{ "scss", "less" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "inherit initial unset none auto" } } },
     },
@@ -3662,6 +3822,7 @@ const shaderlab_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "shaderlab",
     .pool = &pool_systems,
     .aliases = &.{ "shader" },
+    .extensions = &.{ "shader" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "Shader Properties SubShader Pass GrabPass UsePass Category Fallback CustomEditor Dependency Tags LOD Name PackageRequirements Cull ZWrite ZTest Offset Blend BlendOp AlphaToMask ColorMask Stencil Ref ReadMask WriteMask Comp Fail ZFail Conservative Lighting Material Fog SeparateSpecular Diffuse Ambient Specular Shininess Emission BindChannels Bind SetTexture Combine ConstantColor Matrix" }, .{ .kind = @enumFromInt(2), .words = "Int Integer Float Range Color Vector Cube CubeArray" }, .{ .kind = @enumFromInt(3), .words = "On Off Back Front True False" } } },
     },
@@ -3679,6 +3840,7 @@ pub fn shaderlab() *const engine.Grammar {
 const smithy_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "smithy",
     .pool = &pool_data,
+    .extensions = &.{ "smithy" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "apply blob boolean byte document double enum float for intEnum integer list long map metadata mixin mixins namespace operation resource service set short string structure timestamp union use with" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -3697,6 +3859,7 @@ const solidity_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "solidity",
     .pool = &pool_app,
     .aliases = &.{ "sol" },
+    .extensions = &.{ "sol" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract anonymous as assembly break calldata catch constant constructor continue contract delete do else emit enum error event external fallback for function if immutable import indexed interface internal is library mapping memory modifier new override payable pragma private public pure receive return returns revert storage struct super this throw try type unchecked using view virtual while" }, .{ .kind = @enumFromInt(2), .words = "address bool byte bytes int string uint fixed ufixed uint8 uint16 uint24 uint32 uint40 uint48 uint56 uint64 uint72 uint80 uint88 uint96 uint104 uint112 uint120 uint128 uint136 uint144 uint152 uint160 uint168 uint176 uint184 uint192 uint200 uint208 uint216 uint224 uint232 uint240 uint248 uint256 int8 int16 int24 int32 int40 int48 int56 int64 int72 int80 int88 int96 int104 int112 int120 int128 int136 int144 int152 int160 int168 int176 int184 int192 int200 int208 int216 int224 int232 int240 int248 int256 bytes1 bytes2 bytes3 bytes4 bytes5 bytes6 bytes7 bytes8 bytes9 bytes10 bytes11 bytes12 bytes13 bytes14 bytes15 bytes16 bytes17 bytes18 bytes19 bytes20 bytes21 bytes22 bytes23 bytes24 bytes25 bytes26 bytes27 bytes28 bytes29 bytes30 bytes31 bytes32" }, .{ .kind = @enumFromInt(3), .words = "true false wei gwei ether seconds minutes hours days weeks" } } },
     },
@@ -3714,6 +3877,7 @@ const sparql_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "sparql",
     .pool = &pool_data,
     .aliases = &.{ "rq" },
+    .extensions = &.{ "rq", "sparql" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "add all as asc ask base bind by clear construct copy count create data default delete desc describe distinct drop exists filter from graph group having in insert limit load minus move named not offset optional order prefix reduced select service silent to undef union using values where with abs avg bound ceil coalesce concat contains datatype day encode_for_uri floor group_concat hours if isblank isiri isliteral isnumeric isuri lang langmatches lcase max md5 min minutes month now rand regex replace round sameTerm sample seconds sha1 sha256 sha384 sha512 str strafter strbefore strdt strends strlang strlen strstarts struuid substr sum timezone tz ucase uri uuid year" }, .{ .kind = @enumFromInt(3), .words = "true false a" } } },
     },
@@ -3731,6 +3895,7 @@ const sql_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "sql",
     .pool = &pool_data,
     .aliases = &.{ "postgres", "postgresql", "pgsql", "psql", "plsql", "tsql", "sqlite", "mysql" },
+    .extensions = &.{ "sql" },
     .tables = &.{
         .{ .fold_case = true, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "column domain enum extension filter first key language next partition range replace rows schema temp temporary trigger type window" } } },
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "add all alter always analyze and any array as asc begin between by cascade case cast check commit concurrently conflict constraint copy create cross database declare default deferred delete desc distinct do drop else end except exists explain fetch foreign from full function generated grant group having if ilike immediate in index inner insert intersect interval into is join lateral left like limit materialized not nothing nullif offset on only or order outer over primary procedure recursive references refresh restrict return returning returns revoke right rollback select set similar table then to transaction truncate union unique unlogged update using vacuum values view when where with" }, .{ .kind = @enumFromInt(2), .words = "bigint bigserial binary bit blob bool boolean bytea char cidr citext clob date datetime decimal double float float4 float8 inet int int2 int4 int8 integer json jsonb macaddr money nchar numeric nvarchar real serial smallint smallserial text time timestamp timestamptz timetz tsquery tsvector uuid varbinary varchar void xml" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
@@ -3749,6 +3914,7 @@ const ssh_config_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "ssh-config",
     .pool = &pool_data,
     .aliases = &.{ "ssh_config", "sshd_config" },
+    .filenames = &.{ "ssh_config", "sshd_config" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "host match include" } } },
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "all canonical final exec host originalhost user localuser localnetwork tagged address group rdomain" } } },
@@ -3768,6 +3934,7 @@ const stylus_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "stylus",
     .pool = &pool_web,
     .aliases = &.{ "styl" },
+    .extensions = &.{ "styl", "stylus" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "if else unless for in return and or not is isnt defined from to" }, .{ .kind = @enumFromInt(3), .words = "true false null inherit initial unset none auto transparent currentColor" } } },
     },
@@ -3787,6 +3954,7 @@ const surrealql_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "surrealql",
     .pool = &pool_data,
     .aliases = &.{ "surql" },
+    .extensions = &.{ "surql" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "access after all alter analyzer and api as asc assert at authenticate auto backup batch bearer before begin break by cancel cascade changefeed columns comment commit computed concurrently config content continue create database db default define delete desc diff drop duplicate else end event exists explain extend_candidates fetch field fields flexible for from full function grant group if ignore in include index info insert into is jwks jwt key kill let limit live merge middleware model mtree namespace ns not omit on only or order out overwrite parallel param pass patch permissions post put range readonly rebuild reference refresh relate remove return revoked root schemafull schemaless scope search select session set show since split start strict table tables tb tempfile then throw timeout to token transaction type unique unset update upsert use user value values version when where with" }, .{ .kind = @enumFromInt(2), .words = "any array bool bytes datetime decimal duration float int number object option record string uuid" }, .{ .kind = @enumFromInt(3), .words = "true false null none" } } },
     },
@@ -3805,6 +3973,7 @@ pub fn surrealql() *const engine.Grammar {
 const svelte_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "svelte",
     .pool = &pool_web,
+    .extensions = &.{ "svelte" },
     .code = ""
         ++ ">\x18\x05\x00\x06\x83\x14\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x00\x08\x01\x07\x01"
         ++ "\x05\x02\x1b\x1c\x17\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x05\x00\x06\xad\x14\x05\x08\x02\x08)\xca\x14\x05\x08\x02\x08|\xd4\x14\x05\x08"
@@ -3824,6 +3993,7 @@ pub fn svelte() *const engine.Grammar {
 const svg_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "svg",
     .pool = &pool_web,
+    .extensions = &.{ "svg" },
     .code = ""
         ++ "5\x16\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x00\x08\x01\x07\x01\x05\x02\x1b\x1c\x17"
         ++ "\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x01\x08\x02\x08\x08!!\xff\x0a\x00\x08\x01\x09\x0b\x08\x01=\x03\x08\x03\x00\x22\x05\x04\x03\x08"
@@ -3842,6 +4012,7 @@ pub fn svg() *const engine.Grammar {
 const swift_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "swift",
     .pool = &pool_app,
+    .extensions = &.{ "swift" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "actor any async await final isolated lazy mutating nonisolated nonmutating open optional override required some unowned weak" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as associatedtype break case catch class continue default defer do else enum extension fallthrough fileprivate for func guard if import in init inout internal is let operator private protocol public repeat rethrows return self Self static struct subscript super switch throw throws try typealias var where while" }, .{ .kind = @enumFromInt(2), .words = "Any AnyObject Bool Character Double Float Int Int8 Int16 Int32 Int64 UInt String Void Array Dictionary Set Optional Result Never" } } },
@@ -3869,6 +4040,7 @@ pub fn swift() *const engine.Grammar {
 const tcl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "tcl",
     .pool = &pool_scripting,
+    .extensions = &.{ "tcl", "tk" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "after append apply array auto_execok binary break catch cd chan clock close concat continue coroutine dict encoding eof error eval exec exit expr fblocked fconfigure fcopy file fileevent flush for foreach format gets glob global if elseif else incr info interp join lappend lassign lindex linsert list llength lmap load lrange lrepeat lreplace lreverse lsearch lset lsort namespace open package pid proc puts pwd read regexp regsub rename return scan seek set socket source split string subst switch tailcall tell throw time trace try unload unset update uplevel upvar variable vwait while yield" }, .{ .kind = @enumFromInt(3), .words = "true false yes no on off" } } },
     },
@@ -3886,6 +4058,7 @@ pub fn tcl() *const engine.Grammar {
 const templ_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "templ",
     .pool = &pool_web,
+    .extensions = &.{ "templ" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "break case chan const continue default defer else fallthrough func go goto import interface map package range return select struct type var templ css script" }, .{ .kind = @enumFromInt(2), .words = "any bool byte comparable complex64 complex128 error float32 float64 int int8 int16 int32 int64 rune string uint uint8 uint16 uint32 uint64 uintptr" }, .{ .kind = @enumFromInt(3), .words = "true false nil iota" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "if for switch" } } },
@@ -3908,6 +4081,7 @@ const tex_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "tex",
     .pool = &pool_docs,
     .aliases = &.{ "latex" },
+    .extensions = &.{ "tex", "latex" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "documentclass documentstyle usepackage begin end newcommand renewcommand providecommand def let input include if else fi item label ref eqref pageref cite footnote caption author date maketitle" }, .{ .kind = @enumFromInt(13), .words = "part chapter section subsection subsubsection paragraph subparagraph title" } } },
     },
@@ -3925,6 +4099,7 @@ pub fn tex() *const engine.Grammar {
 const thrift_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "thrift",
     .pool = &pool_data,
+    .extensions = &.{ "thrift" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "async const cpp_include enum exception extends include namespace oneway optional required senum service struct throws typedef union void" }, .{ .kind = @enumFromInt(2), .words = "binary bool byte double i8 i16 i32 i64 list map set string uuid" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
     },
@@ -3941,6 +4116,8 @@ pub fn thrift() *const engine.Grammar {
 const toml_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "toml",
     .pool = &pool_data,
+    .filenames = &.{ "cargo.lock", "poetry.lock", "uv.lock", "pipfile" },
+    .extensions = &.{ "toml" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false" }, .{ .kind = @enumFromInt(4), .words = "inf nan" } } },
     },
@@ -3959,6 +4136,7 @@ pub fn toml() *const engine.Grammar {
 const tsv_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "tsv",
     .pool = &pool_data,
+    .extensions = &.{ "tsv" },
     .code = "\x06\x01\x00\x00\x0c\x08\x01\x09\x05\x00\x92\x94\x17\x03\x00\x22\x05\x07\x05\x00E\x97\x17\x05\x00F\xd1\x17\x05\x00\x93\xf3\x17\x00\x06\x00\x01\x02\x03\x04\x05",
 });
 
@@ -3970,6 +4148,7 @@ pub fn tsv() *const engine.Grammar {
 const tsx_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "tsx",
     .pool = &pool_js,
+    .extensions = &.{ "tsx" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "from get of set abstract accessor declare module namespace override type using" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as async asserts infer is keyof readonly satisfies" } } },
@@ -4025,6 +4204,7 @@ const turtle_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "turtle",
     .pool = &pool_data,
     .aliases = &.{ "ttl" },
+    .extensions = &.{ "ttl" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "a" }, .{ .kind = @enumFromInt(3), .words = "true false" } } },
     },
@@ -4041,6 +4221,7 @@ pub fn turtle() *const engine.Grammar {
 const twig_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "twig",
     .pool = &pool_web,
+    .extensions = &.{ "twig" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and apply as autoescape block cache deprecated do else elseif embed endapply endautoescape endblock endcache endembed endfilter endfor endif endmacro endsandbox endset endverbatim endwith extends filter flush for from if ignore import in include is macro missing not only or sandbox set use verbatim with" }, .{ .kind = @enumFromInt(3), .words = "true false null none" } } },
     },
@@ -4066,6 +4247,7 @@ const typespec_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "typespec",
     .pool = &pool_data,
     .aliases = &.{ "tsp" },
+    .extensions = &.{ "tsp" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "alias dec else enum extends extern fn if import init interface is model namespace op return scalar typeof union using valueof void" }, .{ .kind = @enumFromInt(2), .words = "boolean bytes decimal decimal128 duration float float32 float64 int8 int16 int32 int64 integer numeric offsetDateTime plainDate plainTime safeint string uint8 uint16 uint32 uint64 unixTimestamp32 unknown url utcDateTime Array Record" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
     },
@@ -4088,6 +4270,7 @@ const typst_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "typst",
     .pool = &pool_docs,
     .aliases = &.{ "typ" },
+    .extensions = &.{ "typ", "typst" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "let set show import include if else for in while break continue return and or not as context" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false none auto" } } },
@@ -4110,6 +4293,7 @@ const v_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "v",
     .pool = &pool_systems,
     .aliases = &.{ "vlang" },
+    .extensions = &.{ "vsh" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as asm assert atomic break const continue defer else enum fn for go goto if import in interface is isreftype lock match module mut or pub return rlock select shared sizeof spawn static struct type typeof union unsafe volatile __global __offsetof" }, .{ .kind = @enumFromInt(2), .words = "bool byte char f32 f64 i8 i16 i32 i64 int isize rune string u8 u16 u32 u64 usize voidptr byteptr charptr any" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false nil none" } } },
@@ -4133,6 +4317,7 @@ const vala_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "vala",
     .pool = &pool_app,
     .aliases = &.{ "vapi" },
+    .extensions = &.{ "vala", "vapi" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "get set" } } },
         .{ .fold_case = false, .base = 3, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abstract as async base break case catch class const construct continue default delegate delete do dynamic else ensures enum errordomain extern finally for foreach if in inline interface internal is lock namespace new out override owned params private protected public ref requires return sealed signal sizeof static struct switch this throw throws try typeof unowned using var virtual volatile weak while with yield" }, .{ .kind = @enumFromInt(2), .words = "bool char double float int int8 int16 int32 int64 long short size_t ssize_t string uchar uint uint8 uint16 uint32 uint64 ulong unichar ushort void" } } },
@@ -4158,6 +4343,7 @@ const vb_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "vb",
     .pool = &pool_app,
     .aliases = &.{ "vbnet", "vba", "vbs" },
+    .extensions = &.{ "vb", "vbs", "bas", "cls" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "addhandler addressof alias and andalso as async await byref byval call case catch class const continue declare default delegate dim directcast do each else elseif end endif enum erase error event exit finally for friend function get gettype getxmlnamespace global gosub goto handles if implements imports in inherits interface is isnot let lib like loop mod module mustinherit mustoverride mybase myclass namespace narrowing new next not notinheritable notoverridable of on operator option optional or orelse out overloads overridable overrides paramarray partial private property protected public raiseevent readonly redim rem removehandler resume return select set shadows shared static step stop structure sub synclock then throw to try trycast typeof using variant wend when while widening with withevents writeonly xor yield" }, .{ .kind = @enumFromInt(2), .words = "boolean byte char date decimal double integer long object sbyte short single string uinteger ulong ushort" }, .{ .kind = @enumFromInt(3), .words = "true false nothing me" } } },
     },
@@ -4177,6 +4363,7 @@ const verilog_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "verilog",
     .pool = &pool_systems,
     .aliases = &.{ "sv", "systemverilog", "system-verilog" },
+    .extensions = &.{ "v", "sv", "vh", "svh" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "`begin_keywords `celldefine `default_nettype `define `else `elsif `end_keywords `endcelldefine `endprotect `endif `ifdef `ifndef `include `line `nounconnected_drive `pragma `protect `resetall `timescale `unconnected_drive `undef `undefineall" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "accept_on alias always always_comb always_ff always_latch and assert assign assume automatic before begin bind bins binsof break buf bufif0 bufif1 case casex casez cell checker class clocking cmos config const constraint context continue cover covergroup coverpoint cross deassign default defparam design disable dist do edge else end endcase endchecker endclass endclocking endconfig endfunction endgenerate endgroup endinterface endmodule endpackage endprimitive endprogram endproperty endsequence endspecify endtable endtask enum event eventually expect export extends extern final first_match for force foreach forever fork forkjoin function generate genvar global highz0 highz1 if iff ifnone ignore_bins illegal_bins implements implies import incdir include initial inout input inside instance interface intersect join join_any join_none large let liblist library local localparam macromodule matches medium modport module nand negedge nettype new nexttime nmos nor noshowcancelled not notif0 notif1 or output package packed parameter pmos posedge primitive priority program property protected pull0 pull1 pulldown pullup pulsestyle_ondetect pulsestyle_onevent pure rand randc randcase randsequence rcmos ref release repeat restrict return rnmos rpmos rtran rtranif0 rtranif1 s_always s_eventually s_nexttime s_until s_until_with scalared sequence showcancelled signed small soft solve specify specparam static strong strong0 strong1 struct super supply0 supply1 sync_accept_on sync_reject_on table tagged task this throughout timeprecision timeunit tran tranif0 tranif1 tri tri0 tri1 triand trior trireg type typedef union unique unique0 unsigned until until_with untyped use uwire var vectored virtual wait wait_order wand weak weak0 weak1 while wildcard with within wor xnor xor" }, .{ .kind = @enumFromInt(2), .words = "bit byte chandle int integer logic longint real realtime reg shortint shortreal string time void wire" }, .{ .kind = @enumFromInt(3), .words = "null" } } },
@@ -4196,6 +4383,7 @@ const vhdl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "vhdl",
     .pool = &pool_systems,
     .aliases = &.{ "vhd" },
+    .extensions = &.{ "vhd", "vhdl" },
     .tables = &.{
         .{ .fold_case = true, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "abs access after alias and architecture array assert attribute begin block body buffer bus case component configuration constant context disconnect downto else elsif end entity exit file for function generate generic group guarded if impure in inertial inout is label library linkage literal loop map mod nand new next nor not of on open or others out package port postponed procedure process pure range record register reject rem report return rol ror select severity shared signal sla sll sra srl subtype then to transport type unaffected units until use variable wait when while with xnor xor" }, .{ .kind = @enumFromInt(2), .words = "bit bit_vector boolean character integer natural positive real std_logic std_logic_vector std_ulogic std_ulogic_vector signed unsigned string time" }, .{ .kind = @enumFromInt(3), .words = "true false null" } } },
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "all" } } },
@@ -4215,6 +4403,8 @@ const vim_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "vim",
     .pool = &pool_scripting,
     .aliases = &.{ "viml", "vimscript", "vimrc" },
+    .filenames = &.{ ".vimrc", "_vimrc", "vimrc", ".gvimrc" },
+    .extensions = &.{ "vim" },
     .tables = &.{
         .{ .fold_case = true, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "cr return enter esc tab space bs backspace del delete insert ins home end pageup pagedown up down left right bar bslash nl nop lt leader localleader silent buffer expr nowait script unique special cmd sid snr plug f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 kenter kplus kminus kmultiply kdivide kpoint k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 leftmouse rightmouse middlemouse scrollwheelup scrollwheeldown" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false null none" } } },
@@ -4239,6 +4429,7 @@ const vue_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "vue",
     .pool = &pool_web,
     .aliases = &.{ "vue-html" },
+    .extensions = &.{ "vue" },
     .code = ""
         ++ ":\x16\x05\x00\x06\x83\x19\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x00\x08\x01\x07\x01"
         ++ "\x05\x02\x1b\x1c\x17\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\x1b\x1b\x00\x08\x01\x0b\x01\x05\x01\x1c\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x05\x08\x02\x08\x8c\x05\x1a\x05\x08\x02\x085(\x06\x05\x08\x02\x08\x09\xcd\x02"
@@ -4258,6 +4449,7 @@ const vyper_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "vyper",
     .pool = &pool_app,
     .aliases = &.{ "vy" },
+    .extensions = &.{ "vy" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "and as assert break continue def elif else enum event exports extcall flag for from if implements import in indexed interface immutable constant is log not or pass public raise raw_revert return self staticcall struct uses" }, .{ .kind = @enumFromInt(2), .words = "bool int8 int16 int32 int64 int128 int256 uint8 uint16 uint32 uint64 uint128 uint256 decimal address bytes32 Bytes String DynArray HashMap" }, .{ .kind = @enumFromInt(3), .words = "True False empty zero_address wei gwei ether" } } },
     },
@@ -4278,6 +4470,7 @@ const wat_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "wat",
     .pool = &pool_systems,
     .aliases = &.{ "wast", "wasm" },
+    .extensions = &.{ "wat", "wast" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "module func param result local global table memory type elem data start import export mut block loop if then else end br br_if br_table return call call_indirect return_call return_call_indirect select drop nop unreachable try try_table catch catch_all delegate throw throw_ref rethrow tag rec sub final field item offset declare shared assert_return assert_trap assert_invalid assert_malformed assert_unlinkable assert_exhaustion invoke register" }, .{ .kind = @enumFromInt(2), .words = "i32 i64 f32 f64 v128 funcref externref anyref eqref i31ref structref arrayref nullref nullfuncref nullexternref exnref struct array i8 i16" }, .{ .kind = @enumFromInt(3), .words = "null" } } },
     },
@@ -4294,6 +4487,7 @@ pub fn wat() *const engine.Grammar {
 const wgsl_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "wgsl",
     .pool = &pool_systems,
+    .extensions = &.{ "wgsl" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "alias break case const const_assert continue continuing default diagnostic discard else enable fallthrough fn for if let loop override requires return struct switch var while" }, .{ .kind = @enumFromInt(2), .words = "bool f16 f32 i32 u32 vec2 vec3 vec4 vec2f vec3f vec4f vec2h vec3h vec4h vec2i vec3i vec4i vec2u vec3u vec4u mat2x2 mat2x3 mat2x4 mat3x2 mat3x3 mat3x4 mat4x2 mat4x3 mat4x4 mat2x2f mat2x2h mat2x3f mat2x3h mat2x4f mat2x4h mat3x2f mat3x2h mat3x3f mat3x3h mat3x4f mat3x4h mat4x2f mat4x2h mat4x3f mat4x3h mat4x4f mat4x4h array atomic ptr sampler sampler_comparison texture_1d texture_2d texture_2d_array texture_3d texture_cube texture_cube_array texture_multisampled_2d texture_depth_2d texture_depth_2d_array texture_depth_cube texture_depth_cube_array texture_depth_multisampled_2d texture_storage_1d texture_storage_2d texture_storage_2d_array texture_storage_3d texture_external" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false" } } },
@@ -4315,6 +4509,7 @@ const wikitext_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "wikitext",
     .pool = &pool_docs,
     .aliases = &.{ "mediawiki", "wiki" },
+    .extensions = &.{ "wiki", "mediawiki" },
     .code = ""
         ++ "\x19\x05\x04\x00\x01O2\x05\x01\x05^\x1d\x05\x01\x02j\x1d\x00\x09\x01\x01\x0c\x00\x06\xd1\xd2\xd3\xd4e\xd5\x00\x09\x01\x01\x0c\x08\x02|!\x05\x09\x01\x01\x97x\x1d\x05\x00\x17\x80\x1d\x05\x00\x17\xb5\x1d\x05\x00\x17\xcf\x1d\x05\x00$2\x1e\x00\x08\x02\x02\x0c\x00\x01\xda\x05\x00\x11Z\x1e\x05\x00\x11\x82\x1e\x05\x006\xb3\x1e\x05\x006+\x1f\x05\x00"
         ++ "6s\x1f\x05\x00\x07\xa3\x1f\x05\x00P7\x0d\x00\x00\x0c\x00\x06\xd1\xd2\xd3\xd4e\xd5\x00\x08\x03\x00\x0c\x00\x01\xde\x00\x08\x01\x03\x0c\x08\x01|\x05\x08\x01\x03,\xb1\x1f\x05\x08\x01\x03\x9c\xc2\x1f\x00\x08\x02\x04\x0c\x08\x01|\x05\x08\x03\x00\x9d\xca\x1f\x0c\x01\x00\x07\x01\x06\x00\x01\x02\x03\x04\x05\x04\x01\x00\x0e\x00\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f"
@@ -4329,6 +4524,7 @@ pub fn wikitext() *const engine.Grammar {
 const wit_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "wit",
     .pool = &pool_data,
+    .extensions = &.{ "wit" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "as borrow constructor enum export flags from func future import include interface list option own package record resource result static stream tuple type use variant with world" }, .{ .kind = @enumFromInt(2), .words = "bool char f32 f64 s8 s16 s32 s64 string u8 u16 u32 u64" } } },
     },
@@ -4348,6 +4544,7 @@ const wolfram_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "wolfram",
     .pool = &pool_scripting,
     .aliases = &.{ "wl", "mathematica" },
+    .extensions = &.{ "wl", "wls" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "Module Block With Function If Which Switch Do For While Table Map Apply Select Cases ReplaceAll ReplaceRepeated Rule RuleDelayed Set SetDelayed Clear ClearAll BeginPackage EndPackage Begin End Needs Get Put Return Break Continue Throw Catch Quiet Check Association Dataset Grid Plot ListPlot Integrate Solve DSolve Simplify FullSimplify Expand Factor Limit Sum Product" }, .{ .kind = @enumFromInt(3), .words = "True False Null None Automatic All Pi E I Infinity Indeterminate" } } },
     },
@@ -4364,6 +4561,7 @@ pub fn wolfram() *const engine.Grammar {
 const wxml_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "wxml",
     .pool = &pool_web,
+    .extensions = &.{ "wxml" },
     .code = ""
         ++ "%\x0d\x05\x00\x06\x83\x19\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x01\x08\x01\x07\x08"
         ++ "\x18\x19\xff\x01\x01\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x01\x0a\x01\x05\x01\xd7\x1b\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x05\x08\x02\x086\x0f\x1a\x05\x08\x02\x08|\x19\x1a\x05\x08\x02\x08-#\x1a\x05\x08\x02\x08j-\x1a\x05\x08\x02\x08-7\x1a\x05\x08\x02\x08-"
@@ -4380,6 +4578,7 @@ const xml_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "xml",
     .pool = &pool_web,
     .aliases = &.{ "plist", "xaml", "csproj", "xsl", "xslt" },
+    .extensions = &.{ "xml", "xaml", "csproj", "xsl", "xslt" },
     .code = ""
         ++ "\x16\x0a\x05\x00\x15i\x02\x00\x08\x02\x06\x0c\x0c\x01<\x16\x00\x08\x02\x05\x0c\x04\x01\x02\x16\x04\x00\x01\x15\x16\x00\x08\x02\x01\x01\x00\x01\x17\x00\x08\x02\x02\x0d\x00\x01\x18\x00\x08\x02\x04\x0d\x00\x01\x19\x00\x08\x03\x00\x01\x00\x01\x1a\x00\x08\x02\x03\x0d\x08\x01[\x00\x08\x03\x00\x0d\x08\x01>\x00\x08\x03\x00\x0d\x08\x01]\x01\x08\x01\x07\x08\x18\x19\xff\x01\x01"
         ++ "\x08\x01\x07\x08\x1a\x19\xff\x02\x00\x08\x03\x00\x0c\x00\x01\x1d\x00\x08\x03\x00\x0c\x08\x01>\x00\x08\x01\x05\x0c\x04\x01\x02\x16\x00\x08\x01\x06\x0c\x0c\x01<\x16\x01\x08\x02\x08\x08!!\xff\x0a\x00\x08\x01\x09\x0b\x08\x01=\x03\x08\x03\x00\x22\x05\x04\x03\x08\x03\x00'\x05\x04\x01\x08\x03\x00\x08$$\xff\x05\x00\x07\x00\x01\x02\x03\x04\x05\x06\x00\x01\x07\x02\x0d"
@@ -4395,6 +4594,7 @@ const yaml_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "yaml",
     .pool = &pool_data,
     .aliases = &.{ "yml" },
+    .extensions = &.{ "yaml", "yml" },
     .tables = &.{
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false yes no on off null ~ True False Null TRUE FALSE NULL" } } },
     },
@@ -4412,6 +4612,7 @@ pub fn yaml() *const engine.Grammar {
 const zig_grammar: engine.Grammar = vm.makeVMGrammar(.{
     .name = "zig",
     .pool = &pool_systems,
+    .extensions = &.{ "zig" },
     .tables = &.{
         .{ .fold_case = false, .base = 2, .groups = &.{ .{ .kind = @enumFromInt(1), .words = "addrspace align allowzero and anyframe anytype asm async await break callconv catch comptime const continue defer else enum errdefer error export extern fn for if inline linksection noalias noinline nosuspend or orelse packed pub resume return struct suspend switch test threadlocal try union unreachable usingnamespace var volatile while" }, .{ .kind = @enumFromInt(2), .words = "bool comptime_float comptime_int f16 f32 f64 f80 f128 i8 i16 i32 i64 i128 isize noreturn type u8 u16 u32 u64 u128 usize void anyerror" } } },
         .{ .fold_case = false, .groups = &.{ .{ .kind = @enumFromInt(3), .words = "true false null undefined" } } },

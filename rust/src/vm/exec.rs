@@ -512,6 +512,8 @@ mod tests {
         static SPEC: VMSpec = VMSpec {
             name: "wc-trans-test",
             aliases: &[],
+            filenames: &[],
+            extensions: &[],
             start_mode: 0,
             pool: &POOL,
             tables: &TABLES,

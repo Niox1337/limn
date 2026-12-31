@@ -5,24 +5,46 @@ const MAX_EMBED_DEPTH = 16;
 /** Tokenizes src by calling e.emit for recognized spans. */
 export type ScanFunc = (src: string, e: Emitter) => void;
 
-/** Immutable language definition pairing a canonical name, aliases, and scanner function. */
+/** Immutable language definition pairing a canonical name, aliases, path matchers, and scanner function. */
 export class Grammar {
   readonly name: string;
   readonly aliases: readonly string[];
+  readonly filenames: readonly string[];
+  readonly extensions: readonly string[];
   /** @internal */
   readonly scan: ScanFunc;
 
   constructor(name: string, scan: ScanFunc, ...aliases: readonly string[]) {
     this.name = name.toLowerCase();
     this.aliases = [...aliases];
+    this.filenames = [];
+    this.extensions = [];
     this.scan = scan;
+  }
+
+  /** Returns an immutable copy of this Grammar with filename matchers (exact names or `"prefix.*"`). */
+  withFilenames(...filenames: readonly string[]): Grammar {
+    const g = new Grammar(this.name, this.scan, ...this.aliases);
+    (g as { filenames: readonly string[] }).filenames = [...filenames];
+    (g as { extensions: readonly string[] }).extensions = this.extensions;
+    return g;
+  }
+
+  /** Returns an immutable copy of this Grammar with extension matchers (single or compound, without leading dot). */
+  withExtensions(...extensions: readonly string[]): Grammar {
+    const g = new Grammar(this.name, this.scan, ...this.aliases);
+    (g as { filenames: readonly string[] }).filenames = this.filenames;
+    (g as { extensions: readonly string[] }).extensions = [...extensions];
+    return g;
   }
 }
 
-/** Immutable lookup table of Grammars by canonical name and alias. */
+/** Immutable lookup table of Grammars by canonical name, alias, and file path. */
 export class Registry {
   private readonly byName = new Map<string, Grammar>();
   private readonly grammars: Grammar[] = [];
+  private byFilename?: Map<string, Grammar>;
+  private byExt?: Map<string, Grammar>;
 
   constructor(grammars: Iterable<Grammar> = []) {
     const seen = new Map<string, number>();
@@ -47,6 +69,31 @@ export class Registry {
     }
   }
 
+  private ensurePathIndex(): void {
+    if (this.byFilename !== undefined) return;
+    const byFilename = new Map<string, Grammar>();
+    const byExt = new Map<string, Grammar>();
+    for (const g of this.grammars) {
+      for (const f of g.filenames) {
+        if (f === "") continue;
+        const low = f.toLowerCase();
+        if (low.length > 2 && low.endsWith(".*")) {
+          byFilename.set(low.slice(0, -1), g);
+        } else if (!low.endsWith(".")) {
+          byFilename.set(low, g);
+        }
+      }
+      for (const raw of g.extensions) {
+        const ext = raw.startsWith(".") ? raw.slice(1) : raw;
+        if (ext !== "") {
+          byExt.set(ext.toLowerCase(), g);
+        }
+      }
+    }
+    this.byFilename = byFilename;
+    this.byExt = byExt;
+  }
+
   /** Returns a new Registry containing all grammars from this plus extra (overriding on conflict). */
   with(extra: Iterable<Grammar>): Registry {
     return new Registry([...this.grammars, ...extra]);
@@ -58,6 +105,48 @@ export class Registry {
       return undefined;
     }
     return this.byName.get(name) ?? this.byName.get(name.toLowerCase());
+  }
+
+  /**
+   * Looks up a Grammar for a file path or filename (pure string matching, zero I/O).
+   * Resolution order (case-insensitive):
+   * 1. Exact filename (e.g. `"Dockerfile"`, `"CMakeLists.txt"`, `".env"`, `"nginx.conf"`)
+   * 2. Extension from longest compound suffix to shortest (e.g. `"blade.php"` before `"php"`)
+   * 3. Filename prefix pattern `"name.*"` (e.g. `"Dockerfile.prod"`, `".env.local"`)
+   */
+  lookupByPath(path: string): Grammar | undefined {
+    if (path === "") return undefined;
+    let start = 0;
+    for (let i = path.length - 1; i >= 0; i--) {
+      const c = path.charCodeAt(i);
+      if (c === 47 || c === 92) {
+        start = i + 1;
+        break;
+      }
+    }
+    const base = start === 0 ? path : path.slice(start);
+    if (base === "") return undefined;
+    this.ensurePathIndex();
+    const byFilename = this.byFilename!;
+    const byExt = this.byExt!;
+    if (byFilename.size === 0 && byExt.size === 0) return undefined;
+    const low = base.toLowerCase();
+    if (!low.endsWith(".")) {
+      const hit = byFilename.get(low);
+      if (hit !== undefined) return hit;
+    }
+    let firstDot = -1;
+    for (let i = 1; i + 1 < low.length; i++) {
+      if (low.charCodeAt(i) === 46) {
+        if (firstDot < 0) firstDot = i;
+        const hit = byExt.get(low.slice(i + 1));
+        if (hit !== undefined) return hit;
+      }
+    }
+    if (firstDot > 0) {
+      return byFilename.get(low.slice(0, firstDot + 1));
+    }
+    return undefined;
   }
 
   /** Returns sorted canonical grammar names in the Registry. */

@@ -31,6 +31,7 @@ export default defineLang(
     name: "json",
     aliases: ["jsonc", "json5", "jsonl", "ndjson"],
     group: "data",
+    filenames: ["flake.lock", "composer.lock"],
     extensions: ["json", "jsonc", "json5"],
   },
   (g) => {

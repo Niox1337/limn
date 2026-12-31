@@ -451,5 +451,12 @@ func BuildGrammar(spec Spec) *limn.Grammar {
 	for mi := range cm.modes {
 		cm.modes[mi] = cm.buildMode(&rd, ruleTriggers)
 	}
-	return limn.NewGrammar(spec.Name, func(src string, e *limn.Emitter) { scanVM(src, cm, e) }, spec.Aliases...)
+	g := limn.NewGrammar(spec.Name, func(src string, e *limn.Emitter) { scanVM(src, cm, e) }, spec.Aliases...)
+	if len(spec.Filenames) > 0 {
+		g = g.WithFilenames(spec.Filenames...)
+	}
+	if len(spec.Extensions) > 0 {
+		g = g.WithExtensions(spec.Extensions...)
+	}
+	return g
 }

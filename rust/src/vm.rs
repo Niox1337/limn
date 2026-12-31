@@ -49,6 +49,8 @@ impl Pool {
 pub(crate) struct VMSpec {
     pub(crate) name: &'static str,
     pub(crate) aliases: &'static [&'static str],
+    pub(crate) filenames: &'static [&'static str],
+    pub(crate) extensions: &'static [&'static str],
     pub(crate) start_mode: u8,
     pub(crate) pool: &'static Pool,
     pub(crate) tables: &'static [Table],

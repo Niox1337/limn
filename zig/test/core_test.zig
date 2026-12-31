@@ -732,3 +732,71 @@ test "custom scanner checkpoints and new languages (fish, sass, wxss)" {
     }
     try std.testing.expectEqual(limn.TokenKind.string, body_kind);
 }
+
+test "lookupByPath resolves filenames, compound extensions, and prefix patterns" {
+    const reg = limn.lang.all();
+    const Case = struct { path: []const u8, want: ?[]const u8 };
+    const cases = [_]Case{
+        .{ .path = "Dockerfile", .want = "docker" },
+        .{ .path = "/srv/app/Dockerfile.prod", .want = "docker" },
+        .{ .path = "Containerfile.dev.alpine", .want = "docker" },
+        .{ .path = "app.dockerfile", .want = "docker" },
+        .{ .path = "C:\\repo\\CMakeLists.txt", .want = "cmake" },
+        .{ .path = "cmake/FooConfig.cmake.in", .want = "cmake" },
+        .{ .path = "/etc/nginx/nginx.conf", .want = "nginx" },
+        .{ .path = ".env", .want = "dotenv" },
+        .{ .path = ".env.local", .want = "dotenv" },
+        .{ .path = ".env.development.local", .want = "dotenv" },
+        .{ .path = ".env.ts", .want = "ts" },
+        .{ .path = "Makefile", .want = "make" },
+        .{ .path = "Makefile.am", .want = "make" },
+        .{ .path = "rules.mk", .want = "make" },
+        .{ .path = "Makefile.toml", .want = "toml" },
+        .{ .path = "Cargo.lock", .want = "toml" },
+        .{ .path = "Jenkinsfile", .want = "groovy" },
+        .{ .path = "ci/Jenkinsfile.prod", .want = "groovy" },
+        .{ .path = "Caddyfile.prod", .want = "caddy" },
+        .{ .path = "Justfile.local", .want = "just" },
+        .{ .path = "resources/views/home.blade.php", .want = "blade" },
+        .{ .path = "src/app.component.html", .want = "angular" },
+        .{ .path = "src/lib.d.ts", .want = "ts" },
+        .{ .path = "src/main.RS", .want = "rs" },
+        .{ .path = "Gemfile", .want = "rb" },
+        .{ .path = ".bashrc", .want = "bash" },
+        .{ .path = ".gitignore", .want = "gitignore" },
+        .{ .path = "notes.txt", .want = "plain" },
+        .{ .path = "", .want = null },
+        .{ .path = "/", .want = null },
+        .{ .path = "src/", .want = null },
+        .{ .path = "Dockerfile.", .want = null },
+        .{ .path = ".rs", .want = null },
+        .{ .path = ".unknown", .want = null },
+        .{ .path = "README", .want = null },
+        .{ .path = "foo.unknown", .want = null },
+    };
+    for (cases) |tc| {
+        const g = reg.lookupByPath(tc.path);
+        if (tc.want) |w| {
+            try std.testing.expect(g != null);
+            try std.testing.expectEqualStrings(w, g.?.name);
+        } else {
+            try std.testing.expect(g == null);
+        }
+    }
+
+    const alloc = std.testing.allocator;
+    const custom: limn.Grammar = .{
+        .name = "demo",
+        .filenames = &.{ "Demofile", "demofile.*" },
+        .extensions = &.{ ".demo.txt", "dmo" },
+        .scan = struct {
+            fn scan(_: []const u8, _: *limn.Emitter) void {}
+        }.scan,
+    };
+    var part = try limn.Registry.init(alloc, &.{ limn.lang.go().*, custom });
+    defer part.deinit();
+    try std.testing.expectEqualStrings("go", part.lookupByPath("main.go").?.name);
+    try std.testing.expect(part.lookupByPath("main.rs") == null);
+    try std.testing.expectEqualStrings("demo", part.lookupByPath("dir/Demofile.prod").?.name);
+    try std.testing.expectEqualStrings("demo", part.lookupByPath("a.demo.txt").?.name);
+}

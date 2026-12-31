@@ -198,6 +198,7 @@ Flags: `-lang`, `-theme` (built-in name or JSON file path; default `tokyo-night`
 
 | Operation | Go | Rust | JS / TS | Zig | C |
 | --- | --- | --- | --- | --- | --- |
+| Lookup by path | `reg.LookupByPath` | `reg.lookup_by_path` | `reg.lookupByPath` | `reg.lookupByPath` | `limn_lang_for_path` |
 | Detect | `limn.Detect` | `limn::detect` | `detect` (`limn-hl/detect`) | `limn.detect` | `limn_detect` |
 | Detect (scoped) | `limn.DetectIn` | `limn::detect_in` | `detectIn` (`limn-hl/detect`) | `limn.detectIn` | - |
 | Tokenize | `EachToken` / `Tokenize` | `each_token` / `tokenize` | `eachToken` / `tokenize` | `eachToken` / `tokenize` | `limn_each_token` / `limn_tokenize` |
@@ -207,6 +208,22 @@ Flags: `-lang`, `-theme` (built-in name or JSON file path; default `tokyo-night`
 | ANSI (24-bit) | `render.NewANSI` (`ANSIRenderer`) | `render::AnsiRenderer` | `AnsiRenderer` (`limn-hl/render`) | `render.AnsiRenderer` | `limn_render_ansi` |
 
 `HtmlRenderer` and `AnsiRenderer` precompute per-token tags and escape sequences once and are safe to reuse across requests (including concurrent use in Go and Rust). Both expose `.highlight(...)` (tokenize + render) and `.render(...)` (render precomputed tokens).
+
+## Lookup by File Path
+
+When you have a filename or path, resolve the grammar directly on a `Registry` before falling back to content detection. Path lookup is pure string matching (zero filesystem I/O, supports both `/` and `\` separators, ASCII case-insensitive) and only returns grammars present in that `Registry`:
+
+1. **Exact filename** (`Dockerfile`, `CMakeLists.txt`, `.env`, `nginx.conf`, `Cargo.lock`, `.gitignore`, `Gemfile`).
+2. **Extensions from longest compound suffix to shortest** (`welcome.blade.php` → `blade`, `FooConfig.cmake.in` → `cmake`, `app.component.html` → `angular`, `Makefile.toml` → `toml`, `main.rs` → `rs`).
+3. **Filename prefix patterns (`name.*`)** (`Dockerfile.prod` → `docker`, `.env.local` → `dotenv`, `Makefile.am` → `make`, `Jenkinsfile.ci` → `groovy`, `Caddyfile.prod` → `caddy`).
+
+```ts
+const reg = all();
+const lang = reg.lookupByPath(filePath)?.name ?? detect(src);
+const html = new HtmlRenderer({ theme: tokyoNight }).highlight(reg, src, lang);
+```
+
+Custom grammars can attach their own path matchers via `WithFilenames` / `WithExtensions` (Go), `with_filenames` / `with_extensions` (Rust), `withFilenames` / `withExtensions` (JS/TS), or the `filenames` / `extensions` fields on `Grammar` (Zig).
 
 ## Incremental Scanning
 

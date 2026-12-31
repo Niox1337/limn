@@ -27,7 +27,7 @@ export default defineLang(
     name: "cmake",
     group: "data",
     filenames: ["cmakelists.txt"],
-    extensions: ["cmake"],
+    extensions: ["cmake", "cmake.in"],
   },
   (g) => {
     const cmd = g.mode("cmd");

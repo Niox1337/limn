@@ -643,6 +643,8 @@ static POOL_REGEX: vm::Pool = vm::Pool::new(
 static SPEC_ABAP: vm::VMSpec = vm::VMSpec {
     name: "abap",
     aliases: &[],
+    filenames: &[],
+    extensions: &["abap"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -668,6 +670,8 @@ pub fn abap() -> &'static Grammar {
 static SPEC_ADA: vm::VMSpec = vm::VMSpec {
     name: "ada",
     aliases: &["adb", "ads"],
+    filenames: &[],
+    extensions: &["adb", "ads", "ada"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -694,6 +698,8 @@ pub fn ada() -> &'static Grammar {
 static SPEC_AHK: vm::VMSpec = vm::VMSpec {
     name: "ahk",
     aliases: &["autohotkey", "ahk1", "ahk2"],
+    filenames: &[],
+    extensions: &["ahk", "ah2"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -719,6 +725,8 @@ pub fn ahk() -> &'static Grammar {
 static SPEC_ANGULAR: vm::VMSpec = vm::VMSpec {
     name: "angular",
     aliases: &["angular-html", "ng-html", "ng"],
+    filenames: &[],
+    extensions: &["component.html"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -753,6 +761,8 @@ pub fn angular() -> &'static Grammar {
 static SPEC_ANTLR: vm::VMSpec = vm::VMSpec {
     name: "antlr",
     aliases: &["g4"],
+    filenames: &[],
+    extensions: &["g4"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -777,6 +787,8 @@ pub fn antlr() -> &'static Grammar {
 static SPEC_APACHE: vm::VMSpec = vm::VMSpec {
     name: "apache",
     aliases: &["htaccess", "apacheconf", "httpd"],
+    filenames: &[".htaccess", "httpd.conf", "apache2.conf"],
+    extensions: &["htaccess"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -803,6 +815,8 @@ pub fn apache() -> &'static Grammar {
 static SPEC_APEX: vm::VMSpec = vm::VMSpec {
     name: "apex",
     aliases: &[],
+    filenames: &[],
+    extensions: &["trigger"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -829,6 +843,8 @@ pub fn apex() -> &'static Grammar {
 static SPEC_APPLESCRIPT: vm::VMSpec = vm::VMSpec {
     name: "applescript",
     aliases: &[],
+    filenames: &[],
+    extensions: &["applescript", "scpt"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -853,6 +869,8 @@ pub fn applescript() -> &'static Grammar {
 static SPEC_TS: vm::VMSpec = vm::VMSpec {
     name: "ts",
     aliases: &["typescript", "mts", "cts"],
+    filenames: &[],
+    extensions: &["ts", "mts", "cts"],
     start_mode: 0,
     pool: &POOL_JS,
     tables: &[
@@ -910,6 +928,8 @@ pub fn ts() -> &'static Grammar {
 static SPEC_ARKTS: vm::VMSpec = vm::VMSpec {
     name: "arkts",
     aliases: &["ets"],
+    filenames: &[],
+    extensions: &["ets"],
     start_mode: 0,
     pool: SPEC_TS.pool,
     tables: &[
@@ -934,6 +954,8 @@ pub fn arkts() -> &'static Grammar {
 static SPEC_ASCIIDOC: vm::VMSpec = vm::VMSpec {
     name: "asciidoc",
     aliases: &["adoc", "asciidoctor"],
+    filenames: &[],
+    extensions: &["adoc", "asciidoc", "asc"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[
@@ -960,6 +982,8 @@ pub fn asciidoc() -> &'static Grammar {
 static SPEC_ASL: vm::VMSpec = vm::VMSpec {
     name: "asl",
     aliases: &["acpi", "dsl"],
+    filenames: &[],
+    extensions: &["asl", "dsl"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -985,6 +1009,8 @@ pub fn asl() -> &'static Grammar {
 static SPEC_ASM: vm::VMSpec = vm::VMSpec {
     name: "asm",
     aliases: &["s", "nasm", "assembly", "mipsasm", "mips", "riscv"],
+    filenames: &[],
+    extensions: &["asm", "s", "nasm"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -1012,6 +1038,8 @@ pub fn asm() -> &'static Grammar {
 static SPEC_ASTRO: vm::VMSpec = vm::VMSpec {
     name: "astro",
     aliases: &[],
+    filenames: &[],
+    extensions: &["astro"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[],
@@ -1039,6 +1067,8 @@ pub fn astro() -> &'static Grammar {
 static SPEC_AWK: vm::VMSpec = vm::VMSpec {
     name: "awk",
     aliases: &["gawk"],
+    filenames: &[],
+    extensions: &["awk", "gawk"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -1064,6 +1094,8 @@ pub fn awk() -> &'static Grammar {
 static SPEC_BASH: vm::VMSpec = vm::VMSpec {
     name: "bash",
     aliases: &["sh", "shell", "zsh", "console"],
+    filenames: &[".bashrc", ".bash_profile", ".bash_login", ".bash_logout", ".profile", ".zshrc", ".zshenv", ".zprofile", ".zlogin", ".zlogout", "pkgbuild", "apkbuild"],
+    extensions: &["sh", "bash", "zsh"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -1098,6 +1130,8 @@ pub fn bash() -> &'static Grammar {
 static SPEC_BASH_ARGS: vm::VMSpec = vm::VMSpec {
     name: "bash-args",
     aliases: &[],
+    filenames: &[],
+    extensions: &[],
     start_mode: 2,
     pool: SPEC_BASH.pool,
     tables: SPEC_BASH.tables,
@@ -1115,6 +1149,8 @@ fn bash_args() -> &'static Grammar {
 static SPEC_BASH_MAKE: vm::VMSpec = vm::VMSpec {
     name: "bash-make",
     aliases: &[],
+    filenames: &[],
+    extensions: &[],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -1147,6 +1183,8 @@ fn bash_make() -> &'static Grammar {
 static SPEC_BAT: vm::VMSpec = vm::VMSpec {
     name: "bat",
     aliases: &["cmd", "batch", "dos"],
+    filenames: &[],
+    extensions: &["bat", "cmd"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -1177,6 +1215,8 @@ pub fn bat() -> &'static Grammar {
 static SPEC_BEANCOUNT: vm::VMSpec = vm::VMSpec {
     name: "beancount",
     aliases: &[],
+    filenames: &[],
+    extensions: &["beancount", "bean"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -1201,6 +1241,8 @@ pub fn beancount() -> &'static Grammar {
 static SPEC_BIBTEX: vm::VMSpec = vm::VMSpec {
     name: "bibtex",
     aliases: &["bib"],
+    filenames: &[],
+    extensions: &["bib"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[
@@ -1226,6 +1268,8 @@ pub fn bibtex() -> &'static Grammar {
 static SPEC_BICEP: vm::VMSpec = vm::VMSpec {
     name: "bicep",
     aliases: &[],
+    filenames: &[],
+    extensions: &["bicep", "bicepparam"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -1253,6 +1297,8 @@ pub fn bicep() -> &'static Grammar {
 static SPEC_BLADE: vm::VMSpec = vm::VMSpec {
     name: "blade",
     aliases: &["laravel-blade"],
+    filenames: &[],
+    extensions: &["blade.php"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -1284,6 +1330,8 @@ pub fn blade() -> &'static Grammar {
 static SPEC_C: vm::VMSpec = vm::VMSpec {
     name: "c",
     aliases: &["h"],
+    filenames: &[],
+    extensions: &["c", "h"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -1312,6 +1360,8 @@ pub fn c() -> &'static Grammar {
 static SPEC_C3: vm::VMSpec = vm::VMSpec {
     name: "c3",
     aliases: &[],
+    filenames: &[],
+    extensions: &["c3", "c3i", "c3t"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -1341,6 +1391,8 @@ pub fn c3() -> &'static Grammar {
 static SPEC_CADDY: vm::VMSpec = vm::VMSpec {
     name: "caddy",
     aliases: &["caddyfile"],
+    filenames: &["caddyfile", "caddyfile.*"],
+    extensions: &["caddy", "caddyfile"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -1367,6 +1419,8 @@ pub fn caddy() -> &'static Grammar {
 static SPEC_CAIRO: vm::VMSpec = vm::VMSpec {
     name: "cairo",
     aliases: &[],
+    filenames: &[],
+    extensions: &["cairo"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -1398,6 +1452,8 @@ pub fn cairo() -> &'static Grammar {
 static SPEC_CANGJIE: vm::VMSpec = vm::VMSpec {
     name: "cangjie",
     aliases: &["cj"],
+    filenames: &[],
+    extensions: &["cj"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -1434,6 +1490,8 @@ pub fn cangjie() -> &'static Grammar {
 static SPEC_CLOJURE: vm::VMSpec = vm::VMSpec {
     name: "clojure",
     aliases: &["clj", "cljs", "cljc", "edn"],
+    filenames: &[],
+    extensions: &["clj", "cljs", "cljc", "edn"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -1459,6 +1517,8 @@ pub fn clojure() -> &'static Grammar {
 static SPEC_CMAKE: vm::VMSpec = vm::VMSpec {
     name: "cmake",
     aliases: &[],
+    filenames: &["cmakelists.txt"],
+    extensions: &["cmake", "cmake.in"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -1484,6 +1544,8 @@ pub fn cmake() -> &'static Grammar {
 static SPEC_COBOL: vm::VMSpec = vm::VMSpec {
     name: "cobol",
     aliases: &["cob"],
+    filenames: &[],
+    extensions: &["cob", "cbl", "cpy"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -1505,6 +1567,8 @@ pub fn cobol() -> &'static Grammar {
 static SPEC_CODEOWNERS: vm::VMSpec = vm::VMSpec {
     name: "codeowners",
     aliases: &[],
+    filenames: &["codeowners"],
+    extensions: &[],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[],
@@ -1527,6 +1591,8 @@ pub fn codeowners() -> &'static Grammar {
 static SPEC_CODEQL: vm::VMSpec = vm::VMSpec {
     name: "codeql",
     aliases: &["ql"],
+    filenames: &[],
+    extensions: &["ql", "qll"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -1552,6 +1618,8 @@ pub fn codeql() -> &'static Grammar {
 static SPEC_COFFEE: vm::VMSpec = vm::VMSpec {
     name: "coffee",
     aliases: &["coffeescript"],
+    filenames: &[],
+    extensions: &["coffee", "cson", "cake"],
     start_mode: 0,
     pool: &POOL_JS,
     tables: &[
@@ -1589,6 +1657,8 @@ pub fn coffee() -> &'static Grammar {
 static SPEC_COQ: vm::VMSpec = vm::VMSpec {
     name: "coq",
     aliases: &["rocq"],
+    filenames: &[],
+    extensions: &[],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -1614,6 +1684,8 @@ pub fn coq() -> &'static Grammar {
 static SPEC_CPP: vm::VMSpec = vm::VMSpec {
     name: "cpp",
     aliases: &["c++", "cc", "cxx", "hpp", "cu", "cuh", "ino", "hh", "hxx"],
+    filenames: &[],
+    extensions: &["cpp", "cc", "cxx", "hpp", "cu", "cuh", "ino", "hh", "hxx"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -1643,6 +1715,8 @@ pub fn cpp() -> &'static Grammar {
 static SPEC_CRYSTAL: vm::VMSpec = vm::VMSpec {
     name: "crystal",
     aliases: &["cr"],
+    filenames: &[],
+    extensions: &["cr"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -1671,6 +1745,8 @@ pub fn crystal() -> &'static Grammar {
 static SPEC_CS: vm::VMSpec = vm::VMSpec {
     name: "cs",
     aliases: &["csharp", "c#"],
+    filenames: &[],
+    extensions: &["cs"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -1707,6 +1783,8 @@ pub fn cs() -> &'static Grammar {
 static SPEC_CSS: vm::VMSpec = vm::VMSpec {
     name: "css",
     aliases: &["wxss", "qss"],
+    filenames: &[],
+    extensions: &["css", "wxss", "qss"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -1734,6 +1812,8 @@ pub fn css() -> &'static Grammar {
 static SPEC_CSV: vm::VMSpec = vm::VMSpec {
     name: "csv",
     aliases: &[],
+    filenames: &[],
+    extensions: &["csv"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[],
@@ -1753,6 +1833,8 @@ pub fn csv() -> &'static Grammar {
 static SPEC_CUE: vm::VMSpec = vm::VMSpec {
     name: "cue",
     aliases: &[],
+    filenames: &[],
+    extensions: &["cue"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -1781,6 +1863,8 @@ pub fn cue() -> &'static Grammar {
 static SPEC_CYPHER: vm::VMSpec = vm::VMSpec {
     name: "cypher",
     aliases: &["cql"],
+    filenames: &[],
+    extensions: &["cypher", "cql"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -1805,6 +1889,8 @@ pub fn cypher() -> &'static Grammar {
 static SPEC_D: vm::VMSpec = vm::VMSpec {
     name: "d",
     aliases: &["dlang"],
+    filenames: &[],
+    extensions: &["d", "di"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -1832,6 +1918,8 @@ pub fn d() -> &'static Grammar {
 static SPEC_DART: vm::VMSpec = vm::VMSpec {
     name: "dart",
     aliases: &[],
+    filenames: &[],
+    extensions: &["dart"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -1864,6 +1952,8 @@ pub fn dart() -> &'static Grammar {
 static SPEC_DIFF: vm::VMSpec = vm::VMSpec {
     name: "diff",
     aliases: &["patch"],
+    filenames: &[],
+    extensions: &["diff", "patch"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[],
@@ -1887,6 +1977,8 @@ pub fn diff() -> &'static Grammar {
 static SPEC_DOC_COMMENT: vm::VMSpec = vm::VMSpec {
     name: "doc-comment",
     aliases: &[],
+    filenames: &[],
+    extensions: &[],
     start_mode: 0,
     pool: &POOL_DOC_COMMENT,
     tables: &[
@@ -1919,6 +2011,8 @@ fn doc_comment() -> &'static Grammar {
 static SPEC_DOC_DOXYGEN: vm::VMSpec = vm::VMSpec {
     name: "doc-doxygen",
     aliases: &[],
+    filenames: &[],
+    extensions: &[],
     start_mode: 3,
     pool: SPEC_DOC_COMMENT.pool,
     tables: SPEC_DOC_COMMENT.tables,
@@ -1936,6 +2030,8 @@ fn doc_doxygen() -> &'static Grammar {
 static SPEC_DOC_JAVADOC: vm::VMSpec = vm::VMSpec {
     name: "doc-javadoc",
     aliases: &[],
+    filenames: &[],
+    extensions: &[],
     start_mode: 1,
     pool: SPEC_DOC_COMMENT.pool,
     tables: SPEC_DOC_COMMENT.tables,
@@ -1953,6 +2049,8 @@ fn doc_javadoc() -> &'static Grammar {
 static SPEC_DOC_PHPDOC: vm::VMSpec = vm::VMSpec {
     name: "doc-phpdoc",
     aliases: &[],
+    filenames: &[],
+    extensions: &[],
     start_mode: 2,
     pool: SPEC_DOC_COMMENT.pool,
     tables: SPEC_DOC_COMMENT.tables,
@@ -1970,6 +2068,8 @@ fn doc_phpdoc() -> &'static Grammar {
 static SPEC_DOCKER: vm::VMSpec = vm::VMSpec {
     name: "docker",
     aliases: &["dockerfile"],
+    filenames: &["dockerfile", "dockerfile.*", "containerfile", "containerfile.*"],
+    extensions: &["dockerfile", "containerfile"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -1995,6 +2095,8 @@ pub fn docker() -> &'static Grammar {
 static SPEC_DOTENV: vm::VMSpec = vm::VMSpec {
     name: "dotenv",
     aliases: &["env"],
+    filenames: &[".env", ".env.*"],
+    extensions: &["env"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[],
@@ -2017,6 +2119,8 @@ pub fn dotenv() -> &'static Grammar {
 static SPEC_DTS: vm::VMSpec = vm::VMSpec {
     name: "dts",
     aliases: &["devicetree", "dtsi", "dtso"],
+    filenames: &[],
+    extensions: &["dts", "dtsi", "dtso"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -2042,6 +2146,8 @@ pub fn dts() -> &'static Grammar {
 static SPEC_ELIXIR: vm::VMSpec = vm::VMSpec {
     name: "elixir",
     aliases: &["ex", "exs"],
+    filenames: &[],
+    extensions: &["ex", "exs"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -2070,6 +2176,8 @@ pub fn elixir() -> &'static Grammar {
 static SPEC_ELM: vm::VMSpec = vm::VMSpec {
     name: "elm",
     aliases: &[],
+    filenames: &[],
+    extensions: &["elm"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -2095,6 +2203,8 @@ pub fn elm() -> &'static Grammar {
 static SPEC_ERB: vm::VMSpec = vm::VMSpec {
     name: "erb",
     aliases: &["rhtml"],
+    filenames: &[],
+    extensions: &["erb", "rhtml"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[],
@@ -2123,6 +2233,8 @@ pub fn erb() -> &'static Grammar {
 static SPEC_ERLANG: vm::VMSpec = vm::VMSpec {
     name: "erlang",
     aliases: &["erl", "hrl"],
+    filenames: &[],
+    extensions: &["erl", "hrl", "escript"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -2147,6 +2259,8 @@ pub fn erlang() -> &'static Grammar {
 static SPEC_FISH: vm::VMSpec = vm::VMSpec {
     name: "fish",
     aliases: &[],
+    filenames: &[],
+    extensions: &["fish"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -2176,6 +2290,8 @@ pub fn fish() -> &'static Grammar {
 static SPEC_FORTRAN: vm::VMSpec = vm::VMSpec {
     name: "fortran",
     aliases: &["f90", "f95", "f03", "f77"],
+    filenames: &[],
+    extensions: &["f90", "f95", "f03", "f08", "f", "for"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -2200,6 +2316,8 @@ pub fn fortran() -> &'static Grammar {
 static SPEC_FSHARP: vm::VMSpec = vm::VMSpec {
     name: "fsharp",
     aliases: &["fs", "fsx", "fsi"],
+    filenames: &[],
+    extensions: &["fs", "fsx", "fsi"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -2228,6 +2346,8 @@ pub fn fsharp() -> &'static Grammar {
 static SPEC_GDSCRIPT: vm::VMSpec = vm::VMSpec {
     name: "gdscript",
     aliases: &["gd"],
+    filenames: &[],
+    extensions: &["gd"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -2257,6 +2377,8 @@ pub fn gdscript() -> &'static Grammar {
 static SPEC_GDSHADER: vm::VMSpec = vm::VMSpec {
     name: "gdshader",
     aliases: &[],
+    filenames: &[],
+    extensions: &["gdshader", "gdshaderinc"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -2282,6 +2404,8 @@ pub fn gdshader() -> &'static Grammar {
 static SPEC_GHERKIN: vm::VMSpec = vm::VMSpec {
     name: "gherkin",
     aliases: &["cucumber"],
+    filenames: &[],
+    extensions: &["feature"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[
@@ -2307,6 +2431,8 @@ pub fn gherkin() -> &'static Grammar {
 static SPEC_GIT_COMMIT: vm::VMSpec = vm::VMSpec {
     name: "git-commit",
     aliases: &["gitcommit"],
+    filenames: &["commit_editmsg", "merge_msg", "squash_msg", "tag_editmsg"],
+    extensions: &[],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -2334,6 +2460,8 @@ pub fn git_commit() -> &'static Grammar {
 static SPEC_GIT_REBASE: vm::VMSpec = vm::VMSpec {
     name: "git-rebase",
     aliases: &["gitrebase"],
+    filenames: &["git-rebase-todo"],
+    extensions: &[],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -2358,6 +2486,8 @@ pub fn git_rebase() -> &'static Grammar {
 static SPEC_GITATTRIBUTES: vm::VMSpec = vm::VMSpec {
     name: "gitattributes",
     aliases: &["git-attributes"],
+    filenames: &[".gitattributes"],
+    extensions: &["gitattributes"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -2379,6 +2509,8 @@ pub fn gitattributes() -> &'static Grammar {
 static SPEC_GITIGNORE: vm::VMSpec = vm::VMSpec {
     name: "gitignore",
     aliases: &["ignore", "dockerignore", "npmignore", "prettierignore", "eslintignore", "stylelintignore", "containerignore", "hgignore"],
+    filenames: &[".gitignore", ".dockerignore", ".npmignore", ".prettierignore", ".eslintignore", ".stylelintignore", ".containerignore", ".hgignore"],
+    extensions: &["gitignore", "dockerignore", "npmignore", "hgignore"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[],
@@ -2398,6 +2530,8 @@ pub fn gitignore() -> &'static Grammar {
 static SPEC_GLEAM: vm::VMSpec = vm::VMSpec {
     name: "gleam",
     aliases: &[],
+    filenames: &[],
+    extensions: &["gleam"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -2422,6 +2556,8 @@ pub fn gleam() -> &'static Grammar {
 static SPEC_GLSL: vm::VMSpec = vm::VMSpec {
     name: "glsl",
     aliases: &["vert", "frag"],
+    filenames: &[],
+    extensions: &["glsl", "vert", "frag"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -2447,6 +2583,8 @@ pub fn glsl() -> &'static Grammar {
 static SPEC_GN: vm::VMSpec = vm::VMSpec {
     name: "gn",
     aliases: &[],
+    filenames: &[],
+    extensions: &["gn", "gni"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -2473,6 +2611,8 @@ pub fn gn() -> &'static Grammar {
 static SPEC_GO: vm::VMSpec = vm::VMSpec {
     name: "go",
     aliases: &["golang"],
+    filenames: &[],
+    extensions: &["go"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -2505,6 +2645,8 @@ pub fn go() -> &'static Grammar {
 static SPEC_GRAPHQL: vm::VMSpec = vm::VMSpec {
     name: "graphql",
     aliases: &["gql"],
+    filenames: &[],
+    extensions: &["graphql", "gql"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -2532,6 +2674,8 @@ pub fn graphql() -> &'static Grammar {
 static SPEC_GROOVY: vm::VMSpec = vm::VMSpec {
     name: "groovy",
     aliases: &["gradle", "jenkinsfile"],
+    filenames: &["jenkinsfile", "jenkinsfile.*"],
+    extensions: &["groovy", "gradle"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -2562,6 +2706,8 @@ pub fn groovy() -> &'static Grammar {
 static SPEC_HACK: vm::VMSpec = vm::VMSpec {
     name: "hack",
     aliases: &[],
+    filenames: &[],
+    extensions: &["hack", "hhi"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -2591,6 +2737,8 @@ pub fn hack() -> &'static Grammar {
 static SPEC_HAML: vm::VMSpec = vm::VMSpec {
     name: "haml",
     aliases: &[],
+    filenames: &[],
+    extensions: &["haml"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[],
@@ -2614,6 +2762,8 @@ pub fn haml() -> &'static Grammar {
 static SPEC_HANDLEBARS: vm::VMSpec = vm::VMSpec {
     name: "handlebars",
     aliases: &["hbs", "mustache"],
+    filenames: &[],
+    extensions: &["hbs", "handlebars", "mustache"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -2649,6 +2799,8 @@ pub fn handlebars() -> &'static Grammar {
 static SPEC_HASKELL: vm::VMSpec = vm::VMSpec {
     name: "haskell",
     aliases: &["hs"],
+    filenames: &[],
+    extensions: &["hs", "lhs"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -2673,6 +2825,8 @@ pub fn haskell() -> &'static Grammar {
 static SPEC_HAXE: vm::VMSpec = vm::VMSpec {
     name: "haxe",
     aliases: &["hx"],
+    filenames: &[],
+    extensions: &["hx"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -2703,6 +2857,8 @@ pub fn haxe() -> &'static Grammar {
 static SPEC_HCL: vm::VMSpec = vm::VMSpec {
     name: "hcl",
     aliases: &["terraform", "tf", "tfvars", "tofu"],
+    filenames: &[],
+    extensions: &["hcl", "tf", "tfvars", "tofu"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -2728,6 +2884,8 @@ pub fn hcl() -> &'static Grammar {
 static SPEC_HLSL: vm::VMSpec = vm::VMSpec {
     name: "hlsl",
     aliases: &["fx", "hlsli"],
+    filenames: &[],
+    extensions: &["hlsl", "hlsli", "fx", "fxh"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -2755,6 +2913,8 @@ pub fn hlsl() -> &'static Grammar {
 static SPEC_HTML: vm::VMSpec = vm::VMSpec {
     name: "html",
     aliases: &["htm", "xhtml"],
+    filenames: &[],
+    extensions: &["html", "htm"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[],
@@ -2782,6 +2942,8 @@ pub fn html() -> &'static Grammar {
 static SPEC_HTTP: vm::VMSpec = vm::VMSpec {
     name: "http",
     aliases: &[],
+    filenames: &[],
+    extensions: &["http"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[],
@@ -2804,6 +2966,8 @@ pub fn http() -> &'static Grammar {
 static SPEC_HURL: vm::VMSpec = vm::VMSpec {
     name: "hurl",
     aliases: &[],
+    filenames: &[],
+    extensions: &["hurl"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -2832,6 +2996,8 @@ pub fn hurl() -> &'static Grammar {
 static SPEC_INI: vm::VMSpec = vm::VMSpec {
     name: "ini",
     aliases: &["conf", "cfg", "properties", "editorconfig", "gitconfig", "gitmodules", "dosini", "systemd", "desktop", "reg"],
+    filenames: &[".editorconfig", ".gitconfig", ".gitmodules"],
+    extensions: &["ini", "conf", "cfg", "properties", "service", "timer", "socket", "desktop", "reg"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -2853,6 +3019,8 @@ pub fn ini() -> &'static Grammar {
 static SPEC_JAI: vm::VMSpec = vm::VMSpec {
     name: "jai",
     aliases: &[],
+    filenames: &[],
+    extensions: &["jai"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -2879,6 +3047,8 @@ pub fn jai() -> &'static Grammar {
 static SPEC_JAVA: vm::VMSpec = vm::VMSpec {
     name: "java",
     aliases: &[],
+    filenames: &[],
+    extensions: &["java"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -2909,6 +3079,8 @@ pub fn java() -> &'static Grammar {
 static SPEC_JINJA: vm::VMSpec = vm::VMSpec {
     name: "jinja",
     aliases: &["jinja2", "j2"],
+    filenames: &[],
+    extensions: &["j2", "jinja", "jinja2"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -2941,6 +3113,8 @@ pub fn jinja() -> &'static Grammar {
 static SPEC_JQ: vm::VMSpec = vm::VMSpec {
     name: "jq",
     aliases: &[],
+    filenames: &[],
+    extensions: &["jq"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -2966,6 +3140,8 @@ pub fn jq() -> &'static Grammar {
 static SPEC_JS: vm::VMSpec = vm::VMSpec {
     name: "js",
     aliases: &["javascript", "mjs", "cjs"],
+    filenames: &[],
+    extensions: &["js", "mjs", "cjs"],
     start_mode: 0,
     pool: &POOL_JS,
     tables: &[
@@ -3010,6 +3186,8 @@ pub fn js() -> &'static Grammar {
 static SPEC_JSON: vm::VMSpec = vm::VMSpec {
     name: "json",
     aliases: &["jsonc", "json5", "jsonl", "ndjson"],
+    filenames: &["flake.lock", "composer.lock"],
+    extensions: &["json", "jsonc", "json5"],
     start_mode: 0,
     pool: &POOL_JSON,
     tables: &[
@@ -3035,6 +3213,8 @@ pub fn json() -> &'static Grammar {
 static SPEC_JSONNET: vm::VMSpec = vm::VMSpec {
     name: "jsonnet",
     aliases: &["libsonnet"],
+    filenames: &[],
+    extensions: &["jsonnet", "libsonnet"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -3059,6 +3239,8 @@ pub fn jsonnet() -> &'static Grammar {
 static SPEC_JSX: vm::VMSpec = vm::VMSpec {
     name: "jsx",
     aliases: &[],
+    filenames: &[],
+    extensions: &["jsx"],
     start_mode: 0,
     pool: &POOL_JS,
     tables: &[
@@ -3107,6 +3289,8 @@ pub fn jsx() -> &'static Grammar {
 static SPEC_JULIA: vm::VMSpec = vm::VMSpec {
     name: "julia",
     aliases: &["jl"],
+    filenames: &[],
+    extensions: &["jl"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -3134,6 +3318,8 @@ pub fn julia() -> &'static Grammar {
 static SPEC_JUST: vm::VMSpec = vm::VMSpec {
     name: "just",
     aliases: &["justfile"],
+    filenames: &["justfile", ".justfile", "justfile.*"],
+    extensions: &["just"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -3164,6 +3350,8 @@ pub fn just() -> &'static Grammar {
 static SPEC_KDL: vm::VMSpec = vm::VMSpec {
     name: "kdl",
     aliases: &[],
+    filenames: &[],
+    extensions: &["kdl"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -3192,6 +3380,8 @@ pub fn kdl() -> &'static Grammar {
 static SPEC_KT: vm::VMSpec = vm::VMSpec {
     name: "kt",
     aliases: &["kotlin", "kts"],
+    filenames: &[],
+    extensions: &["kt", "kts"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -3225,6 +3415,8 @@ pub fn kt() -> &'static Grammar {
 static SPEC_KUSTO: vm::VMSpec = vm::VMSpec {
     name: "kusto",
     aliases: &["kql"],
+    filenames: &[],
+    extensions: &["kql", "kusto"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -3252,6 +3444,8 @@ pub fn kusto() -> &'static Grammar {
 static SPEC_LEAN: vm::VMSpec = vm::VMSpec {
     name: "lean",
     aliases: &["lean4"],
+    filenames: &[],
+    extensions: &["lean"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -3279,6 +3473,8 @@ pub fn lean() -> &'static Grammar {
 static SPEC_LINEFORM: vm::VMSpec = vm::VMSpec {
     name: "lineform",
     aliases: &["lf"],
+    filenames: &[],
+    extensions: &["lf", "lineform"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[
@@ -3311,6 +3507,8 @@ pub fn lineform() -> &'static Grammar {
 static SPEC_LIQUID: vm::VMSpec = vm::VMSpec {
     name: "liquid",
     aliases: &[],
+    filenames: &[],
+    extensions: &["liquid"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -3342,6 +3540,8 @@ pub fn liquid() -> &'static Grammar {
 static SPEC_LISP: vm::VMSpec = vm::VMSpec {
     name: "lisp",
     aliases: &["common-lisp", "cl", "el", "elisp"],
+    filenames: &[],
+    extensions: &["lisp", "lsp", "cl", "el"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -3368,6 +3568,8 @@ pub fn lisp() -> &'static Grammar {
 static SPEC_LLVM: vm::VMSpec = vm::VMSpec {
     name: "llvm",
     aliases: &["ll", "llvm-ir"],
+    filenames: &[],
+    extensions: &["ll"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -3392,6 +3594,8 @@ pub fn llvm() -> &'static Grammar {
 static SPEC_LOG: vm::VMSpec = vm::VMSpec {
     name: "log",
     aliases: &["logs"],
+    filenames: &[],
+    extensions: &["log"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -3417,6 +3621,8 @@ pub fn log() -> &'static Grammar {
 static SPEC_LUA: vm::VMSpec = vm::VMSpec {
     name: "lua",
     aliases: &[],
+    filenames: &[],
+    extensions: &["lua"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -3442,6 +3648,8 @@ pub fn lua() -> &'static Grammar {
 static SPEC_LUAU: vm::VMSpec = vm::VMSpec {
     name: "luau",
     aliases: &[],
+    filenames: &[],
+    extensions: &["luau"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -3469,6 +3677,8 @@ pub fn luau() -> &'static Grammar {
 static SPEC_MAKE: vm::VMSpec = vm::VMSpec {
     name: "make",
     aliases: &["makefile", "mk"],
+    filenames: &["makefile", "makefile.*", "gnumakefile", "gnumakefile.*"],
+    extensions: &["mk", "mak"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -3497,6 +3707,8 @@ pub fn make() -> &'static Grammar {
 static SPEC_MATLAB: vm::VMSpec = vm::VMSpec {
     name: "matlab",
     aliases: &["octave"],
+    filenames: &[],
+    extensions: &["m"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -3521,6 +3733,8 @@ pub fn matlab() -> &'static Grammar {
 static SPEC_MD: vm::VMSpec = vm::VMSpec {
     name: "md",
     aliases: &["markdown"],
+    filenames: &[],
+    extensions: &["md", "markdown"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[
@@ -3547,6 +3761,8 @@ pub fn md() -> &'static Grammar {
 static SPEC_MDX: vm::VMSpec = vm::VMSpec {
     name: "mdx",
     aliases: &[],
+    filenames: &[],
+    extensions: &["mdx"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[],
@@ -3572,6 +3788,8 @@ pub fn mdx() -> &'static Grammar {
 static SPEC_MERMAID: vm::VMSpec = vm::VMSpec {
     name: "mermaid",
     aliases: &["mmd"],
+    filenames: &[],
+    extensions: &["mermaid", "mmd"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[
@@ -3597,6 +3815,8 @@ pub fn mermaid() -> &'static Grammar {
 static SPEC_MESON: vm::VMSpec = vm::VMSpec {
     name: "meson",
     aliases: &[],
+    filenames: &["meson.build", "meson.options", "meson_options.txt"],
+    extensions: &["meson"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -3621,6 +3841,8 @@ pub fn meson() -> &'static Grammar {
 static SPEC_MOJO: vm::VMSpec = vm::VMSpec {
     name: "mojo",
     aliases: &[],
+    filenames: &[],
+    extensions: &["mojo"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -3650,6 +3872,8 @@ pub fn mojo() -> &'static Grammar {
 static SPEC_MOONBIT: vm::VMSpec = vm::VMSpec {
     name: "moonbit",
     aliases: &["mbt"],
+    filenames: &[],
+    extensions: &["mbt", "mbti"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -3684,6 +3908,8 @@ pub fn moonbit() -> &'static Grammar {
 static SPEC_MOVE: vm::VMSpec = vm::VMSpec {
     name: "move",
     aliases: &[],
+    filenames: &[],
+    extensions: &["move"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -3713,6 +3939,8 @@ pub fn r#move() -> &'static Grammar {
 static SPEC_NGINX: vm::VMSpec = vm::VMSpec {
     name: "nginx",
     aliases: &["nginxconf"],
+    filenames: &["nginx.conf"],
+    extensions: &["nginx"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -3738,6 +3966,8 @@ pub fn nginx() -> &'static Grammar {
 static SPEC_NIM: vm::VMSpec = vm::VMSpec {
     name: "nim",
     aliases: &[],
+    filenames: &[],
+    extensions: &["nim", "nims", "nimble"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -3771,6 +4001,8 @@ pub fn nim() -> &'static Grammar {
 static SPEC_NIX: vm::VMSpec = vm::VMSpec {
     name: "nix",
     aliases: &[],
+    filenames: &[],
+    extensions: &["nix"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -3796,6 +4028,8 @@ pub fn nix() -> &'static Grammar {
 static SPEC_NU: vm::VMSpec = vm::VMSpec {
     name: "nu",
     aliases: &["nushell"],
+    filenames: &[],
+    extensions: &["nu"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -3822,6 +4056,8 @@ pub fn nu() -> &'static Grammar {
 static SPEC_NUNJUCKS: vm::VMSpec = vm::VMSpec {
     name: "nunjucks",
     aliases: &["njk"],
+    filenames: &[],
+    extensions: &["njk", "nunjucks"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -3853,6 +4089,8 @@ pub fn nunjucks() -> &'static Grammar {
 static SPEC_OBJC: vm::VMSpec = vm::VMSpec {
     name: "objc",
     aliases: &["objective-c", "obj-c"],
+    filenames: &[],
+    extensions: &["objc"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -3881,6 +4119,8 @@ pub fn objc() -> &'static Grammar {
 static SPEC_OBJCPP: vm::VMSpec = vm::VMSpec {
     name: "objcpp",
     aliases: &["objective-c++", "objective-cpp", "obj-c++", "mm"],
+    filenames: &[],
+    extensions: &["mm"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -3911,6 +4151,8 @@ pub fn objcpp() -> &'static Grammar {
 static SPEC_OCAML: vm::VMSpec = vm::VMSpec {
     name: "ocaml",
     aliases: &["ml", "mli"],
+    filenames: &[],
+    extensions: &["ml", "mli"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -3936,6 +4178,8 @@ pub fn ocaml() -> &'static Grammar {
 static SPEC_ODIN: vm::VMSpec = vm::VMSpec {
     name: "odin",
     aliases: &[],
+    filenames: &[],
+    extensions: &["odin"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -3964,6 +4208,8 @@ pub fn odin() -> &'static Grammar {
 static SPEC_OPENSCAD: vm::VMSpec = vm::VMSpec {
     name: "openscad",
     aliases: &["scad"],
+    filenames: &[],
+    extensions: &["scad"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -3988,6 +4234,8 @@ pub fn openscad() -> &'static Grammar {
 static SPEC_ORG: vm::VMSpec = vm::VMSpec {
     name: "org",
     aliases: &[],
+    filenames: &[],
+    extensions: &["org"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[
@@ -4015,6 +4263,8 @@ pub fn org() -> &'static Grammar {
 static SPEC_PASCAL: vm::VMSpec = vm::VMSpec {
     name: "pascal",
     aliases: &["pas", "delphi", "dpr"],
+    filenames: &[],
+    extensions: &["pas", "pp", "dpr", "inc"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -4040,6 +4290,8 @@ pub fn pascal() -> &'static Grammar {
 static SPEC_PERL: vm::VMSpec = vm::VMSpec {
     name: "perl",
     aliases: &["pl", "pm"],
+    filenames: &[],
+    extensions: &["pl", "pm", "t"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -4070,6 +4322,8 @@ pub fn perl() -> &'static Grammar {
 static SPEC_PHP: vm::VMSpec = vm::VMSpec {
     name: "php",
     aliases: &[],
+    filenames: &[],
+    extensions: &["php"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -4101,6 +4355,8 @@ pub fn php() -> &'static Grammar {
 static SPEC_PKL: vm::VMSpec = vm::VMSpec {
     name: "pkl",
     aliases: &[],
+    filenames: &[],
+    extensions: &["pkl"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4131,6 +4387,8 @@ pub fn pkl() -> &'static Grammar {
 static SPEC_PLAIN: vm::VMSpec = vm::VMSpec {
     name: "plain",
     aliases: &["text", "txt", "plaintext"],
+    filenames: &[],
+    extensions: &["txt"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[],
@@ -4150,6 +4408,8 @@ pub fn plain() -> &'static Grammar {
 static SPEC_PO: vm::VMSpec = vm::VMSpec {
     name: "po",
     aliases: &["pot", "gettext"],
+    filenames: &[],
+    extensions: &["po", "pot"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4171,6 +4431,8 @@ pub fn po() -> &'static Grammar {
 static SPEC_POWERSHELL: vm::VMSpec = vm::VMSpec {
     name: "powershell",
     aliases: &["ps1", "pwsh"],
+    filenames: &[],
+    extensions: &["ps1", "pwsh"],
     start_mode: 0,
     pool: &POOL_SHELL,
     tables: &[
@@ -4204,6 +4466,8 @@ pub fn powershell() -> &'static Grammar {
 static SPEC_PRISMA: vm::VMSpec = vm::VMSpec {
     name: "prisma",
     aliases: &[],
+    filenames: &[],
+    extensions: &["prisma"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4230,6 +4494,8 @@ pub fn prisma() -> &'static Grammar {
 static SPEC_PROLOG: vm::VMSpec = vm::VMSpec {
     name: "prolog",
     aliases: &["plg", "pro"],
+    filenames: &[],
+    extensions: &["plg", "pro", "prolog"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -4254,6 +4520,8 @@ pub fn prolog() -> &'static Grammar {
 static SPEC_PROTO: vm::VMSpec = vm::VMSpec {
     name: "proto",
     aliases: &["protobuf"],
+    filenames: &[],
+    extensions: &["proto"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4280,6 +4548,8 @@ pub fn proto() -> &'static Grammar {
 static SPEC_PUG: vm::VMSpec = vm::VMSpec {
     name: "pug",
     aliases: &["jade"],
+    filenames: &[],
+    extensions: &["pug", "jade"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -4307,6 +4577,8 @@ pub fn pug() -> &'static Grammar {
 static SPEC_PUPPET: vm::VMSpec = vm::VMSpec {
     name: "puppet",
     aliases: &[],
+    filenames: &[],
+    extensions: &["epp"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4333,6 +4605,8 @@ pub fn puppet() -> &'static Grammar {
 static SPEC_PURESCRIPT: vm::VMSpec = vm::VMSpec {
     name: "purescript",
     aliases: &["purs"],
+    filenames: &[],
+    extensions: &["purs"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -4357,6 +4631,8 @@ pub fn purescript() -> &'static Grammar {
 static SPEC_PY: vm::VMSpec = vm::VMSpec {
     name: "py",
     aliases: &["python", "python3", "py3", "starlark", "bzl", "bazel"],
+    filenames: &["build", "build.bazel", "workspace", "workspace.bazel", "sconstruct", "sconscript"],
+    extensions: &["py", "bzl", "bazel"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -4392,6 +4668,8 @@ pub fn py() -> &'static Grammar {
 static SPEC_QML: vm::VMSpec = vm::VMSpec {
     name: "qml",
     aliases: &[],
+    filenames: &[],
+    extensions: &["qml"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -4421,6 +4699,8 @@ pub fn qml() -> &'static Grammar {
 static SPEC_R: vm::VMSpec = vm::VMSpec {
     name: "r",
     aliases: &[],
+    filenames: &[],
+    extensions: &["r"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -4445,6 +4725,8 @@ pub fn r() -> &'static Grammar {
 static SPEC_RAKU: vm::VMSpec = vm::VMSpec {
     name: "raku",
     aliases: &["perl6", "p6"],
+    filenames: &[],
+    extensions: &["raku", "rakumod", "rakutest", "p6", "pm6", "pl6"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -4471,6 +4753,8 @@ pub fn raku() -> &'static Grammar {
 static SPEC_RAZOR: vm::VMSpec = vm::VMSpec {
     name: "razor",
     aliases: &["cshtml"],
+    filenames: &[],
+    extensions: &["razor", "cshtml"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -4504,6 +4788,8 @@ pub fn razor() -> &'static Grammar {
 static SPEC_RB: vm::VMSpec = vm::VMSpec {
     name: "rb",
     aliases: &["ruby"],
+    filenames: &["gemfile", "rakefile", "brewfile", "vagrantfile", "podfile", "fastfile", "guardfile", "capfile"],
+    extensions: &["rb", "gemspec", "rake", "ru"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -4544,6 +4830,8 @@ pub fn rb() -> &'static Grammar {
 static SPEC_REGEX: vm::VMSpec = vm::VMSpec {
     name: "regex",
     aliases: &["regexp"],
+    filenames: &[],
+    extensions: &[],
     start_mode: 0,
     pool: &POOL_REGEX,
     tables: &[],
@@ -4563,6 +4851,8 @@ pub fn regex() -> &'static Grammar {
 static SPEC_RON: vm::VMSpec = vm::VMSpec {
     name: "ron",
     aliases: &[],
+    filenames: &[],
+    extensions: &["ron"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4587,6 +4877,8 @@ pub fn ron() -> &'static Grammar {
 static SPEC_RS: vm::VMSpec = vm::VMSpec {
     name: "rs",
     aliases: &["rust"],
+    filenames: &[],
+    extensions: &["rs"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -4626,6 +4918,8 @@ pub fn rs() -> &'static Grammar {
 static SPEC_RST: vm::VMSpec = vm::VMSpec {
     name: "rst",
     aliases: &["restructuredtext"],
+    filenames: &[],
+    extensions: &["rst", "rest"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[],
@@ -4648,6 +4942,8 @@ pub fn rst() -> &'static Grammar {
 static SPEC_SASS: vm::VMSpec = vm::VMSpec {
     name: "sass",
     aliases: &[],
+    filenames: &[],
+    extensions: &["sass"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -4675,6 +4971,8 @@ pub fn sass() -> &'static Grammar {
 static SPEC_SCALA: vm::VMSpec = vm::VMSpec {
     name: "scala",
     aliases: &["sc"],
+    filenames: &[],
+    extensions: &["scala", "sc"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -4710,6 +5008,8 @@ pub fn scala() -> &'static Grammar {
 static SPEC_SCHEME: vm::VMSpec = vm::VMSpec {
     name: "scheme",
     aliases: &["scm", "racket", "rkt"],
+    filenames: &[],
+    extensions: &["scm", "ss", "rkt"],
     start_mode: 0,
     pool: &POOL_FUNCTIONAL,
     tables: &[
@@ -4734,6 +5034,8 @@ pub fn scheme() -> &'static Grammar {
 static SPEC_SCSS: vm::VMSpec = vm::VMSpec {
     name: "scss",
     aliases: &["less", "postcss"],
+    filenames: &[],
+    extensions: &["scss", "less"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -4762,6 +5064,8 @@ pub fn scss() -> &'static Grammar {
 static SPEC_SHADERLAB: vm::VMSpec = vm::VMSpec {
     name: "shaderlab",
     aliases: &["shader"],
+    filenames: &[],
+    extensions: &["shader"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -4786,6 +5090,8 @@ pub fn shaderlab() -> &'static Grammar {
 static SPEC_SMITHY: vm::VMSpec = vm::VMSpec {
     name: "smithy",
     aliases: &[],
+    filenames: &[],
+    extensions: &["smithy"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4811,6 +5117,8 @@ pub fn smithy() -> &'static Grammar {
 static SPEC_SOLIDITY: vm::VMSpec = vm::VMSpec {
     name: "solidity",
     aliases: &["sol"],
+    filenames: &[],
+    extensions: &["sol"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -4835,6 +5143,8 @@ pub fn solidity() -> &'static Grammar {
 static SPEC_SPARQL: vm::VMSpec = vm::VMSpec {
     name: "sparql",
     aliases: &["rq"],
+    filenames: &[],
+    extensions: &["rq", "sparql"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4859,6 +5169,8 @@ pub fn sparql() -> &'static Grammar {
 static SPEC_SQL: vm::VMSpec = vm::VMSpec {
     name: "sql",
     aliases: &["postgres", "postgresql", "pgsql", "psql", "plsql", "tsql", "sqlite", "mysql"],
+    filenames: &[],
+    extensions: &["sql"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4884,6 +5196,8 @@ pub fn sql() -> &'static Grammar {
 static SPEC_SSH_CONFIG: vm::VMSpec = vm::VMSpec {
     name: "ssh-config",
     aliases: &["ssh_config", "sshd_config"],
+    filenames: &["ssh_config", "sshd_config"],
+    extensions: &[],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4910,6 +5224,8 @@ pub fn ssh_config() -> &'static Grammar {
 static SPEC_STYLUS: vm::VMSpec = vm::VMSpec {
     name: "stylus",
     aliases: &["styl"],
+    filenames: &[],
+    extensions: &["styl", "stylus"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -4936,6 +5252,8 @@ pub fn stylus() -> &'static Grammar {
 static SPEC_SURREALQL: vm::VMSpec = vm::VMSpec {
     name: "surrealql",
     aliases: &["surql"],
+    filenames: &[],
+    extensions: &["surql"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -4962,6 +5280,8 @@ pub fn surrealql() -> &'static Grammar {
 static SPEC_SVELTE: vm::VMSpec = vm::VMSpec {
     name: "svelte",
     aliases: &[],
+    filenames: &[],
+    extensions: &["svelte"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[],
@@ -4990,6 +5310,8 @@ pub fn svelte() -> &'static Grammar {
 static SPEC_SVG: vm::VMSpec = vm::VMSpec {
     name: "svg",
     aliases: &[],
+    filenames: &[],
+    extensions: &["svg"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[],
@@ -5017,6 +5339,8 @@ pub fn svg() -> &'static Grammar {
 static SPEC_SWIFT: vm::VMSpec = vm::VMSpec {
     name: "swift",
     aliases: &[],
+    filenames: &[],
+    extensions: &["swift"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -5051,6 +5375,8 @@ pub fn swift() -> &'static Grammar {
 static SPEC_TCL: vm::VMSpec = vm::VMSpec {
     name: "tcl",
     aliases: &[],
+    filenames: &[],
+    extensions: &["tcl", "tk"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -5076,6 +5402,8 @@ pub fn tcl() -> &'static Grammar {
 static SPEC_TEMPL: vm::VMSpec = vm::VMSpec {
     name: "templ",
     aliases: &[],
+    filenames: &[],
+    extensions: &["templ"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -5105,6 +5433,8 @@ pub fn templ() -> &'static Grammar {
 static SPEC_TEX: vm::VMSpec = vm::VMSpec {
     name: "tex",
     aliases: &["latex"],
+    filenames: &[],
+    extensions: &["tex", "latex"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[
@@ -5130,6 +5460,8 @@ pub fn tex() -> &'static Grammar {
 static SPEC_THRIFT: vm::VMSpec = vm::VMSpec {
     name: "thrift",
     aliases: &[],
+    filenames: &[],
+    extensions: &["thrift"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -5154,6 +5486,8 @@ pub fn thrift() -> &'static Grammar {
 static SPEC_TOML: vm::VMSpec = vm::VMSpec {
     name: "toml",
     aliases: &[],
+    filenames: &["cargo.lock", "poetry.lock", "uv.lock", "pipfile"],
+    extensions: &["toml"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -5180,6 +5514,8 @@ pub fn toml() -> &'static Grammar {
 static SPEC_TSV: vm::VMSpec = vm::VMSpec {
     name: "tsv",
     aliases: &[],
+    filenames: &[],
+    extensions: &["tsv"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[],
@@ -5199,6 +5535,8 @@ pub fn tsv() -> &'static Grammar {
 static SPEC_TSX: vm::VMSpec = vm::VMSpec {
     name: "tsx",
     aliases: &[],
+    filenames: &[],
+    extensions: &["tsx"],
     start_mode: 0,
     pool: &POOL_JS,
     tables: &[
@@ -5260,6 +5598,8 @@ pub fn tsx() -> &'static Grammar {
 static SPEC_TURTLE: vm::VMSpec = vm::VMSpec {
     name: "turtle",
     aliases: &["ttl"],
+    filenames: &[],
+    extensions: &["ttl"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -5284,6 +5624,8 @@ pub fn turtle() -> &'static Grammar {
 static SPEC_TWIG: vm::VMSpec = vm::VMSpec {
     name: "twig",
     aliases: &[],
+    filenames: &[],
+    extensions: &["twig"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[
@@ -5316,6 +5658,8 @@ pub fn twig() -> &'static Grammar {
 static SPEC_TYPESPEC: vm::VMSpec = vm::VMSpec {
     name: "typespec",
     aliases: &["tsp"],
+    filenames: &[],
+    extensions: &["tsp"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -5345,6 +5689,8 @@ pub fn typespec() -> &'static Grammar {
 static SPEC_TYPST: vm::VMSpec = vm::VMSpec {
     name: "typst",
     aliases: &["typ"],
+    filenames: &[],
+    extensions: &["typ", "typst"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[
@@ -5374,6 +5720,8 @@ pub fn typst() -> &'static Grammar {
 static SPEC_V: vm::VMSpec = vm::VMSpec {
     name: "v",
     aliases: &["vlang"],
+    filenames: &[],
+    extensions: &["vsh"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -5404,6 +5752,8 @@ pub fn v() -> &'static Grammar {
 static SPEC_VALA: vm::VMSpec = vm::VMSpec {
     name: "vala",
     aliases: &["vapi"],
+    filenames: &[],
+    extensions: &["vala", "vapi"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -5436,6 +5786,8 @@ pub fn vala() -> &'static Grammar {
 static SPEC_VB: vm::VMSpec = vm::VMSpec {
     name: "vb",
     aliases: &["vbnet", "vba", "vbs"],
+    filenames: &[],
+    extensions: &["vb", "vbs", "bas", "cls"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -5462,6 +5814,8 @@ pub fn vb() -> &'static Grammar {
 static SPEC_VERILOG: vm::VMSpec = vm::VMSpec {
     name: "verilog",
     aliases: &["sv", "systemverilog", "system-verilog"],
+    filenames: &[],
+    extensions: &["v", "sv", "vh", "svh"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -5488,6 +5842,8 @@ pub fn verilog() -> &'static Grammar {
 static SPEC_VHDL: vm::VMSpec = vm::VMSpec {
     name: "vhdl",
     aliases: &["vhd"],
+    filenames: &[],
+    extensions: &["vhd", "vhdl"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -5514,6 +5870,8 @@ pub fn vhdl() -> &'static Grammar {
 static SPEC_VIM: vm::VMSpec = vm::VMSpec {
     name: "vim",
     aliases: &["viml", "vimscript", "vimrc"],
+    filenames: &[".vimrc", "_vimrc", "vimrc", ".gvimrc"],
+    extensions: &["vim"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -5544,6 +5902,8 @@ pub fn vim() -> &'static Grammar {
 static SPEC_VUE: vm::VMSpec = vm::VMSpec {
     name: "vue",
     aliases: &["vue-html"],
+    filenames: &[],
+    extensions: &["vue"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[],
@@ -5571,6 +5931,8 @@ pub fn vue() -> &'static Grammar {
 static SPEC_VYPER: vm::VMSpec = vm::VMSpec {
     name: "vyper",
     aliases: &["vy"],
+    filenames: &[],
+    extensions: &["vy"],
     start_mode: 0,
     pool: &POOL_APP,
     tables: &[
@@ -5598,6 +5960,8 @@ pub fn vyper() -> &'static Grammar {
 static SPEC_WAT: vm::VMSpec = vm::VMSpec {
     name: "wat",
     aliases: &["wast", "wasm"],
+    filenames: &[],
+    extensions: &["wat", "wast"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -5622,6 +5986,8 @@ pub fn wat() -> &'static Grammar {
 static SPEC_WGSL: vm::VMSpec = vm::VMSpec {
     name: "wgsl",
     aliases: &[],
+    filenames: &[],
+    extensions: &["wgsl"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[
@@ -5650,6 +6016,8 @@ pub fn wgsl() -> &'static Grammar {
 static SPEC_WIKITEXT: vm::VMSpec = vm::VMSpec {
     name: "wikitext",
     aliases: &["mediawiki", "wiki"],
+    filenames: &[],
+    extensions: &["wiki", "mediawiki"],
     start_mode: 0,
     pool: &POOL_DOCS,
     tables: &[],
@@ -5673,6 +6041,8 @@ pub fn wikitext() -> &'static Grammar {
 static SPEC_WIT: vm::VMSpec = vm::VMSpec {
     name: "wit",
     aliases: &[],
+    filenames: &[],
+    extensions: &["wit"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -5699,6 +6069,8 @@ pub fn wit() -> &'static Grammar {
 static SPEC_WOLFRAM: vm::VMSpec = vm::VMSpec {
     name: "wolfram",
     aliases: &["wl", "mathematica"],
+    filenames: &[],
+    extensions: &["wl", "wls"],
     start_mode: 0,
     pool: &POOL_SCRIPTING,
     tables: &[
@@ -5723,6 +6095,8 @@ pub fn wolfram() -> &'static Grammar {
 static SPEC_WXML: vm::VMSpec = vm::VMSpec {
     name: "wxml",
     aliases: &[],
+    filenames: &[],
+    extensions: &["wxml"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[],
@@ -5747,6 +6121,8 @@ pub fn wxml() -> &'static Grammar {
 static SPEC_XML: vm::VMSpec = vm::VMSpec {
     name: "xml",
     aliases: &["plist", "xaml", "csproj", "xsl", "xslt"],
+    filenames: &[],
+    extensions: &["xml", "xaml", "csproj", "xsl", "xslt"],
     start_mode: 0,
     pool: &POOL_WEB,
     tables: &[],
@@ -5770,6 +6146,8 @@ pub fn xml() -> &'static Grammar {
 static SPEC_YAML: vm::VMSpec = vm::VMSpec {
     name: "yaml",
     aliases: &["yml"],
+    filenames: &[],
+    extensions: &["yaml", "yml"],
     start_mode: 0,
     pool: &POOL_DATA,
     tables: &[
@@ -5795,6 +6173,8 @@ pub fn yaml() -> &'static Grammar {
 static SPEC_ZIG: vm::VMSpec = vm::VMSpec {
     name: "zig",
     aliases: &[],
+    filenames: &[],
+    extensions: &["zig"],
     start_mode: 0,
     pool: &POOL_SYSTEMS,
     tables: &[

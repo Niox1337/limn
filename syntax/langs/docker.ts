@@ -38,7 +38,8 @@ export default defineLang(
     name: "docker",
     aliases: ["dockerfile"],
     group: "shell",
-    filenames: ["dockerfile"],
+    filenames: ["dockerfile", "dockerfile.*", "containerfile", "containerfile.*"],
+    extensions: ["dockerfile", "containerfile"],
   },
   (g) => {
     const root = g.mode("root");

@@ -178,6 +178,12 @@ function renderZigGrammars(bundle: EncodedBundle): string {
         ...(spec.aliases?.length
           ? [`    .aliases = &.{ ${spec.aliases.map((a) => JSON.stringify(a)).join(", ")} },`]
           : []),
+        ...(spec.filenames?.length
+          ? [`    .filenames = &.{ ${spec.filenames.map((f) => JSON.stringify(f)).join(", ")} },`]
+          : []),
+        ...(spec.extensions?.length
+          ? [`    .extensions = &.{ ${spec.extensions.map((e) => JSON.stringify(e)).join(", ")} },`]
+          : []),
         ...(startMode ? [`    .start_mode = ${startMode},`] : []),
         `    .pool = ${baseVar}_spec.pool,`,
       );
@@ -204,6 +210,16 @@ function renderZigGrammars(bundle: EncodedBundle): string {
       if (spec.aliases?.length) {
         lines.push(
           `    .aliases = &.{ ${spec.aliases.map((a) => JSON.stringify(a)).join(", ")} },`,
+        );
+      }
+      if (spec.filenames?.length) {
+        lines.push(
+          `    .filenames = &.{ ${spec.filenames.map((f) => JSON.stringify(f)).join(", ")} },`,
+        );
+      }
+      if (spec.extensions?.length) {
+        lines.push(
+          `    .extensions = &.{ ${spec.extensions.map((e) => JSON.stringify(e)).join(", ")} },`,
         );
       }
       emitZigTables(tables);

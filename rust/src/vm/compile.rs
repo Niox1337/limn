@@ -722,5 +722,12 @@ pub(crate) fn build_vm_grammar(spec: &'static VMSpec) -> Grammar {
         embeds: spec.embeds,
         start_mode: spec.start_mode,
     };
-    Grammar::new(spec.name, spec.aliases, move |src, e| scan_vm(src, &cm, e))
+    let mut g = Grammar::new(spec.name, spec.aliases, move |src, e| scan_vm(src, &cm, e));
+    if !spec.filenames.is_empty() {
+        g = g.with_filenames(spec.filenames);
+    }
+    if !spec.extensions.is_empty() {
+        g = g.with_extensions(spec.extensions);
+    }
+    g
 }
