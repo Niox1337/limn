@@ -95,3 +95,89 @@
                                                      ^^ oper
                                                         ^ oper
                                                           ^ num
+| names.each { /it's $it/ }
+  ^^^^^ var
+       ^ punct
+        ^^^^ prop
+             ^ punct
+               ^^^^^^ str
+                     ^^^ var
+                        ^ str
+                          ^ punct
+| def rate = (total
+  ^^^ kwd
+      ^^^^ var
+           ^ oper
+             ^ punct
+              ^^^^^ var
+|   / count) + "${[1].collect { /it's/ }} / 2"
+    ^ oper
+      ^^^^^ var
+           ^ punct
+             ^ oper
+               ^ str
+                ^^ kwd
+                  ^ punct
+                   ^ num
+                    ^^ punct
+                      ^^^^^^^ prop
+                              ^ punct
+                                ^^^^^^ str
+                                       ^ punct
+                                        ^ kwd
+                                         ^^^^^ str
+| process sayHello {
+  ^^^^^^^ var
+          ^^^^^^^^ var
+                   ^ punct
+|   def x = 1
+    ^^^ kwd
+        ^ var
+          ^ oper
+            ^ num
+|   /echo it's $x/
+    ^^^^^^^^^^^ str
+               ^^ var
+                 ^ str
+|   / echo hi/ + x
+    ^^^^^^^^^^ str
+               ^ oper
+                 ^ var
+| }
+  ^ punct
+| def avg = total
+  ^^^ kwd
+      ^^^ var
+          ^ oper
+            ^^^^^ var
+|   / count
+    ^ oper
+      ^^^^^ var
+| def avg2 = total
+  ^^^ kwd
+      ^^^^ var
+           ^ oper
+             ^^^^^ var
+|   / count // average
+    ^ oper
+      ^^^^^ var
+            ^^^^^^^^^^ cmnt
+| def ratio = total
+  ^^^ kwd
+      ^^^^^ var
+            ^ oper
+              ^^^^^ var
+|   / count /* note */
+    ^ oper
+      ^^^^^ var
+            ^^^^^^^^^^ cmnt
+| def gib = total
+  ^^^ kwd
+      ^^^ var
+          ^ oper
+            ^^^^^ var
+|   / 1024 / 1024
+    ^ oper
+      ^^^^ num
+           ^ oper
+             ^^^^ num
