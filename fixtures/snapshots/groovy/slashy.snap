@@ -139,6 +139,10 @@
     ^^^^^^^^^^^ str
                ^^ var
                  ^ str
+|   / echo hi/ + x
+    ^^^^^^^^^^ str
+               ^ oper
+                 ^ var
 | }
   ^ punct
 | def avg = total
@@ -149,3 +153,31 @@
 |   / count
     ^ oper
       ^^^^^ var
+| def avg2 = total
+  ^^^ kwd
+      ^^^^ var
+           ^ oper
+             ^^^^^ var
+|   / count // average
+    ^ oper
+      ^^^^^ var
+            ^^^^^^^^^^ cmnt
+| def ratio = total
+  ^^^ kwd
+      ^^^^^ var
+            ^ oper
+              ^^^^^ var
+|   / count /* note */
+    ^ oper
+      ^^^^^ var
+            ^^^^^^^^^^ cmnt
+| def gib = total
+  ^^^ kwd
+      ^^^ var
+          ^ oper
+            ^^^^^ var
+|   / 1024 / 1024
+    ^ oper
+      ^^^^ num
+           ^ oper
+             ^^^^ num

@@ -58,12 +58,19 @@ export default codeLang({
       ctx.inheritRoot(body, { prefix });
       return operandMode(`${name}Start`, g.push(slashyStr, { returnTo: body }), g.toReconsume(body));
     };
-    // `/ b` on its own line continues a division unless a second slash on the line closes a string.
-    const divides = p.seq(
+    // `/ b` on its own line continues a division (including chained ` / c` and trailing comments)
+    // unless a closing slash on the line terminates a slashy string.
+    const nonWsSlash = cs.not(cs.allWs, "/");
+    const divTerm = p.seq(
       p.span(cs.ws, { min: 1 }),
-      p.char(cs.not("/\r\n")),
-      p.span(cs.not("/\n")),
-      p.notLook("/"),
+      p.span(nonWsSlash, { min: 1 }),
+      p.repeat(p.seq(p.span(cs.ws, { min: 1 }), p.span(nonWsSlash, { min: 1 }))),
+    );
+    const divides = p.seq(
+      divTerm,
+      p.repeat(p.seq(p.span(cs.ws, { min: 1 }), "/", divTerm)),
+      p.span(cs.ws),
+      p.choice(p.atEol(), "//", "/*"),
     );
     nested("interp", lit("}", "kwd", { trans: g.pop() }));
     const braces = nested("braces", lit("}", "punct", { trans: g.pop() }));

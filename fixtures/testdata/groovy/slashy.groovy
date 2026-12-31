@@ -14,6 +14,13 @@ def rate = (total
 process sayHello {
   def x = 1
   /echo it's $x/
+  / echo hi/ + x
 }
 def avg = total
   / count
+def avg2 = total
+  / count // average
+def ratio = total
+  / count /* note */
+def gib = total
+  / 1024 / 1024
